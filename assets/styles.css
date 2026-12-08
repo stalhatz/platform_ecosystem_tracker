@@ -541,11 +541,26 @@ select#tagSelect{min-width:220px;max-width:100%}
    where the card's border sat, reserving the same 1px in layout;
    (3) the card's own dark background still paints the outer radius, so
    the fill layers' corner pixels blend toward the card, not the page. */
-.news-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;border:1px solid transparent;border-radius:var(--radius);overflow:hidden;background:#0b1420;color:#fff;text-decoration:none;isolation:isolate;transition:box-shadow .18s ease}
+.news-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;border:1px solid transparent;border-radius:var(--radius);overflow:hidden;background:#0b1420;color:#fff;text-decoration:none;isolation:isolate;transition:box-shadow .18s ease,transform .18s ease}
 @media(max-width:900px){.news-card{min-height:380px}}
-.news-card::before{content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none;border:1px solid var(--line);border-radius:var(--radius);transition:border-color .18s ease}
-.news-card:hover{box-shadow:0 4px 18px rgba(10,18,32,.08)}
-.news-card:hover::before{border-color:var(--muted)}
+.news-card::before{content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none;border:1px solid var(--line);border-radius:var(--radius);transition:border-color .18s ease,border-width .18s ease}
+/* Hover frame — a 1.5px line in the muted tone, drawn as an overlay so
+   the card never grows or jitters. Two layers, neither of which affects
+   layout: (1) an inset box-shadow on the card itself — painted by the
+   card, following its radius, and never clipped by its own
+   overflow:hidden the way a child layer can be in Firefox; and (2) the
+   ::before frame above thickened to 1.5px (it is absolutely positioned,
+   so the extra .5px paints over the photo instead of pushing layout).
+   The external shadow keeps the case cards' hover shadow as its base
+   (0 4px 18px rgba(10,18,32,.08)) and strengthens it slightly, plus a
+   2px transform lift — transforms do not change the card's layout size
+   — so the hover reads clearly even where the photo is busy or light. */
+.news-card:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--muted),0 8px 24px rgba(10,18,32,.14)}
+.news-card:hover::before{border-color:var(--muted);border-width:1.5px}
+/* The scrim layer sits above the photo, so its inset shadow is a second,
+   guaranteed-visible copy of the 1.5px frame (the card's own inset
+   shadow can sit under the full-bleed photo). */
+.news-card:hover::after{box-shadow:inset 0 0 0 1.5px var(--muted)}
 .news-card:hover .news-title{text-decoration:underline;text-underline-offset:3px}
 .news-card:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 .news-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;pointer-events:none;display:block;border-radius:calc(var(--radius) - 1px)}
@@ -556,7 +571,7 @@ select#tagSelect{min-width:220px;max-width:100%}
 .news-title{margin:0;font-size:17.5px;line-height:1.32;font-weight:700;letter-spacing:-.01em;color:#fff}
 .news-summary{margin:8px 0 0;font-size:14px;line-height:1.55;color:#dbe4f0}
 .news-read{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#fff}
-@media(prefers-reduced-motion:reduce){.news-card,.news-card::before{transition:none}}
+@media(prefers-reduced-motion:reduce){.news-card,.news-card::before{transition:none}.news-card:hover{transform:none}}
 /* company snapshot cards open the full company profile modal */
 .snap{cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
 .snap:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
