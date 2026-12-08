@@ -91,7 +91,7 @@ input[type=search]{flex:1;min-width:180px}
 input[type=search]::placeholder{color:var(--muted);opacity:1}
 .btn{ min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 14px;font-weight:600;cursor:pointer}
 .btn.active{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--inv-bg)}
-h2{font-family:"Newsreader",serif;font-size:32px;line-height:1;margin:36px 0 6px;letter-spacing:-.02em}
+h2{font-family:"Newsreader",serif;font-size:37px;line-height:1.05;margin:48px 0 8px;letter-spacing:-.02em}
 h2+p{color:var(--muted);margin:0 0 16px;max-width:72ch}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
@@ -373,11 +373,11 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
 /* The bottom margin was 4px, which squeezed the heading against the content
    below it (the mode switch / intro text) and made the strip look cut off;
    18px gives the heading clear air underneath on every view. */
-.focus-strip{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;justify-content:space-between;margin:22px 0 18px}
+.focus-strip{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;justify-content:space-between;margin:36px 0 20px}
 .focus-strip h2{margin:0}
 .focus-strip-with-sub{align-items:flex-start}
 .focus-heading{min-width:0}
-.section-sub{margin:5px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted);max-width:65ch}
+.section-sub{margin:7px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted);max-width:65ch}
 .results-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--inv-bg);color:var(--inv-fg);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
 .results-bar strong{font-size:16px}
 .results-bar .rb-note{opacity:.85;font-size:13px}
