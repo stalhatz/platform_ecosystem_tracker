@@ -1,0 +1,422 @@
+/* EU vs GAFAMN Tracker — styles.css
+   Extracted from the former inline <style> block in index.html; content is unchanged.
+   This file lives in assets/ because the internal previewer serves only index.html
+   plus files under assets/ — a root-level styles.css would not load there.
+   Image URLs below are therefore relative to assets/ itself (e.g. url("hero-berlaymont.jpg")).
+   If this file is ever moved to the project root, restore the assets/ prefix on those URLs.
+   The Berlaymont photo is the exception. Its background-image rule is
+   repeated in a small <style> block in index.html, written from the document with the
+   full assets/ path, because the published build resolves image references written
+   in the markup but not the bare filenames written in this file. The hero title's
+   brush highlight is not an image reference at all: the stroke is an inline <svg>
+   in the markup (see the h1 em rule below), so no path, cascade order or
+   background-image handling can lose it. */
+:root{
+  --bg:#f4f5f3; --surface:#ffffff; --surface2:#eef1ee; --ink:#121a26; --muted:#5a6575; --line:#dde1da;
+  --eu:#003078; --eu2:#004494; --link:#004494; --yellow:#ffcc00; --red:#b42318; --green:#067647; --amber:#b54708; --chip:#e8edf3;
+  /* Fixed-contrast pairs: foreground is always paired with its own background
+     and never inherits a theme-flipped colour. --highlight-fg stays dark in
+     both themes because the yellow highlight never changes; --inv-* flips
+     as a pair (dark panel / white text in light, light panel / dark text
+     in dark) so the two are never mixed across themes. */
+  --highlight-bg:#ffcc00; --highlight-fg:#121a26;
+  --inv-bg:#121a26; --inv-fg:#ffffff;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1319; --surface:#161e28; --surface2:#1c2633; --ink:#eef2f7; --muted:#9aa8b8; --line:#2a3646; --chip:#223044; --eu:#7fb0ff; --link:#8ab6ff; --inv-bg:#eef2f7; --inv-fg:#121a26; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55}
+a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+.top{overflow-x:clip;background-color:#0b1420;background-image:linear-gradient(100deg,rgba(7,13,24,.93) 0%,rgba(7,13,24,.85) 48%,rgba(7,13,24,.60) 100%),url("hero-berlaymont.jpg");background-size:cover;background-position:center 42%;color:#fff;border-bottom:1px solid #0b1420}
+.top .kicker{color:#ffcc00}
+.top h1{color:#fff}
+.top .lede{color:#dbe4f0}
+.top .hero-stats div b{color:#fff}
+.top .hero-stats div span{color:#cbd7e8}
+.hero-credit{margin:16px 0 0;font-size:11.5px;color:#cbd7e8}
+@media(max-width:700px){.top{background-image:linear-gradient(180deg,rgba(7,13,24,.90) 0%,rgba(7,13,24,.82) 100%),url("hero-berlaymont.jpg");background-position:center}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hero{padding:28px 0 22px;display:grid;grid-template-columns:1.5fr .9fr;gap:28px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--eu);font-weight:600}
+h1{font-family:"Newsreader",serif;font-size:clamp(36px,5vw,62px);line-height:.95;letter-spacing:-.02em;margin:10px 0 12px;font-weight:800}
+/* "Platform ecosystems" — a real marker swipe: a pen-brush SVG stroke
+   (SVGBox pen-brushes, brush-1; source file assets/brush-highlight.svg)
+   placed inline in the markup as an <svg> behind the text and stretched
+   to the em box (preserveAspectRatio="none" in the SVG). The brush path
+   itself supplies what gradients could not — ragged, uneven start and
+   end, dry-brush streaks and a lifted tail. It is deliberately NOT a CSS
+   background image: as one it kept vanishing on the reader's side, where
+   the served build rewrites background-image asset URLs and the copy of
+   the rule in this file won the cascade, leaving a transparent
+   placeholder — while the Chromium audit preview, served the other way,
+   showed it fine. An inline SVG is plain markup: every build path and
+   every browser paints it the same. The em gets negative horizontal
+   margins and matching padding so the stroke overshoots the text by
+   0.42em on each side, as the reader asked, and the text stays the
+   paired dark --highlight-fg in both themes. */
+h1 em{position:relative;display:inline-block;font-style:normal;color:var(--highlight-fg);margin:-.04em -.42em;padding:.04em .42em}
+h1 em svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1 em span{position:relative}
+.u-yellow{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:.11em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+.lede .u-yellow{text-decoration-thickness:3px;text-underline-offset:4px}
+.lede{font-size:17px;color:var(--muted);max-width:62ch;margin:0}
+.meta-box{background:var(--inv-bg);color:var(--inv-fg);padding:18px;border-radius:12px}
+.meta-box dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}
+.meta-box dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;font-family:"IBM Plex Mono",monospace}
+.meta-box dd{margin:2px 0 0;font-weight:700;font-size:15px;line-height:1.3}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--surface);padding:16px}
+.stat b{font-size:28px;line-height:1;display:block;font-family:"Newsreader",serif}
+.stat span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block;margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pill{font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+.controls{position:static;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 18px}
+.controls-inner{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+select,input[type=search]{min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 14px;font:inherit;font-size:14px}
+input[type=search]{flex:1;min-width:180px}
+input[type=search]::placeholder{color:var(--muted);opacity:1}
+.btn{ min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 14px;font-weight:600;cursor:pointer}
+.btn.active{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--inv-bg)}
+h2{font-family:"Newsreader",serif;font-size:32px;line-height:1;margin:36px 0 6px;letter-spacing:-.02em}
+h2+p{color:var(--muted);margin:0 0 16px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px}
+.card-top{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:6px 12px;align-items:flex-start}
+.company{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.company small{display:block;text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+.status{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:6px 8px;border-radius:999px;white-space:nowrap;line-height:1.3;max-width:100%}
+/* Compound statuses are split into two pills (see statusPillsHTML): the main
+   state keeps the status colour, the qualifier is a quieter outline pill.
+   The header row itself never wraps (flex-wrap:nowrap above): the pill
+   group is the flexible item, so when both pills cannot fit beside the
+   company name only the rightmost (qualifier) pill wraps to a second,
+   right-aligned line inside the group — the main pill always stays on the
+   company name's line, and a long qualifier never forces the card wider
+   than its column. */
+.status-group{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;align-items:flex-start;margin-left:auto;min-width:0;flex:1 1 auto}
+/* Align the first pill with the company name text, not the badge top:
+   the logo badge is 40px tall and the name is centred in it (centre at
+   20px); a status pill is ~26px tall, so a 7px top offset puts the
+   pill's centre on that same 20px line. Scoped to card headers — the
+   modal's standalone pill row keeps no offset. */
+.card-top .status-group{margin-top:7px}
+.status-sub{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.status-long{white-space:normal;text-align:left}
+.modal .status-group{justify-content:flex-start;margin-left:0}
+.s-live{background:#fef3c7;color:#92400e} .s-decided{background:#fee4e2;color:#7a271a} .s-closed{background:#dcfae6;color:#05603a} .s-monitor{background:#e0eaff;color:#003078} .s-none{background:var(--surface2);color:var(--muted)}
+@media(prefers-color-scheme:dark){
+  /* Dark variants are explicit dark-background / light-text pairs (all ≥9.9:1),
+     not a brightness filter over the light-theme pills. */
+  .s-live{background:#3a2c07;color:#fde68a}
+  .s-decided{background:#3f1d1d;color:#fecaca}
+  .s-closed{background:#0a2e22;color:#a7f3d0}
+  .s-monitor{background:#1e2a4a;color:#bfdbfe}
+  .s-none{background:var(--surface2);color:var(--muted)}
+}
+.card h3{margin:0;font-size:17px;line-height:1.25;letter-spacing:-.01em}
+.card p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11.5px;font-family:"IBM Plex Mono",monospace;background:var(--chip);padding:4px 7px;border-radius:999px}
+.facts{border-top:1px dashed var(--line);padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13px}
+.facts dt{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.facts dd{margin:0;font-weight:600}
+.source{font-size:12.5px;margin-top:auto}
+.company-snap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.company-snap{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.company-snap{grid-template-columns:1fr}}
+.snap{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.snap h3{margin:0 0 6px;font-size:16px}
+.snap p{margin:0;font-size:13.5px;color:var(--muted)}
+.coverage{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+@media(max-width:800px){.coverage{grid-template-columns:1fr}}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.box h3{margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:6px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.chip.has{background:#dcfae6;border-color:#a6f4c5;color:#054f31;font-weight:600}
+@media(prefers-color-scheme:dark){.chip.has{color:#a6f4c5;background:#122e22}}
+/* EU-27 coverage: the "has" pills are buttons that filter Cases by country */
+button.chip-link{font:inherit;font-size:12.5px;cursor:pointer;text-align:left;transition:border-color .15s ease,box-shadow .15s ease}
+button.chip-link:hover{border-color:#067647;box-shadow:0 2px 8px rgba(10,18,32,.10);text-decoration:underline;text-underline-offset:3px}
+button.chip-link:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
+@media(prefers-color-scheme:dark){button.chip-link:hover{border-color:#a6f4c5}}
+@media(prefers-reduced-motion:reduce){button.chip-link{transition:none}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+details+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.footer{margin:40px 0 30px;padding:18px;background:var(--surface2);border-radius:12px;font-size:13px;color:var(--muted)}
+.hidden{display:none!important}
+.count{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+@media(max-width:860px){.charts{grid-template-columns:1fr}}
+.chart-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;height:100%}
+/* Equal heights for the two chart boxes: the grid stretches both boxes in a
+   row to the taller one, and the chart area flexes to absorb the difference
+   (the longer notes under the year chart are what made it taller), so the
+   hints and notes below the charts line up at the same bottom edge. Both
+   SVGs also share the same 560x300 viewBox — see renderCompany. */
+.chart-box>div[role="img"]{flex:1 1 auto;display:flex;align-items:center}
+.chart-box h3{margin:0 0 4px;font-size:17px;line-height:1.25}
+.chart-box .chart-sub{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.chart-box svg{width:100%;height:auto;display:block}
+.chart-box svg text{font-family:"IBM Plex Sans",system-ui,sans-serif;fill:var(--ink)}
+.chart-box svg .muted-t{fill:var(--muted)}
+.chart-box svg .grid-line{stroke:var(--line);stroke-width:1}
+.chart-box svg .axis-line{stroke:var(--muted);stroke-width:1}
+.chart-note{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+.chart-total{font-family:"Newsreader",serif;font-size:24px;font-weight:800;line-height:1.1}
+.chart-total span{display:block;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:4px;line-height:1.4}
+.mode-switch{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:0 0 14px}
+.mode-switch .switch-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.segmented{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:3px;gap:3px}
+.segmented button{min-height:38px;border:0;border-radius:999px;background:transparent;color:var(--ink);padding:0 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.segmented button.active{background:var(--inv-bg);color:var(--inv-fg)}
+.stack-legend{display:flex;flex-wrap:wrap;gap:8px;margin:0;align-items:center}
+.totals{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 14px}
+.totals h3{margin:0 0 6px;font-size:17px}
+.totals p{margin:0 0 8px;font-size:14px;color:var(--muted);line-height:1.6}
+.totals p:last-child{margin-bottom:0}
+.totals strong{color:var(--ink)}
+.tagbtn{font-size:11.5px;font-family:"IBM Plex Mono",monospace;background:var(--chip);color:var(--ink);padding:5px 8px;border-radius:999px;border:1px solid transparent;cursor:pointer;min-height:28px}
+.tagbtn:hover{border-color:var(--muted)}
+.tagbtn.active{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--inv-bg)}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tag-cloud .tagbtn{background:var(--surface)}
+.tag-cloud .tagbtn.active{background:var(--inv-bg);color:var(--inv-fg)}
+.active-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+.filter-chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--inv-bg);color:var(--inv-fg)}
+.filter-chip button{border:0;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0;line-height:1}
+.laws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.laws-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.laws-grid{grid-template-columns:1fr}}
+.law-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.law-card h3{margin:0 0 4px;font-size:16px}
+.law-card p{margin:0 0 8px;font-size:13.5px;color:var(--muted);line-height:1.55}
+.law-card .vote{font-weight:700;color:var(--ink);font-size:13.5px}
+.chart-box svg .bar-click{cursor:pointer}
+.chart-box svg .bar-click:hover{opacity:.82}
+.chart-box svg .bar-click:focus{outline:none}
+.chart-box svg .bar-click:focus rect{stroke:var(--ink);stroke-width:2}
+.chart-box svg .bar-dim{opacity:.28}
+.chart-box svg .bar-sel rect{stroke:var(--ink);stroke-width:2.5}
+.click-hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+/* lean law cards — teaser + vote line only; the full story opens in the modal */
+.law-card{display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
+.law-card:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
+.law-card:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
+.law-card h3{margin:0}
+.law-card .law-teaser{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
+.law-card .vote{margin:0}
+.law-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.law-card:hover .read-more{text-decoration:underline;text-underline-offset:3px}
+.laws-subhead{font-family:"Newsreader",serif;font-size:25px;line-height:1.1;margin:32px 0 4px;letter-spacing:-.01em}
+.laws-subhead+p{color:var(--muted);margin:0 0 14px;max-width:74ch;font-size:14.5px;line-height:1.6}
+@media(prefers-reduced-motion:reduce){.law-card{transition:none}}
+
+/* --- Restructured layout: slim hero, view tabs, compact cards, modal --- */
+.hero-compact{padding:110px 0 30px}
+@media(max-width:640px){.hero-compact{padding-top:116px}}
+.hero-compact h1{font-size:clamp(32px,4.5vw,52px);max-width:22ch;line-height:1.12}
+.hero-compact .lede{font-size:16px;max-width:58ch}
+.hero-stats{position:relative;display:flex;flex-wrap:wrap;gap:28px;margin-top:20px;padding-top:26px;border-top:0}
+/* The divider above the headline figures is no longer a straight rule: it is
+   a shallow smile — ends high, centre dipping about 9px — echoing the arc of
+   the flagpole tops and the curved Berlaymont façade in the photo behind it.
+   The arc is an SVG stroke stretched to the strip's width (preserveAspectRatio
+   none, so it stays shallow at any width), drawn in the same white the old
+   straight border used over the photo. It needs vertical room the straight
+   1px rule did not: padding-top above the figures grew 16px → 26px for the
+   arc's 12px box, and the hero's bottom padding grew 20px → 30px so the
+   taller hero keeps its proportions. */
+.hero-stats::before{content:"";position:absolute;top:0;left:0;right:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 12' preserveAspectRatio='none'%3E%3Cpath d='M0 1.5 Q 600 19 1200 1.5' fill='none' stroke='rgba(255,255,255,0.32)' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center/100% 100%;pointer-events:none}
+.hero-stats div b{font-family:"Newsreader",serif;font-size:26px;line-height:1;display:block}
+.hero-stats div span{font-size:12.5px;color:var(--muted)}
+/* Navbar — transparent over the hero, turning opaque linearly with scroll.
+   The bar is fixed at the top and starts with no background of its own:
+   the hero photo and its dark overlay show straight through it, so the
+   brand and links are set in white (the GAFAMN span in the hero's yellow)
+   with a soft shadow to stay legible over the lighter right side of the
+   photo. A faint top scrim (the ::before gradient) helps that legibility
+   without giving the bar a colour.
+   There is no on/off state and no timed transition. The script sets
+   --nav-p — scroll progress from 0 at the very top to 1 after just
+   110px of scroll (a deliberately short range: the bar settles into
+   its opaque state almost immediately, instead of fading in over the
+   whole hero height as before) — and every visual property is a direct
+   function of it: the surface background fades in, the scrim, text
+   shadows and white text fade out / over to the ink colours, the
+   hairline and shadow fade in, all in exact proportion to how far the
+   page has scrolled within that short range, never a jump. The bar also starts taller and more spacious — taller inner
+   height, more vertical padding, slightly larger brand and links —
+   and tightens to its compact height over the same scroll range.
+   In the fully scrolled state the bar is exactly the previous classical
+   bar: opaque surface background, 1px neutral hairline underneath, and
+   the current page shown by a filled pill sitting in the middle of the
+   bar with clear space above and below it. The hero carries extra top
+   padding (see .hero-compact) so its content starts below the fixed bar. */
+.site-nav{--nav-p:0;position:fixed;top:0;left:0;right:0;z-index:40;background-color:color-mix(in srgb,var(--surface) calc(var(--nav-p)*100%),transparent);border-bottom:1px solid color-mix(in srgb,var(--line) calc(var(--nav-p)*100%),transparent);box-shadow:0 6px 20px rgba(10,18,32,calc(var(--nav-p)*.13))}
+.site-nav::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,24,.45) 0%,rgba(7,13,24,0) 100%);opacity:calc(1 - var(--nav-p));pointer-events:none}
+.site-nav-inner{position:relative;z-index:1;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px 28px;min-height:calc(88px - var(--nav-p)*28px);padding-top:calc(18px - var(--nav-p)*10px);padding-bottom:calc(18px - var(--nav-p)*10px)}
+/* The brand must NOT be a flex box: as a flex container its text runs
+   ("EU vs ", the GAFAMN span, " Tracker") become separate flex items and
+   the spaces at their edges are stripped, rendering "EU vsGAFAMNTracker"
+   — most noticeable at mobile sizes. Plain inline-block keeps normal
+   inline text layout, so the spaces around GAFAMN survive. */
+.site-brand{display:inline-block;font-family:"Newsreader",serif;font-weight:800;font-size:calc(18.5px - var(--nav-p)*1px);letter-spacing:-.01em;color:color-mix(in srgb,var(--ink) calc(var(--nav-p)*100%),#ffffff);text-decoration:none;line-height:1.25;padding:calc(10px - var(--nav-p)*2px) 0;white-space:nowrap;transform:translateY(calc(var(--nav-p)*2px));text-shadow:0 1px 10px rgba(7,13,24,calc((1 - var(--nav-p))*.55))}
+.site-brand span{color:color-mix(in srgb,var(--eu) calc(var(--nav-p)*100%),var(--yellow))}
+.site-brand:hover{text-decoration:underline;text-underline-offset:3px}
+.nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.nav-link{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;border-radius:999px;color:color-mix(in srgb,var(--muted) calc(var(--nav-p)*100%),#eef2f7);font:inherit;font-size:14.5px;font-weight:600;padding:calc(10px - var(--nav-p)*2px) calc(14px - var(--nav-p)*1px);cursor:pointer;text-decoration:none;line-height:1.25;text-shadow:0 1px 8px rgba(7,13,24,calc((1 - var(--nav-p))*.5))}
+.nav-link:hover{color:color-mix(in srgb,var(--ink) calc(var(--nav-p)*100%),#ffffff);background:color-mix(in srgb,var(--surface2) calc(var(--nav-p)*100%),rgba(255,255,255,.16))}
+.nav-link.active{background:color-mix(in srgb,var(--inv-bg) calc(var(--nav-p)*100%),#ffffff);color:color-mix(in srgb,var(--inv-fg) calc(var(--nav-p)*100%),#121a26);text-shadow:none}
+.nav-link.active:hover{background:color-mix(in srgb,var(--inv-bg) calc(var(--nav-p)*100%),#ffffff);color:color-mix(in srgb,var(--inv-fg) calc(var(--nav-p)*100%),#121a26)}
+.nav-link:focus-visible,.site-brand:focus-visible{outline:2px solid color-mix(in srgb,var(--eu) calc(var(--nav-p)*100%),var(--yellow));outline-offset:2px}
+.nav-link .nav-count{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;color:inherit;opacity:.65;margin-left:5px}
+/* Burger collapse — when the brand and the link row no longer fit on
+   one line with clear space between them, the script adds .is-collapsed
+   (it measures the real rendered widths, so the switch happens exactly
+   when the links would touch the title, at any viewport or font size):
+   the row is replaced by a burger button, and the links open in a
+   solid panel under the bar — always in the opaque ink colours, so the
+   panel reads the same over the hero as it does over page content. */
+.nav-burger{display:none;flex:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;border:1px solid color-mix(in srgb,var(--line) calc(var(--nav-p)*100%),rgba(255,255,255,.38));background:color-mix(in srgb,var(--surface2) calc(var(--nav-p)*100%),rgba(255,255,255,.12));color:color-mix(in srgb,var(--ink) calc(var(--nav-p)*100%),#ffffff);cursor:pointer;padding:0}
+.nav-burger:focus-visible{outline:2px solid color-mix(in srgb,var(--eu) calc(var(--nav-p)*100%),var(--yellow));outline-offset:2px}
+.site-nav.is-collapsed .nav-burger{display:inline-flex}
+.site-nav.is-collapsed .nav-links{display:none}
+.site-nav.is-collapsed.menu-open .nav-links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(10,18,32,.18);padding:10px 20px 14px}
+.site-nav.is-collapsed.menu-open .nav-link{color:var(--muted);text-shadow:none;text-align:left;justify-content:flex-start;padding:11px 13px;font-size:15px}
+.site-nav.is-collapsed.menu-open .nav-link:hover{color:var(--ink);background:var(--surface2)}
+.site-nav.is-collapsed.menu-open .nav-link.active{background:var(--inv-bg);color:var(--inv-fg)}
+.site-nav.is-collapsed.menu-open .nav-link.active:hover{background:var(--inv-bg);color:var(--inv-fg)}
+/* Fixed bar: keep scroll targets clear of it */
+.view-panel,#resultsBar,.controls{scroll-margin-top:92px}
+@media(max-width:640px){
+  .site-nav-inner{min-height:0;padding-top:calc(16px - var(--nav-p)*7px);padding-bottom:calc(16px - var(--nav-p)*7px);gap:6px 16px}
+  .site-brand{font-size:calc(17.5px - var(--nav-p)*1px);padding:calc(9px - var(--nav-p)*2px) 0}
+  .nav-links{gap:3px}
+  .nav-link{font-size:13.5px;padding:calc(9px - var(--nav-p)*2px) 10px}
+}
+.view-panel{padding-bottom:8px}
+.view-panel[hidden]{display:none!important}
+/* The bottom margin was 4px, which squeezed the heading against the content
+   below it (the mode switch / intro text) and made the strip look cut off;
+   18px gives the heading clear air underneath on every view. */
+.focus-strip{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;justify-content:space-between;margin:22px 0 18px}
+.focus-strip h2{margin:0}
+.results-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--inv-bg);color:var(--inv-fg);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+.results-bar strong{font-size:16px}
+.results-bar .rb-note{opacity:.85;font-size:13px}
+/* lean cards — title, one teaser line, and a read link; the rest lives in the modal */
+.grid{grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{padding:16px;gap:8px;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
+.card:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
+.card:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
+.card h3{font-size:15.5px}
+.card .card-teaser{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;color:var(--muted);margin:0;line-height:1.5}
+.card-foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.card-foot .basis-line{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.read-more{font-size:13px;font-weight:700;color:var(--link);white-space:nowrap}
+.card:hover .read-more{text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+/* modal prose */
+.modal .modal-lead{font-size:16px;color:var(--ink);line-height:1.65}
+.modal .modal-prose{font-size:14.5px;color:var(--muted);line-height:1.7}
+.modal .modal-prose strong{color:var(--ink)}
+.modal-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:16px 0;font-size:13px;align-items:start}
+.modal-facts div{display:grid;grid-template-rows:auto auto;gap:2px;min-width:0}
+.modal-facts div span{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.modal-facts div b{font-weight:600;color:var(--ink)}
+@media(max-width:560px){.modal-facts{grid-template-columns:1fr}}
+/* Aligned label / value grid for modal variables (EU base, tax authority,
+   headcount, investment…) — labels share one column, values share another,
+   so every value starts at the same indent on every row. */
+.facts-grid{display:grid;grid-template-columns:176px minmax(0,1fr);column-gap:18px;row-gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:16px 0;font-size:13.5px;align-items:baseline}
+.facts-grid dt{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;line-height:1.45;padding-top:2px}
+.facts-grid dd{margin:0;font-weight:600;color:var(--ink);line-height:1.5;min-width:0}
+@media(max-width:560px){.facts-grid{grid-template-columns:132px minmax(0,1fr);column-gap:14px}}
+/* about page */
+.about-prose{max-width:72ch}
+.about-prose p{color:var(--muted);font-size:15px;line-height:1.7}
+.about-prose p strong{color:var(--ink)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr}}
+.about-grid .box p{font-size:14px;color:var(--muted);line-height:1.65;margin:0}
+.about-grid .box p+p{margin-top:8px}
+.note-frame{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:18px;margin-top:14px}
+.note-frame h3{margin:0 0 8px;font-size:16px}
+.note-frame p{margin:0;font-size:14px;color:var(--muted);line-height:1.65}
+.note-frame p strong{color:var(--ink)}
+select#tagSelect{min-width:220px;max-width:100%}
+/* modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,15,22,.62);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}
+@media(min-width:700px){.modal-overlay{align-items:center;padding:24px}}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);color:var(--ink);width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:22px}
+@media(min-width:700px){.modal{border-radius:16px}}
+.modal h3{font-size:21px;line-height:1.25;margin:8px 0}
+.modal p{color:var(--muted);font-size:14.5px;line-height:1.6}
+.modal-close{float:right;min-height:40px;min-width:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer}
+.empty-state{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted)}
+/* Dates — option A: monospace, but a better, tighter monospace. JetBrains Mono
+   is a narrower, more compact mono than IBM Plex Mono; at a slightly smaller
+   size with tight negative tracking, the DD/MM/YYYY slash form (set by the
+   formatter in the script) reads as one tight unit instead of spaced-out
+   characters with big gaps between them. No colour of its own: a date takes
+   the colour of the text around it — white in the hero, muted in a muted
+   paragraph, ink in a facts row — so it is told apart by typeface and shape,
+   never by a fixed colour. */
+.date{font-family:"JetBrains Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:-.08em;color:inherit;white-space:nowrap;font-size:.88em}
+.kicker .date{letter-spacing:-.06em}
+.law-card .vote .date,.modal-facts .date{font-weight:600}
+/* Law references — option C amended: keep the underline, drop the coloured /
+   tinted treatment. Like dates, a reference has no colour of its own: it
+   inherits the colour of the surrounding text, and the underline is that
+   same colour at low contrast (full strength on hover), so a page full of
+   references does not flood the eye. */
+.law-ref{font:inherit;color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:0;text-align:left;white-space:normal}
+.law-ref:hover,.law-ref:focus-visible{text-decoration-color:currentColor;text-decoration-thickness:1.5px;color:inherit}
+.law-ref:focus-visible{outline:2px solid var(--eu);outline-offset:2px;border-radius:2px}
+.law-highlight{outline:2px solid var(--eu)!important;outline-offset:3px;transition:outline-color .3s ease}
+/* --- Company logos on cards: a large, faint logo watermark sits on the left
+   edge of each case card and company snapshot card, underneath a surface
+   overlay that fades from 80% opaque at the left edge to fully opaque by
+   ~210px — so the logo reads as a backdrop on the left while every word of
+   text stays on a near-solid surface. A crisp version of the same logo sits
+   on a white plate (white in both themes, so the black Apple and Amazon
+   marks stay visible in dark mode) to the left of the company name. --- */
+.card,.snap{position:relative;overflow:hidden}
+.card::before,.snap::before{content:"";position:absolute;z-index:0;left:-28px;top:50%;transform:translateY(-50%);width:248px;height:248px;background-image:var(--logo);background-size:contain;background-repeat:no-repeat;background-position:center;opacity:.17;pointer-events:none}
+.card::after,.snap::after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--surface) 78%,transparent) 0,color-mix(in srgb,var(--surface) 92%,transparent) 150px,var(--surface) 300px);pointer-events:none}
+.card>*,.snap>*{position:relative;z-index:1}
+@media(prefers-color-scheme:dark){.card::before,.snap::before{opacity:.14}}
+/* Enlarged logo watermark inside modals — large, faint, top-right, behind
+   the text. The modal element carries --modal-logo, set in JS per company
+   (cleared for law modals, which have no company logo). */
+.modal{position:relative}
+.modal::before{content:"";position:absolute;z-index:0;top:14px;right:-36px;width:330px;height:330px;background-image:var(--modal-logo,none);background-size:contain;background-repeat:no-repeat;background-position:top right;opacity:.08;pointer-events:none}
+.modal>*{position:relative;z-index:1}
+@media(prefers-color-scheme:dark){.modal::before{opacity:.10}}
+.co-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px}
+.co-badge img{width:100%;height:100%;object-fit:contain;display:block}
+.co-badge-lg{width:54px;height:54px;border-radius:12px;padding:9px}
+.card-id{display:flex;align-items:center;gap:10px;min-width:0;flex:none}
+.snap{display:flex;gap:14px;align-items:flex-start}
+.snap-body{min-width:0}
+.snap-body h3{margin:0 0 6px;font-size:16px}
+.snap-body p{margin:0;font-size:13.5px;color:var(--muted)}
+/* company snapshot cards open the full company profile modal */
+.snap{cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
+.snap:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
+.snap:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
+.snap:hover .read-more{text-decoration:underline;text-underline-offset:3px}
+.snap-foot{margin-top:10px}
+@media(prefers-reduced-motion:reduce){.snap{transition:none}}
