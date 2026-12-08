@@ -214,13 +214,22 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
 @media(max-width:860px){.charts{grid-template-columns:1fr}}
 .chart-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;height:100%}
 /* Equal heights for the two chart boxes: the grid stretches both boxes in a
-   row to the taller one, and the chart area flexes to absorb the difference
-   (the longer notes under the year chart are what made it taller), so the
-   hints and notes below the charts line up at the same bottom edge. Both
-   SVGs also share the same 560x300 viewBox — see renderCompany. */
+   row to the taller one, and the chart area flexes to absorb the difference,
+   so the About links in the box footers line up at the same bottom edge.
+   Both SVGs also share the same 560x300 viewBox — see renderCompany. */
 .chart-box>div[role="img"]{flex:1 1 auto;display:flex;align-items:center}
-.chart-box h3{margin:0 0 4px;font-size:17px;line-height:1.25}
+.chart-box h3{margin:0 0 12px;font-size:17px;line-height:1.25}
 .chart-box .chart-sub{margin:0 0 12px;font-size:13px;color:var(--muted)}
+/* Chart-box footer: pinned to the bottom of the box (margin-top:auto inside
+   the flex column), so with the grid stretching both boxes to the same
+   height the About links always sit on the same line. The chart area above
+   flexes to absorb any height difference (e.g. the longer year title
+   wrapping), keeping the two boxes equal height at every width; on the
+   single-column mobile layout each box is simply as tall as its chart. */
+.chart-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.chart-about-link{background:none;border:0;padding:0;font:inherit;font-size:13.5px;font-weight:700;color:var(--link);cursor:pointer;text-align:left;text-decoration:none}
+.chart-about-link:hover{text-decoration:underline;text-underline-offset:3px}
+.chart-about-link:focus-visible{outline:2px solid var(--eu);outline-offset:2px;border-radius:2px}
 .chart-box svg{width:100%;height:auto;display:block}
 .chart-box svg text{font-family:"IBM Plex Sans",system-ui,sans-serif;fill:var(--ink)}
 .chart-box svg .muted-t{fill:var(--muted)}
@@ -366,6 +375,9 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
    18px gives the heading clear air underneath on every view. */
 .focus-strip{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;justify-content:space-between;margin:22px 0 18px}
 .focus-strip h2{margin:0}
+.focus-strip-with-sub{align-items:flex-start}
+.focus-heading{min-width:0}
+.section-sub{margin:5px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted);max-width:65ch}
 .results-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--inv-bg);color:var(--inv-fg);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
 .results-bar strong{font-size:16px}
 .results-bar .rb-note{opacity:.85;font-size:13px}
@@ -475,6 +487,31 @@ select#tagSelect{min-width:220px;max-width:100%}
 .snap-body{min-width:0}
 .snap-body h3{margin:0 0 6px;font-size:16px}
 .snap-body p{margin:0;font-size:13.5px;color:var(--muted)}
+/* --- "In the news" cards (Overview, above "At a glance") — rendered by
+   app.js from the NEWS_ITEMS list at the top of that file. Each card is a
+   single outbound link: the article's own preview/share image, downloaded
+   into assets/, fills the card as an <img class="news-bg"> (an <img>, not
+   a CSS background, for the same reason as the hero photo — CSS url()s to
+   local files get rewritten by the served build), a dark gradient scrim
+   rises from the bottom, and the source, date and headline sit on it in
+   white. The scrim and text colours are fixed pairs, not theme colours,
+   so the cards read the same in light and dark mode. --- */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+@media(max-width:900px){.news-grid{grid-template-columns:1fr}}
+.news-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#0b1420;color:#fff;text-decoration:none;isolation:isolate;transition:border-color .18s ease,box-shadow .18s ease}
+@media(max-width:900px){.news-card{min-height:380px}}
+.news-card:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.14)}
+.news-card:hover .news-title{text-decoration:underline;text-underline-offset:3px}
+.news-card:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
+.news-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;pointer-events:none;display:block}
+.news-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(180deg,rgba(7,13,24,.28) 0%,rgba(7,13,24,.52) 22%,rgba(7,13,24,.86) 52%,rgba(7,13,24,.97) 100%)}
+.news-body{position:relative;z-index:2;padding:18px}
+.news-meta{margin:0 0 8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#dbe4f0}
+.news-source{color:var(--yellow);font-weight:600}
+.news-title{margin:0;font-size:17.5px;line-height:1.32;font-weight:700;letter-spacing:-.01em;color:#fff}
+.news-summary{margin:8px 0 0;font-size:14px;line-height:1.55;color:#dbe4f0}
+.news-read{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#fff}
+@media(prefers-reduced-motion:reduce){.news-card{transition:none}}
 /* company snapshot cards open the full company profile modal */
 .snap{cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
 .snap:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}

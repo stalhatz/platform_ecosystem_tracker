@@ -2,6 +2,31 @@
 // Extracted from the two former inline <script> blocks in index.html, in their original order; content is unchanged.
 // This file lives in assets/ because the internal previewer serves only index.html plus files under assets/.
 // Asset strings in the code below (e.g. "assets/logo-google.png") are resolved against index.html, not this file, so they keep their assets/ prefix.
+
+/* ==========================================================================
+   IN THE NEWS — EDIT THIS LIST TO ADD OR REPLACE A CARD
+   --------------------------------------------------------------------------
+   The "In the news" section on the Overview page (above "At a glance") is
+   rendered from this one list — nothing else needs to change. Each entry
+   is one card, with exactly six fields:
+
+     title   — the article headline, as published
+     summary — two sentences under the title, in plain language
+     source  — the publisher's name (reputable, English-language only)
+     date    — publication date, written out, e.g. "8 December 2026"
+     url     — the full article URL (copied verbatim, never shortened)
+     image   — a LOCAL file in assets/, e.g. "assets/news-example.jpg"
+
+   Rules for a new entry: a news story, not an opinion piece; a different
+   story from the other cards; and the image must be the article's own
+   preview/share image (its og:image), downloaded into assets/ first —
+   never hotlink the publisher's image URL here.
+   ========================================================================== */
+const NEWS_ITEMS=[
+ {title:"European Commission changes merger and acquisition rules to foster 'global champions'",summary:"The Commission is changing how it reviews mergers and acquisitions involving large companies. The aim is to let European firms grow into global champions, while still checking deals that could entrench dominance.",source:"Le Monde in English",date:"8 December 2026",url:"https://www.lemonde.fr/en/economy/article/2026/12/08/european-commission-changes-merger-and-acquisition-rules-to-foster-global-champions_6798081_19.html",image:"assets/news-lemonde-merger.jpg"},
+ {title:"EU ban on AI 'nudification' apps starts to apply",summary:"The EU ban on AI apps that create non-consensual intimate images has started to apply. Platforms and app stores are being asked how such apps are made available and what measures stop them being downloaded.",source:"European Commission",date:"2 December 2026",url:"https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",image:"assets/news-ec-nudification.jpg"},
+ {title:"Commission preliminarily finds Meta in breach of the Digital Services Act for failure to protect Instagram and Facebook users from scam advertisements",summary:"The Commission has preliminarily found that Meta did not do enough to protect Facebook and Instagram users from scam advertisements under the Digital Services Act. Meta can now reply before the Commission takes a final decision.",source:"European Commission",date:"3 December 2026",url:"https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2670",image:"assets/news-ec-meta-scam-ads.jpg"}
+];
 const commission=[
  {co:"Google",sub:"Alphabet",title:"Search self-preferencing",basis:"DMA",legal:"DMA Art. 6(5)",status:"Decided — under appeal",cls:"s-decided",dates:"Opened 25 Mar 2024 · Decision 23 Jul 2026",stake:"€460m fine; comply in 60 days or periodic penalties up to 5% daily turnover",desc:"Ranking of Google's own shopping, hotel, transport and sports results over rivals.",src:"https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1670/IP_26_1670_EN.pdf",srcLabel:"Commission IP/26/1670"},
  {co:"Google",sub:"Alphabet",title:"Google Play steering",basis:"DMA",legal:"DMA Art. 5(4)",status:"Decided — under appeal",cls:"s-decided",dates:"Opened 25 Mar 2024 · Decision 23 Jul 2026",stake:"€430m fine (Google DMA total €890m)",desc:"Developers steering users to cheaper offers outside Play; steering fees at issue.",src:"https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1670/IP_26_1670_EN.pdf",srcLabel:"Commission IP/26/1670"},
@@ -692,6 +717,7 @@ document.addEventListener('keydown',function(e){
   const fb=document.getElementById('footerBrandLink');
   if(fb) fb.addEventListener('click',function(e){ e.preventDefault(); showView('overview'); });
   document.querySelectorAll('[data-footer-view]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.footerView); }); });
+  document.querySelectorAll('[data-about-link]').forEach(function(b){ b.addEventListener('click',function(){ showView('about'); }); });
 })();
 function scrollToCards(){
   showView('cases');
@@ -1034,12 +1060,6 @@ function updateTotals(){
   const dpaTotal=FINES.filter(f=>f.type==="DPA").reduce((s,f)=>s+liveAmt(f),0);
   document.getElementById('yearChartTitle').textContent = MODE==="money" ? "Fines per year — last 20 years (2007–2026)" : "Condemnations per year — last 20 years (2007–2026)";
   document.getElementById('companyChartTitle').textContent = MODE==="money" ? "Fines per company" : "Condemnations per company";
-  document.getElementById('yearChartSub').textContent = MODE==="money"
-    ? "Live total imposed per decision year, € million, split Commission vs DPA. Years with no bar had no fine decision in scope."
-    : "Number of fine decisions per decision year, split Commission vs DPA. Years with no bar had no fine decision in scope.";
-  document.getElementById('companyChartSub').textContent = MODE==="money"
-    ? "Same decisions, grouped by company, € million, split Commission vs DPA. LinkedIn counts under Microsoft; WhatsApp / Instagram count under Meta."
-    : "Same decisions, grouped by company — number of decisions, split Commission vs DPA. LinkedIn counts under Microsoft; WhatsApp / Instagram count under Meta.";
 }
 function renderYear(){
   const years=[]; for(let y=2007;y<=2026;y++) years.push(y);
@@ -1150,5 +1170,59 @@ function setMode(m){
 }
 document.getElementById('modeMoney').addEventListener('click',()=>setMode("money"));
 document.getElementById('modeCount').addEventListener('click',()=>setMode("count"));
+/* "In the news" cards — built solely from the NEWS_ITEMS list at the top
+   of this file. The preview image is an <img>, not a CSS background, for
+   the same reason as the hero photo: the served build rewrites CSS url()s
+   pointing at local files, while an <img> src is served as-is. */
+function renderNews(){
+  const grid=document.getElementById('newsGrid');
+  if(!grid) return;
+  grid.textContent='';
+  NEWS_ITEMS.forEach(function(item){
+    const a=document.createElement('a');
+    a.className='news-card';
+    a.href=item.url;
+    a.target='_blank';
+    a.rel='noopener';
+    a.setAttribute('aria-label',item.title+' — '+item.source+', '+item.date+' (opens in a new tab)');
+    const img=document.createElement('img');
+    img.className='news-bg';
+    img.src=item.image;
+    img.alt='';
+    img.setAttribute('aria-hidden','true');
+    img.loading='lazy';
+    a.appendChild(img);
+    const body=document.createElement('div');
+    body.className='news-body';
+    const meta=document.createElement('p');
+    meta.className='news-meta';
+    const src=document.createElement('span');
+    src.className='news-source';
+    src.textContent=item.source;
+    meta.appendChild(src);
+    meta.appendChild(document.createTextNode(' · '));
+    const dt=document.createElement('span');
+    dt.innerHTML=fmtDatesHTML(item.date);
+    meta.appendChild(dt);
+    body.appendChild(meta);
+    const h=document.createElement('h3');
+    h.className='news-title';
+    h.textContent=item.title;
+    body.appendChild(h);
+    if(item.summary){
+      const sum=document.createElement('p');
+      sum.className='news-summary';
+      sum.textContent=item.summary;
+      body.appendChild(sum);
+    }
+    const read=document.createElement('span');
+    read.className='news-read';
+    read.textContent='Read at source ↗';
+    body.appendChild(read);
+    a.appendChild(body);
+    grid.appendChild(a);
+  });
+}
+renderNews();
 renderAll();
 renderTable();

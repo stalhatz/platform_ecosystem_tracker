@@ -144,7 +144,15 @@
 
   </section>
   <section class="view-panel" id="view-overview">
-  <div class="focus-strip"><h2>At a glance</h2><span class="count">The headline view &mdash; click any bar to see the matching cases</span></div>
+  <!-- In the news — the cards below are rendered by assets/app.js from the
+       single NEWS_ITEMS data list at the top of that file. To add or
+       replace a card, edit that list only (title, summary, source, date,
+       url, image); download the article's preview/share image into assets/
+       and point the entry's image field at the local file. -->
+  <div class="focus-strip focus-strip-with-sub"><div class="focus-heading"><h2>In the news</h2><p class="section-sub">Current major stories from reputable sources.</p></div></div>
+  <div class="news-grid" id="newsGrid"></div>
+
+  <div class="focus-strip focus-strip-with-sub"><div class="focus-heading"><h2>At a glance</h2><p class="section-sub">Navigate the historic record of platform regulation.</p></div><span class="count">Click on any bar to see the matching cases</span></div>
   <div class="mode-switch" role="group" aria-label="Chart measure">
     <span class="switch-label" id="modeLabel">Show</span>
     <div class="segmented" role="group" aria-labelledby="modeLabel">
@@ -159,17 +167,13 @@
   <div class="charts">
     <div class="chart-box">
       <h3 id="yearChartTitle">Fines per year — last 20 years (2007–2026)</h3>
-      <p class="chart-sub" id="yearChartSub">Live total imposed per decision year, € million, split Commission vs DPA. Years with no bar had no fine decision in scope.</p>
       <div id="chartYear" role="img" aria-label="Stacked bar chart per year from 2007 to 2026, split between European Commission and data protection authority fines. Click a coloured segment of a year bar to filter the case cards to exactly that enforcer's fine decisions in that year; click the bar background for all proceedings whose main date falls in that year. Full figures are in the data table below the charts."></div>
-      <p class="click-hint">Click the blue (Commission) or orange (DPA) part of a year bar to open the Cases page showing exactly that enforcer&rsquo;s fine decisions for that year &mdash; 2023, for example, is five DPA decisions and no Commission decision. Click the bar&rsquo;s background or its total instead to see every proceeding whose main date falls in that year. Click the same part again to clear it.</p>
-      <p class="chart-note">Year = decision date (announcement date where the decision was adopted days earlier — the two Meta decisions adopted 31 Dec 2022 and announced 4 Jan 2023 are counted in 2023). The 2018 bar is a single decision — Google Android, €4,125m final amount. In the count view, 2019 shows 3 and 2021 shows 4 because the annulled AdSense and Amazon Luxembourg decisions are counted as condemnations imposed, even though they add €0 in the money view.</p>
+      <div class="chart-foot"><button type="button" class="chart-about-link" data-about-link>About — how the fines are counted &rarr;</button></div>
     </div>
     <div class="chart-box">
       <h3 id="companyChartTitle">Fines per company</h3>
-      <p class="chart-sub" id="companyChartSub">Same decisions, grouped by company, € million, split Commission vs DPA. LinkedIn counts under Microsoft; WhatsApp / Instagram count under Meta.</p>
       <div id="chartCompany" role="img" aria-label="Stacked bar chart per company, split between European Commission and data protection authority fines. Click a company bar to filter the case cards to that company. Google is highest, then Meta, Apple, Microsoft and Amazon. NVIDIA has none. Full figures are in the data table below the charts."></div>
-      <p class="click-hint">Click a company bar (including NVIDIA’s €0 row) to open the Cases page filtered to that company. Click it again to clear it.</p>
-      <p class="chart-note">NVIDIA: €0 and 0 condemnations — no Commission fine and no EU DPA fine was found for 2007–2026; its items on the Cases page are litigation, a merger referral and a national probe, none with a fine. Microsoft without LinkedIn would be €1,481m across 3 decisions; LinkedIn is included above as a Microsoft subsidiary.</p>
+      <div class="chart-foot"><button type="button" class="chart-about-link" data-about-link>About — how the fines are counted &rarr;</button></div>
     </div>
   </div>
   <details style="margin-top:14px"><summary>References</summary>
