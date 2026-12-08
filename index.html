@@ -152,7 +152,7 @@
   <div class="focus-strip focus-strip-with-sub"><div class="focus-heading"><h2>In the news</h2><p class="section-sub">Current major stories from reputable sources.</p></div></div>
   <div class="news-grid" id="newsGrid"></div>
 
-  <div class="focus-strip focus-strip-with-sub"><div class="focus-heading"><h2>At a glance</h2><p class="section-sub">Navigate the historic record of platform regulation.</p></div><span class="count">Click on any bar to see the matching cases</span></div>
+  <div class="focus-strip focus-strip-with-sub"><div class="focus-heading"><h2>At a glance</h2><p class="section-sub">Navigate the historic record of platform regulation.</p></div><span class="count chart-hint"><span class="hint-desktop">Click on a bar to see its cases. Ctrl+Click selects/deselects</span><span class="hint-mobile">Tap on a bar to see its cases. Long-press selects/deselects</span></span></div>
   <div class="mode-switch" role="group" aria-label="Chart measure">
     <span class="switch-label" id="modeLabel">Show</span>
     <div class="segmented" role="group" aria-labelledby="modeLabel">
@@ -167,14 +167,21 @@
   <div class="charts">
     <div class="chart-box">
       <h3 id="yearChartTitle">Fines per year — last 20 years (2007–2026)</h3>
-      <div id="chartYear" role="img" aria-label="Stacked bar chart per year from 2007 to 2026, split between European Commission and data protection authority fines. Click a coloured segment of a year bar to filter the case cards to exactly that enforcer's fine decisions in that year; click the bar background for all proceedings whose main date falls in that year. Full figures are in the data table below the charts."></div>
+      <div id="chartYear" role="img" aria-label="Stacked bar chart per year from 2007 to 2026, split between European Commission and data protection authority fines. Click a coloured segment of a year bar to go to exactly that enforcer's fine decisions in that year; click the bar background to go to all proceedings whose main date falls in that year. Ctrl+Click — or a long-press on a touch screen — instead selects or deselects a bar without leaving this page. Full figures are in the data table below the charts."></div>
       <div class="chart-foot"><button type="button" class="chart-about-link" data-about-link>About — how the fines are counted &rarr;</button></div>
     </div>
     <div class="chart-box">
       <h3 id="companyChartTitle">Fines per company</h3>
-      <div id="chartCompany" role="img" aria-label="Stacked bar chart per company, split between European Commission and data protection authority fines. Click a company bar to filter the case cards to that company. Google is highest, then Meta, Apple, Microsoft and Amazon. NVIDIA has none. Full figures are in the data table below the charts."></div>
+      <div id="chartCompany" role="img" aria-label="Stacked bar chart per company, split between European Commission and data protection authority fines. Click a company bar to go to that company's case cards; Ctrl+Click — or a long-press on a touch screen — instead selects or deselects it without leaving this page. Google is highest, then Meta, Apple, Microsoft and Amazon. NVIDIA has none. Full figures are in the data table below the charts."></div>
       <div class="chart-foot"><button type="button" class="chart-about-link" data-about-link>About — how the fines are counted &rarr;</button></div>
     </div>
+  </div>
+  <div class="chart-selection" id="chartSelection" hidden>
+    <span id="chartSelectionText" aria-live="polite"></span>
+    <span class="chart-selection-actions">
+      <button type="button" class="btn active" id="chartSelectionView">View cases &rarr;</button>
+      <button type="button" class="btn" id="chartSelectionClear">Clear selection</button>
+    </span>
   </div>
   <details style="margin-top:14px"><summary>References</summary>
     <div id="fineTable" style="font-size:13.5px;color:var(--muted);line-height:1.7"></div>

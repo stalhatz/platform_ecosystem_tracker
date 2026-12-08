@@ -508,6 +508,22 @@ function renderActiveFilters(){
 function syncTagButtons(){
   document.querySelectorAll('.tagbtn').forEach(b=>{ b.classList.toggle('active',selectedTags.has(b.dataset.tag)); });
 }
+/* The Overview selection bar under the charts: it appears while a
+   Ctrl+Click / long-press chart selection is active, names what is selected, and
+   offers the deliberate jump (View cases) and the way out (Clear) —
+   so a selection built up on Overview is never a dead end. Only the
+   chart dimensions (year / enforcer / company) drive it. */
+function updateChartSelectionBar(){
+  const bar=document.getElementById('chartSelection');
+  if(!bar) return;
+  const parts=[];
+  if(chartYear) parts.push(String(chartYear)+(chartType==='DPA'?' · DPA only':chartType==='EC'?' · Commission only':''));
+  if(coSel.value) parts.push(coSel.value);
+  if(!parts.length){ bar.hidden=true; return; }
+  bar.hidden=false;
+  const txt=document.getElementById('chartSelectionText');
+  if(txt) txt.textContent='Selected: '+parts.join(' + ');
+}
 function apply(){
   const query=q.value.trim().toLowerCase(), co=coSel.value, basis=basisSel.value;
   let n=0;
@@ -540,7 +556,7 @@ function apply(){
   const rb=document.getElementById('resultsBar');
   if(rb){ rb.innerHTML='<span><strong>'+n+' of '+totalCards+' cards shown</strong></span><span class="rb-note">'+(n===totalCards?'No filters active.':'Filters are applied below \u2014 clear them from the chips above the list.')+'</span>'; }
   const es=document.getElementById('emptyState'); if(es) es.classList.toggle('hidden', n!==0);
-  renderActiveFilters(); syncTagButtons(); renderTagCloud();
+  renderActiveFilters(); syncTagButtons(); renderTagCloud(); updateChartSelectionBar();
   if(window.__refreshChartSelection) window.__refreshChartSelection();
 }
 function toggleTag(t){
@@ -601,14 +617,39 @@ window.__tracker={
   getType:()=>chartType,
   getCompany:()=>coSel.value,
   getCountry:()=>coverageCountry,
-  setYear(y){ if(chartYear===y&&!chartType){ chartYear=null; } else { chartYear=y; chartType=null; } apply(); if(chartYear) scrollToCards(); },
-  setYearType(y,t){ if(chartYear===y&&chartType===t){ chartYear=null; chartType=null; } else { chartYear=y; chartType=t; } apply(); if(chartYear) scrollToCards(); },
-  setCompany(co){ coSel.value=(coSel.value===co?'':co); apply(); if(coSel.value) scrollToCards(); },
+  /* Ctrl+Click (Cmd+Click on Mac), or a long-press on a touch screen:
+     select / deselect only — the selection is outlined on both charts
+     and the filters combine (year + enforcer + company), but the reader
+     stays on Overview. Selecting an already selected bar again
+     deselects that dimension. */
+  toggleYear(y){ if(chartYear===y&&!chartType){ chartYear=null; chartType=null; } else { chartYear=y; chartType=null; } apply(); },
+  toggleYearType(y,t){ if(chartYear===y&&chartType===t){ chartYear=null; chartType=null; } else { chartYear=y; chartType=t; } apply(); },
+  toggleCompany(co){ coSel.value=(coSel.value===co?'':co); apply(); },
+  /* Straight click: take the reader to the cards showing exactly what the
+     clicked bar shows. The clicked dimension is set (never toggled off by
+     a plain click — deselecting is Ctrl+Click's / long-press's job),
+     any selection already made on the other chart is kept, so the two
+     combine, and the view jumps to Cases. */
+  jumpYear(y){ chartYear=y; chartType=null; apply(); scrollToCards(); },
+  jumpYearType(y,t){ chartYear=y; chartType=t; apply(); scrollToCards(); },
+  jumpCompany(co){ coSel.value=co; apply(); scrollToCards(); },
+  /* Legacy names: a plain (keyboard / programmatic) activation is a jump. */
+  setYear(y){ this.jumpYear(y); },
+  setYearType(y,t){ this.jumpYearType(y,t); },
+  setCompany(co){ this.jumpCompany(co); },
   setCountry(country){ coverageCountry=(coverageCountry===country?null:country); apply(); if(coverageCountry) scrollToCards(); }
 };
 function showView(name,opts){
   opts=opts||{};
   const changed=name!==currentView;
+  /* Returning to Overview always resets the filter state — every filter:
+     search, company, basis, tags, chart year / enforcer, country. This
+     runs for every route into Overview: the nav link, the brand and
+     footer links, and Back / Forward (the popstate handler below calls
+     showView with fromPop), so a reader who went to Cases with chart
+     filters on and comes back — however they come back — starts clean,
+     with both charts back to their unselected state. */
+  if(name==='overview' && typeof clearAll==='function') clearAll();
   currentView=name;
   if(modalOpenState && !opts.keepModal) hideModalDOM();
   document.querySelectorAll('.view-panel').forEach(pn=>{ pn.hidden = pn.id!=='view-'+name; });
@@ -720,9 +761,15 @@ document.addEventListener('keydown',function(e){
   document.querySelectorAll('[data-about-link]').forEach(function(b){ b.addEventListener('click',function(){ showView('about'); }); });
 })();
 function scrollToCards(){
-  showView('cases');
+  /* noScroll:true is essential: showView() otherwise starts its own smooth
+     scroll to the top, and the scrollIntoView below then starts a second
+     smooth scroll back down 60ms later — the two compete and the page
+     visibly scrolls up then down (back-and-forth). With noScroll there is
+     exactly one motion: straight to the results bar. */
+  showView('cases',{noScroll:true});
   const target=document.getElementById('resultsBar');
-  if(target) setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),60);
+  if(target) requestAnimationFrame(()=>requestAnimationFrame(()=>target.scrollIntoView({behavior:'smooth',block:'start'})));
+  else window.scrollTo({top:0,behavior:'smooth'});
 }
 /* Move the (non-sticky) filter bar into the Cases page */
 (function(){ const slot=document.getElementById('controlsSlot'); const ctl=document.querySelector('.controls'); if(slot&&ctl) slot.appendChild(ctl); })();
@@ -1053,28 +1100,99 @@ function val(f){ return MODE==="money" ? liveAmt(f) : 1; }
 function fmtM(v){ return v>=1000 ? "€"+(v/1000).toFixed(2).replace(/\.?0+$/,"")+"bn" : "€"+(Math.round(v*100)/100)+"m"; }
 function fmtVal(v){ return MODE==="money" ? fmtM(v) : String(Math.round(v)); }
 function fmtAxisM(v){ return v===0 ? "0" : (v/1000)+"k"; }
+function fmtAxisTick(v){
+  if(MODE!=="money") return String(v);
+  if(v===0) return "0";
+  if(Math.abs(v)<1000) return String(v);
+  return (v/1000)+"k";
+}
+function crossFilterState(){
+  var selCo="", selYear=null, selType=null;
+  if(window.__tracker){
+    try{ selCo=window.__tracker.getCompany()||""; }catch(e){}
+    try{ var y=window.__tracker.getYear(); selYear=(y===null||y===undefined||y==="")?null:Number(y); }catch(e){}
+    try{ selType=window.__tracker.getType()||null; }catch(e){}
+  }
+  return {selCo:selCo, selYear:selYear, selType:selType};
+}
+function axisStep(maxV,kind){
+  if(MODE==="count"){
+    if(maxV<=5) return 1;
+    if(maxV<=12) return 2;
+    return 5;
+  }
+  if(kind==="year"){
+    if(maxV<=50) return 10;
+    if(maxV<=200) return 50;
+    if(maxV<=600) return 100;
+    if(maxV<=1500) return 250;
+    if(maxV<=3000) return 500;
+    return 1000;
+  }
+  if(maxV<=50) return 10;
+  if(maxV<=200) return 50;
+  if(maxV<=600) return 100;
+  if(maxV<=1500) return 500;
+  if(maxV<=3500) return 1000;
+  return 3000;
+}
+function updateChartTitles(){
+  var st=crossFilterState();
+  var money=MODE==="money";
+  var yearEl=document.getElementById('yearChartTitle');
+  var coEl=document.getElementById('companyChartTitle');
+  if(yearEl){
+    if(st.selCo){
+      yearEl.textContent = money ? ("Fines for "+st.selCo+" — per year (2007–2026)") : ("Condemnations for "+st.selCo+" — per year (2007–2026)");
+    } else {
+      yearEl.textContent = money ? "Fines per year — last 20 years (2007–2026)" : "Condemnations per year — last 20 years (2007–2026)";
+    }
+  }
+  if(coEl){
+    if(st.selYear){
+      var suffix = st.selType==="EC" ? " · Commission only" : st.selType==="DPA" ? " · DPA only" : "";
+      coEl.textContent = money ? ("Fines per company in "+st.selYear+suffix) : ("Condemnations per company in "+st.selYear+suffix);
+    } else {
+      coEl.textContent = money ? "Fines per company" : "Condemnations per company";
+    }
+  }
+  var yc=document.getElementById('chartYear');
+  if(yc){
+    yc.setAttribute('aria-label', st.selCo
+      ? ("Stacked bar chart per year from 2007 to 2026 for "+st.selCo+" only, split between European Commission and data protection authority fines. Values reflect the company selected on the company chart. Click a coloured segment of a year bar to go to exactly that enforcer's fine decisions in that year; click the bar background to go to all proceedings whose main date falls in that year. Ctrl+Click — or a long-press on a touch screen — instead selects or deselects a bar without leaving this page.")
+      : "Stacked bar chart per year from 2007 to 2026, split between European Commission and data protection authority fines. Click a coloured segment of a year bar to go to exactly that enforcer's fine decisions in that year; click the bar background to go to all proceedings whose main date falls in that year. Ctrl+Click — or a long-press on a touch screen — instead selects or deselects a bar without leaving this page. Full figures are in the data table below the charts.");
+  }
+  var cc=document.getElementById('chartCompany');
+  if(cc){
+    cc.setAttribute('aria-label', st.selYear
+      ? ("Stacked bar chart per company in "+st.selYear+(st.selType?(" ("+(st.selType==="EC"?"Commission":"DPA")+" only)"):"")+", split between European Commission and data protection authority fines. Values reflect the year selected on the year chart. Click a company bar to go to that company's case cards; Ctrl+Click — or a long-press on a touch screen — instead selects or deselects it without leaving this page.")
+      : "Stacked bar chart per company, split between European Commission and data protection authority fines. Click a company bar to go to that company's case cards; Ctrl+Click — or a long-press on a touch screen — instead selects or deselects it without leaving this page. Full figures are in the data table below the charts.");
+  }
+}
 function updateTotals(){
-  const liveTotal=FINES.reduce((s,f)=>s+liveAmt(f),0);
-  const liveN=FINES.filter(f=>!f.annulled).length;
-  const ecTotal=FINES.filter(f=>f.type==="EC").reduce((s,f)=>s+liveAmt(f),0);
-  const dpaTotal=FINES.filter(f=>f.type==="DPA").reduce((s,f)=>s+liveAmt(f),0);
-  document.getElementById('yearChartTitle').textContent = MODE==="money" ? "Fines per year — last 20 years (2007–2026)" : "Condemnations per year — last 20 years (2007–2026)";
-  document.getElementById('companyChartTitle').textContent = MODE==="money" ? "Fines per company" : "Condemnations per company";
+  updateChartTitles();
 }
 function renderYear(){
+  updateChartTitles();
   const years=[]; for(let y=2007;y<=2026;y++) years.push(y);
   const byYear={}; years.forEach(y=>byYear[y]={EC:0,DPA:0,total:0});
-  FINES.forEach(f=>{ const v=val(f); byYear[f.year][f.type]+=v; byYear[f.year].total+=v; });
-  const maxV=Math.max.apply(null,years.map(y=>byYear[y].total));
-  const step = MODE==="money" ? 1000 : 2;
-  const yMax=Math.max(step,Math.ceil(maxV/step)*step);
+  /* Cross-filter: this chart is filtered by the OTHER chart's selection
+     (company), never by its own year selection — so selecting a company
+     re-renders every year bar to that company's fines only, while the
+     year bars stay comparable with each other. */
+  const _stY=crossFilterState();
+  const _srcY=_stY.selCo ? FINES.filter(f=>f.co===_stY.selCo) : FINES;
+  _srcY.forEach(f=>{ const v=val(f); if(!byYear[f.year]) return; byYear[f.year][f.type]+=v; byYear[f.year].total+=v; });
+  const maxV=Math.max.apply(null,years.map(y=>byYear[y].total).concat([0]));
+  const step = axisStep(maxV,"year");
+  const yMax=Math.max(step,Math.ceil((maxV||step)/step)*step);
   const W=560,H=300,ml=44,mr=6,mt=22,mb=44;
   const pw=W-ml-mr, ph=H-mt-mb, bw=pw/years.length;
   let s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
   for(let t=0;t<=yMax;t+=step){
     const y=mt+ph-(t/yMax)*ph;
     s+='<line class="grid-line" x1="'+ml+'" y1="'+y+'" x2="'+(W-mr)+'" y2="'+y+'"/>';
-    s+='<text class="muted-t" x="'+(ml-6)+'" y="'+(y+4)+'" font-size="10.5" text-anchor="end">'+(MODE==="money"?fmtAxisM(t):t)+'</text>';
+    s+='<text class="muted-t" x="'+(ml-6)+'" y="'+(y+4)+'" font-size="10.5" text-anchor="end">'+fmtAxisTick(t)+'</text>';
   }
   s+='<text class="muted-t" x="'+ml+'" y="12" font-size="10.5">'+(MODE==="money"?"€ million":"decisions")+'</text>';
   const selYear=window.__tracker?window.__tracker.getYear():null;
@@ -1083,10 +1201,11 @@ function renderYear(){
     if(d.total>0){
       const hEC=(d.EC/yMax)*ph, hDPA=(d.DPA/yMax)*ph, yTop=mt+ph-hEC-hDPA;
       const cls='bar-click'+(selYear?(Number(selYear)===yr?' bar-sel':' bar-dim'):'');
-      s+='<g class="'+cls+'" data-chart-year="'+yr+'" tabindex="0" role="button" aria-label="Filter cards to year '+yr+'">';
-      s+='<rect x="'+x+'" y="'+mt+'" width="'+bw+'" height="'+ph+'" fill="transparent"></rect>';
-      if(hDPA>0) s+='<rect data-seg="DPA" x="'+(x+2)+'" y="'+(mt+ph-hDPA)+'" width="'+(bw-4)+'" height="'+hDPA+'" rx="2" fill="'+TYPE_COLORS.DPA+'"><title>'+yr+' DPA: '+fmtVal(d.DPA)+' — click to filter cards to '+yr+' DPA cases only</title></rect>';
-      if(hEC>0) s+='<rect data-seg="EC" x="'+(x+2)+'" y="'+yTop+'" width="'+(bw-4)+'" height="'+hEC+'" rx="2" fill="'+TYPE_COLORS.EC+'"><title>'+yr+' Commission: '+fmtVal(d.EC)+' — click to filter cards to '+yr+' Commission cases only</title></rect>';
+      s+='<g class="'+cls+'" data-chart-year="'+yr+'" tabindex="0" role="button" aria-label="Year '+yr+': click to see its cases, Ctrl+Click or long-press to select or deselect it">';
+      s+='<rect class="bar-hit" x="'+x+'" y="'+mt+'" width="'+bw+'" height="'+ph+'" fill="transparent"></rect>';
+      if(hDPA>0) s+='<rect data-seg="DPA" x="'+(x+2)+'" y="'+(mt+ph-hDPA)+'" width="'+(bw-4)+'" height="'+hDPA+'" rx="2" fill="'+TYPE_COLORS.DPA+'"><title>'+yr+' DPA'+(_stY.selCo?(' · '+_stY.selCo):'')+': '+fmtVal(d.DPA)+' — click to see '+yr+' DPA cases · Ctrl+Click or long-press to select / deselect</title></rect>';
+      if(hEC>0) s+='<rect data-seg="EC" x="'+(x+2)+'" y="'+yTop+'" width="'+(bw-4)+'" height="'+hEC+'" rx="2" fill="'+TYPE_COLORS.EC+'"><title>'+yr+' Commission'+(_stY.selCo?(' · '+_stY.selCo):'')+': '+fmtVal(d.EC)+' — click to see '+yr+' Commission cases · Ctrl+Click or long-press to select / deselect</title></rect>';
+      s+='<rect class="bar-outline" x="'+(x+2)+'" y="'+yTop+'" width="'+(bw-4)+'" height="'+(hEC+hDPA)+'" rx="2"></rect>';
       s+='<text x="'+(x+bw/2)+'" y="'+(yTop-5)+'" font-size="10" font-weight="700" text-anchor="middle">'+fmtVal(d.total)+'</text>';
       s+='</g>';
     }
@@ -1099,34 +1218,55 @@ function renderYear(){
   document.getElementById('chartYear').innerHTML=s;
 }
 function renderCompany(){
+  updateChartTitles();
   const byCo={}; COMPANIES.forEach(c=>byCo[c]={EC:0,DPA:0,total:0});
-  FINES.forEach(f=>{ const v=val(f); byCo[f.co][f.type]+=v; byCo[f.co].total+=v; });
+  /* Cross-filter: this chart is filtered by the OTHER chart's selection
+     (year + enforcer segment), never by its own company selection — so
+     selecting a year (or a single EC / DPA segment of a year) re-renders
+     every company bar to that year / segment only, while the company
+     bars stay comparable with each other. In count mode an annulled
+     decision still counts as 1 (val()), in money mode as €0. */
+  const _stC=crossFilterState();
+  const _srcC=FINES.filter(f=>{
+    if(_stC.selYear && f.year!==_stC.selYear) return false;
+    if(_stC.selType && f.type!==_stC.selType) return false;
+    return true;
+  });
+  _srcC.forEach(f=>{ const v=val(f); if(!byCo[f.co]) return; byCo[f.co][f.type]+=v; byCo[f.co].total+=v; });
   const rows=COMPANIES.map(c=>({co:c,EC:byCo[c].EC,DPA:byCo[c].DPA,v:byCo[c].total})).sort((a,b)=>b.v-a.v);
-  const maxV=Math.max.apply(null,rows.map(r=>r.v));
-  const step = MODE==="money" ? 3000 : 5;
-  const xMax=Math.max(step,Math.ceil(maxV/step)*step);
+  const maxV=Math.max.apply(null,rows.map(r=>r.v).concat([0]));
+  const step = axisStep(maxV,"company");
+  const xMax=Math.max(step,Math.ceil((maxV||step)/step)*step);
   const W=560,rowH=42,ml=86,mr=64,mt=22,mb=26; /* H = 22 + 6*42 + 26 = 300, matching the year chart's 560x300 viewBox so both charts render at the same height */
   const H=mt+rows.length*rowH+mb, pw=W-ml-mr;
   let s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
   for(let t=0;t<=xMax;t+=step){
     const x=ml+(t/xMax)*pw;
     s+='<line class="grid-line" x1="'+x+'" y1="'+mt+'" x2="'+x+'" y2="'+(H-mb)+'"/>';
-    s+='<text class="muted-t" x="'+x+'" y="'+(H-mb+16)+'" font-size="10.5" text-anchor="middle">'+(MODE==="money"?fmtAxisM(t):t)+'</text>';
+    s+='<text class="muted-t" x="'+x+'" y="'+(H-mb+16)+'" font-size="10.5" text-anchor="middle">'+fmtAxisTick(t)+'</text>';
   }
   s+='<text class="muted-t" x="'+ml+'" y="12" font-size="10.5">'+(MODE==="money"?"€ million":"decisions")+'</text>';
   const selCo=window.__tracker?window.__tracker.getCompany():"";
   rows.forEach((r,i)=>{
     const y=mt+i*rowH, wEC=(r.EC/xMax)*pw, wDPA=(r.DPA/xMax)*pw;
     const cls='bar-click'+(selCo?(selCo===r.co?' bar-sel':' bar-dim'):'');
-    s+='<g class="'+cls+'" data-chart-company="'+r.co+'" tabindex="0" role="button" aria-label="Filter cards to '+r.co+'">';
-    s+='<rect x="0" y="'+y+'" width="'+W+'" height="'+rowH+'" fill="transparent"></rect>';
+    s+='<g class="'+cls+'" data-chart-company="'+r.co+'" tabindex="0" role="button" aria-label="'+r.co+': click to see its cases, Ctrl+Click or long-press to select or deselect it">';
+    s+='<rect class="bar-hit" x="0" y="'+y+'" width="'+W+'" height="'+rowH+'" fill="transparent"></rect>';
     s+='<text x="'+(ml-8)+'" y="'+(y+rowH/2+4)+'" font-size="12" font-weight="700" text-anchor="end">'+r.co+'</text>';
     if(r.v>0){
-      if(wEC>0) s+='<rect x="'+ml+'" y="'+(y+8)+'" width="'+wEC+'" height="'+(rowH-16)+'" rx="3" fill="'+TYPE_COLORS.EC+'"><title>'+r.co+' Commission: '+fmtVal(r.EC)+' — click to filter cards to '+r.co+'</title></rect>';
-      if(wDPA>0) s+='<rect x="'+(ml+wEC)+'" y="'+(y+8)+'" width="'+wDPA+'" height="'+(rowH-16)+'" rx="3" fill="'+TYPE_COLORS.DPA+'"><title>'+r.co+' DPA: '+fmtVal(r.DPA)+' — click to filter cards to '+r.co+'</title></rect>';
+      if(wEC>0) s+='<rect x="'+ml+'" y="'+(y+8)+'" width="'+wEC+'" height="'+(rowH-16)+'" rx="3" fill="'+TYPE_COLORS.EC+'"><title>'+r.co+' Commission'+(_stC.selYear?(' · '+_stC.selYear):'')+': '+fmtVal(r.EC)+' — click to see '+r.co+' cases · Ctrl+Click or long-press to select / deselect</title></rect>';
+      if(wDPA>0) s+='<rect x="'+(ml+wEC)+'" y="'+(y+8)+'" width="'+wDPA+'" height="'+(rowH-16)+'" rx="3" fill="'+TYPE_COLORS.DPA+'"><title>'+r.co+' DPA'+(_stC.selYear?(' · '+_stC.selYear):'')+': '+fmtVal(r.DPA)+' — click to see '+r.co+' cases · Ctrl+Click or long-press to select / deselect</title></rect>';
+      s+='<rect class="bar-outline" x="'+ml+'" y="'+(y+8)+'" width="'+(wEC+wDPA)+'" height="'+(rowH-16)+'" rx="3"></rect>';
       s+='<text x="'+(ml+wEC+wDPA+7)+'" y="'+(y+rowH/2+4)+'" font-size="11.5" font-weight="700">'+fmtVal(r.v)+'</text>';
     } else {
-      s+='<text class="muted-t" x="'+(ml+2)+'" y="'+(y+rowH/2+4)+'" font-size="11.5">'+(MODE==="money"?"€0 — no fine found — click to filter cards":"0 — no condemnation found — click to filter cards")+'</text>';
+      var _zeroTxt;
+      if(_stC.selYear){
+        var _tn=_stC.selType ? (TYPE_NAMES[_stC.selType]+" ") : "";
+        _zeroTxt = MODE==="money" ? ("€0 — no "+_tn+"fine in "+_stC.selYear+" — click to see its cases") : ("0 — no "+_tn+"condemnation in "+_stC.selYear+" — click to see its cases");
+      } else {
+        _zeroTxt = MODE==="money" ? "€0 — no fine found — click to see its cases" : "0 — no condemnation found — click to see its cases";
+      }
+      s+='<text class="muted-t" x="'+(ml+2)+'" y="'+(y+rowH/2+4)+'" font-size="11.5">'+_zeroTxt+'</text>';
     }
     s+='</g>';
   });
@@ -1140,23 +1280,81 @@ function renderTable(){
     f.year+" · "+f.co+" · "+(f.annulled?("Annulled — "+fmtM(f.amount)+" excluded") : fmtM(f.amount))+" · "+TYPE_NAMES[f.type]+" — "+f.label+" · "+f.status+'. Source: <a href="'+f.src+'" target="_blank" rel="noopener">'+f.srcLabel+'</a>'
   ).join("<br>");
 }
+/* While a touch long-press toggle is being swallowed, the click the
+   browser fires on finger-up must not also jump to Cases. The timestamp
+   lives outside bindChartClicks because a toggle re-renders the charts
+   (and rebinds their handlers) before that trailing click arrives, so
+   the new handlers still have to see it. */
+var chartLpSuppressUntil=0;
 function bindChartClicks(){
-  /* A click on one coloured segment of a year bar filters to that enforcer's
-     cases for the year (blue = Commission, orange = DPA) — a year like 2023,
-     whose fines are all DPA, therefore leads to DPA cards only. A click on
-     the rest of the bar (background / total) filters to the year as a whole. */
+  /* Three ways to activate a bar, on both charts:
+       — Ctrl+Click (Cmd+Click on Mac) selects / deselects and stays on
+         Overview: the bar is outlined, the other bars dim, and a
+         selection on one chart combines with a selection on the other.
+       — A long-press on a touch screen does exactly what Ctrl+Click
+         does — it is the mobile equivalent, there being no Ctrl key:
+         hold a bar for about half a second to select / deselect it.
+       — A straight click (or a tap) jumps to Cases showing exactly what
+         the clicked bar shows: one coloured segment of a year bar
+         (blue = Commission, orange = DPA) leads to that enforcer's
+         cases for the year — a year like 2023, whose fines are all DPA,
+         therefore leads to DPA cards only — while the rest of the bar
+         (background / total) leads to the year as a whole. A selection
+         already made on the other chart is kept, so the jump shows the
+         combination. Keyboard Enter / Space is a straight click. */
+  const selecting=e=>!!(e.ctrlKey||e.metaKey);
+  const lpSwallowed=e=>{ if(Date.now()<chartLpSuppressUntil){ e.stopPropagation(); return true; } return false; };
+  /* Long-press = Ctrl+Click for touch: arm a timer on touch pointerdown.
+     Lifting the finger early (a tap) or moving it (a scroll) cancels, so
+     taps and scrolling are untouched. When the timer fires, run the same
+     toggle a Ctrl+Click would, buzz briefly where the device supports
+     it, and swallow the click that follows on finger-up. */
+  const armLongPress=(g,fire)=>{
+    let timer=null, sx=0, sy=0;
+    const cancel=()=>{ if(timer){ clearTimeout(timer); timer=null; } g.classList.remove('bar-pressing'); };
+    g.addEventListener('pointerdown',e=>{
+      if(e.pointerType!=='touch'||!e.isPrimary) return;
+      sx=e.clientX; sy=e.clientY;
+      g.classList.add('bar-pressing');
+      timer=setTimeout(()=>{
+        timer=null;
+        g.classList.remove('bar-pressing');
+        chartLpSuppressUntil=Date.now()+800;
+        if(navigator.vibrate){ try{ navigator.vibrate(15); }catch(_){} }
+        fire(e);
+      },500);
+    });
+    g.addEventListener('pointermove',e=>{ if(timer&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)) cancel(); });
+    g.addEventListener('pointerup',cancel);
+    g.addEventListener('pointercancel',cancel);
+  };
   document.querySelectorAll('#chartYear [data-seg]').forEach(r=>{
-    r.addEventListener('click',e=>{ e.stopPropagation(); const g=r.closest('[data-chart-year]'); if(g&&window.__tracker) window.__tracker.setYearType(Number(g.dataset.chartYear), r.dataset.seg); });
+    r.addEventListener('click',e=>{ e.stopPropagation(); if(Date.now()<chartLpSuppressUntil) return; const g=r.closest('[data-chart-year]'); if(!g||!window.__tracker) return; const y=Number(g.dataset.chartYear); if(selecting(e)) window.__tracker.toggleYearType(y, r.dataset.seg); else window.__tracker.jumpYearType(y, r.dataset.seg); });
   });
   document.querySelectorAll('[data-chart-year]').forEach(g=>{
-    g.addEventListener('click',()=>{ if(window.__tracker) window.__tracker.setYear(Number(g.dataset.chartYear)); });
-    g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(window.__tracker) window.__tracker.setYear(Number(g.dataset.chartYear)); } });
+    g.addEventListener('click',e=>{ if(lpSwallowed(e)) return; if(!window.__tracker) return; const y=Number(g.dataset.chartYear); if(selecting(e)) window.__tracker.toggleYear(y); else window.__tracker.jumpYear(y); });
+    g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(window.__tracker) window.__tracker.jumpYear(Number(g.dataset.chartYear)); } });
+    armLongPress(g,downEvent=>{
+      if(!window.__tracker) return;
+      const seg=(downEvent.target&&downEvent.target.closest)?downEvent.target.closest('[data-seg]'):null;
+      const y=Number(g.dataset.chartYear);
+      if(seg) window.__tracker.toggleYearType(y, seg.dataset.seg); else window.__tracker.toggleYear(y);
+    });
   });
   document.querySelectorAll('[data-chart-company]').forEach(g=>{
-    g.addEventListener('click',()=>{ if(window.__tracker) window.__tracker.setCompany(g.dataset.chartCompany); });
-    g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(window.__tracker) window.__tracker.setCompany(g.dataset.chartCompany); } });
+    g.addEventListener('click',e=>{ if(lpSwallowed(e)) return; if(!window.__tracker) return; if(selecting(e)) window.__tracker.toggleCompany(g.dataset.chartCompany); else window.__tracker.jumpCompany(g.dataset.chartCompany); });
+    g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(window.__tracker) window.__tracker.jumpCompany(g.dataset.chartCompany); } });
+    armLongPress(g,()=>{ if(window.__tracker) window.__tracker.toggleCompany(g.dataset.chartCompany); });
   });
 }
+/* A long-press on Android Chrome would otherwise open a context menu
+   mid-press and break the gesture; suppress it on the chart bars. The
+   containers persist — only their inner SVG is re-rendered — so this
+   binds once, here, rather than inside bindChartClicks. */
+['chartYear','chartCompany'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) el.addEventListener('contextmenu',e=>{ if(e.target.closest&&e.target.closest('[data-chart-year],[data-chart-company]')) e.preventDefault(); });
+});
 window.__refreshChartSelection=function(){ renderYear(); renderCompany(); bindChartClicks(); };
 function renderAll(){ updateTotals(); renderYear(); renderCompany(); bindChartClicks(); }
 function setMode(m){
@@ -1170,6 +1368,15 @@ function setMode(m){
 }
 document.getElementById('modeMoney').addEventListener('click',()=>setMode("money"));
 document.getElementById('modeCount').addEventListener('click',()=>setMode("count"));
+/* Selection bar under the charts: View cases is the deliberate jump for a
+   chart selection (keeps every selected dimension); Clear drops the
+   whole filter state without leaving Overview. */
+(function(){
+  const viewBtn=document.getElementById('chartSelectionView');
+  if(viewBtn) viewBtn.addEventListener('click',()=>scrollToCards());
+  const clearBtn=document.getElementById('chartSelectionClear');
+  if(clearBtn) clearBtn.addEventListener('click',()=>clearAll());
+})();
 /* "In the news" cards — built solely from the NEWS_ITEMS list at the top
    of this file. The preview image is an <img>, not a CSS background, for
    the same reason as the hero photo: the served build rewrites CSS url()s

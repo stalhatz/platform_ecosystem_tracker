@@ -210,6 +210,16 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
 @media(prefers-color-scheme:dark){.muse-icon{color:#0082ff}}
 .hidden{display:none!important}
 .count{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
+/* Chart hint above the charts: two wordings, one per input type.
+   Desktop (mouse / fine pointer) gets the Click / Ctrl+Click wording;
+   touch devices get Tap / Long-press. Width is the fallback signal so
+   a narrow phone viewport shows the touch wording even where the
+   pointer media features are not reported. */
+.chart-hint .hint-mobile{display:none}
+@media (hover:none) and (pointer:coarse),(max-width:700px){
+  .chart-hint .hint-desktop{display:none}
+  .chart-hint .hint-mobile{display:inline}
+}
 .charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
 @media(max-width:860px){.charts{grid-template-columns:1fr}}
 .chart-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;height:100%}
@@ -265,13 +275,26 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
 .law-card h3{margin:0 0 4px;font-size:16px}
 .law-card p{margin:0 0 8px;font-size:13.5px;color:var(--muted);line-height:1.55}
 .law-card .vote{font-weight:700;color:var(--ink);font-size:13.5px}
-.chart-box svg .bar-click{cursor:pointer}
+.chart-box svg .bar-click{cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y}
 .chart-box svg .bar-click:hover{opacity:.82}
 .chart-box svg .bar-click:focus{outline:none}
-.chart-box svg .bar-click:focus rect{stroke:var(--ink);stroke-width:2}
+.chart-box svg .bar-hit{stroke:none!important}
+.chart-box svg .bar-outline{fill:none;stroke:transparent;stroke-width:1.25;pointer-events:none}
+.chart-box svg .bar-click:focus .bar-outline{stroke:var(--ink)}
+/* While a touch long-press is being held (before it fires the toggle at
+   ~500ms), the bar shows a muted outline so the press registers. */
+.chart-box svg .bar-click.bar-pressing .bar-outline{stroke:var(--muted)}
 .chart-box svg .bar-dim{opacity:.28}
-.chart-box svg .bar-sel rect{stroke:var(--ink);stroke-width:2.5}
+.chart-box svg .bar-sel .bar-outline{stroke:var(--ink);stroke-width:1.25}
 .click-hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+/* Overview chart-selection bar: appears under the charts while a
+   Ctrl+Click / long-press selection is active (year / enforcer / company), naming the
+   selection and carrying the deliberate View cases jump and Clear.
+   Hidden attribute drives visibility — the [hidden] rule below is
+   needed because display:flex here would otherwise beat it. */
+.chart-selection{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14px;font-weight:600}
+.chart-selection[hidden]{display:none!important}
+.chart-selection-actions{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
 /* lean law cards — teaser + vote line only; the full story opens in the modal */
 .law-card{display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
 .law-card:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
@@ -498,20 +521,42 @@ select#tagSelect{min-width:220px;max-width:100%}
    so the cards read the same in light and dark mode. --- */
 .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
 @media(max-width:900px){.news-grid{grid-template-columns:1fr}}
-.news-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#0b1420;color:#fff;text-decoration:none;isolation:isolate;transition:border-color .18s ease,box-shadow .18s ease}
+/* Corner construction — deliberately NOT the case-card construction, and
+   that difference is what the reader saw. A .card paints its own solid
+   background, so the browser antialiases its 1px border and outer radius
+   in one pass. A news card's visible fill is instead two full-bleed
+   layers with square corners (the photo, the scrim) that used to rely
+   solely on overflow:hidden + border-radius to be cut round. Chromium
+   antialiases that clip; Firefox clips composited children — an <img>
+   above all — with a hard mask, so the curve came out stair-stepped,
+   and the dark photo against the light page background made every step
+   show. Three changes make Firefox render the same curve Chromium does:
+   (1) both fill layers round themselves with the inner radius (outer
+   radius minus the 1px frame), so their own antialiased corners do the
+   work and the overflow clip is only a safety net whose hard edge falls
+   under the frame; (2) the card's own border is transparent and the
+   visible frame is the ::before overlay below — a plain 1px border on
+   its own layer, painted above the photo and antialiased exactly like
+   a case card's border; it is sized with inset:-1px so it sits exactly
+   where the card's border sat, reserving the same 1px in layout;
+   (3) the card's own dark background still paints the outer radius, so
+   the fill layers' corner pixels blend toward the card, not the page. */
+.news-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;border:1px solid transparent;border-radius:var(--radius);overflow:hidden;background:#0b1420;color:#fff;text-decoration:none;isolation:isolate;transition:box-shadow .18s ease}
 @media(max-width:900px){.news-card{min-height:380px}}
-.news-card:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
+.news-card::before{content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none;border:1px solid var(--line);border-radius:var(--radius);transition:border-color .18s ease}
+.news-card:hover{box-shadow:0 4px 18px rgba(10,18,32,.08)}
+.news-card:hover::before{border-color:var(--muted)}
 .news-card:hover .news-title{text-decoration:underline;text-underline-offset:3px}
 .news-card:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
-.news-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;pointer-events:none;display:block}
-.news-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(180deg,rgba(7,13,24,.28) 0%,rgba(7,13,24,.52) 22%,rgba(7,13,24,.86) 52%,rgba(7,13,24,.97) 100%)}
+.news-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;pointer-events:none;display:block;border-radius:calc(var(--radius) - 1px)}
+.news-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:calc(var(--radius) - 1px);background-image:linear-gradient(180deg,rgba(7,13,24,.28) 0%,rgba(7,13,24,.52) 22%,rgba(7,13,24,.86) 52%,rgba(7,13,24,.97) 100%)}
 .news-body{position:relative;z-index:2;padding:18px}
 .news-meta{margin:0 0 8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#dbe4f0}
 .news-source{color:var(--yellow);font-weight:600}
 .news-title{margin:0;font-size:17.5px;line-height:1.32;font-weight:700;letter-spacing:-.01em;color:#fff}
 .news-summary{margin:8px 0 0;font-size:14px;line-height:1.55;color:#dbe4f0}
 .news-read{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#fff}
-@media(prefers-reduced-motion:reduce){.news-card{transition:none}}
+@media(prefers-reduced-motion:reduce){.news-card,.news-card::before{transition:none}}
 /* company snapshot cards open the full company profile modal */
 .snap{cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
 .snap:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
