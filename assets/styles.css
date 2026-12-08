@@ -2,15 +2,16 @@
    Extracted from the former inline <style> block in index.html; content is unchanged.
    This file lives in assets/ because the internal previewer serves only index.html
    plus files under assets/ — a root-level styles.css would not load there.
-   Image URLs below are therefore relative to assets/ itself (e.g. url("hero-berlaymont.jpg")).
-   If this file is ever moved to the project root, restore the assets/ prefix on those URLs.
-   The Berlaymont photo is the exception. Its background-image rule is
-   repeated in a small <style> block in index.html, written from the document with the
-   full assets/ path, because the published build resolves image references written
-   in the markup but not the bare filenames written in this file. The hero title's
-   brush highlight is not an image reference at all: the stroke is an inline <svg>
-   in the markup (see the h1 em rule below), so no path, cascade order or
-   background-image handling can lose it. */
+   The Berlaymont hero photo is not referenced from CSS at all: the served
+   build rewrites every CSS url() pointing at a local file to a transparent
+   placeholder, which silently dropped the photo when it was a .top
+   background. It is an <img class="hero-bg"> in the markup instead, sized
+   and cropped by the .hero-bg rule below, with the darkening gradient on
+   a .top::after overlay layer above the photo (a background-image on .top
+   itself would paint behind the <img> and be covered by it). The hero title's brush
+   highlight is likewise not an image reference: the stroke is an inline
+   <svg> in the markup (see the h1 em rule below), so no path, cascade
+   order or background-image handling can lose it. */
 :root{
   --bg:#f4f5f3; --surface:#ffffff; --surface2:#eef1ee; --ink:#121a26; --muted:#5a6575; --line:#dde1da;
   --eu:#003078; --eu2:#004494; --link:#004494; --yellow:#ffcc00; --red:#b42318; --green:#067647; --amber:#b54708; --chip:#e8edf3;
@@ -29,14 +30,21 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55}
 a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
-.top{overflow-x:clip;background-color:#0b1420;background-image:linear-gradient(100deg,rgba(7,13,24,.93) 0%,rgba(7,13,24,.85) 48%,rgba(7,13,24,.60) 100%),url("hero-berlaymont.jpg");background-size:cover;background-position:center 42%;color:#fff;border-bottom:1px solid #0b1420}
+.top{position:relative;overflow:hidden;background-color:#0b1420;color:#fff;border-bottom:1px solid #0b1420}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:0;pointer-events:none}
+/* Darkening overlay: a ::after layer above the photo (z-index 1) and below
+   the text (z-index 2). It cannot live in .top's background-image: a
+   background paints behind child elements, so the <img> photo covered it
+   and the white hero text sat on the un-darkened photo. */
+.top::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(100deg,rgba(7,13,24,.93) 0%,rgba(7,13,24,.85) 48%,rgba(7,13,24,.60) 100%)}
+.top>.wrap{position:relative;z-index:2}
 .top .kicker{color:#ffcc00}
 .top h1{color:#fff}
 .top .lede{color:#dbe4f0}
 .top .hero-stats div b{color:#fff}
 .top .hero-stats div span{color:#cbd7e8}
 .hero-credit{margin:16px 0 0;font-size:11.5px;color:#cbd7e8}
-@media(max-width:700px){.top{background-image:linear-gradient(180deg,rgba(7,13,24,.90) 0%,rgba(7,13,24,.82) 100%),url("hero-berlaymont.jpg");background-position:center}}
+@media(max-width:700px){.top::after{background-image:linear-gradient(180deg,rgba(7,13,24,.90) 0%,rgba(7,13,24,.82) 100%)}.hero-bg{object-position:center}}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .hero{padding:28px 0 22px;display:grid;grid-template-columns:1.5fr .9fr;gap:28px}
 @media(max-width:800px){.hero{grid-template-columns:1fr}}
@@ -151,7 +159,55 @@ button.chip-link:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 details+details{margin-top:8px}
 summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
-.footer{margin:40px 0 30px;padding:18px;background:var(--surface2);border-radius:12px;font-size:13px;color:var(--muted)}
+/* --- Site footer: a proper full-width footer replacing the old one-line
+   .footer box. It sits outside <main>, on the inverted panel colours
+   (--inv-bg / --inv-fg flip as a pair, so it is dark navy in light mode
+   and light in dark mode, like the .meta-box). Structure: brand column
+   with the logo mark, an Explore column whose buttons switch views
+   (wired in app.js via data-footer-view), and a "This snapshot" column
+   carrying the old footer's info — last-updated date, the will-move
+   warning and the About link — laid out as a small facts list. The
+   closing credit line sits under a hairline at the very end. --- */
+.site-footer{margin-top:48px;background:var(--inv-bg);color:var(--inv-fg);padding:40px 0 max(30px,env(safe-area-inset-bottom,0px))}
+.footer-main{display:grid;grid-template-columns:1.35fr .55fr 1fr;gap:36px}
+@media(max-width:860px){.footer-main{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.footer-main{grid-template-columns:1fr;gap:28px}}
+.footer-logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--inv-fg)}
+.footer-logo:hover{text-decoration:underline;text-underline-offset:3px}
+.footer-logo:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:10px}
+.footer-logo-mark{flex:none;display:inline-flex;border-radius:9px;box-shadow:0 0 0 1px color-mix(in srgb,var(--inv-fg) 22%,transparent)}
+.footer-logo-mark svg{display:block}
+.footer-logo-text{font-family:"Newsreader",serif;font-weight:800;font-size:21px;letter-spacing:-.01em;line-height:1.2}
+.footer-logo-text span{color:var(--yellow)}
+@media(prefers-color-scheme:dark){.footer-logo-text span{color:#004494}.footer-logo:focus-visible,.footer-nav button:focus-visible,.footer-muse:focus-visible{outline-color:#004494}}
+.footer-tagline{margin:14px 0 0;font-size:14px;line-height:1.6;color:color-mix(in srgb,var(--inv-fg) 78%,transparent);max-width:36ch}
+.footer-companies{margin:10px 0 0;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.04em;color:color-mix(in srgb,var(--inv-fg) 60%,transparent)}
+.site-footer h3{margin:2px 0 12px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--inv-fg) 62%,transparent)}
+.footer-nav{list-style:none;margin:0;padding:0;display:grid;gap:2px;justify-items:start}
+.footer-nav button{background:none;border:0;padding:5px 0;font:inherit;font-size:14px;font-weight:600;color:var(--inv-fg);cursor:pointer;text-align:left}
+.footer-nav button:hover{text-decoration:underline;text-underline-offset:3px}
+.footer-nav button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-radius:3px}
+.footer-facts{margin:0 0 12px;display:grid;gap:8px}
+.footer-facts div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:baseline}
+.footer-facts dt{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:color-mix(in srgb,var(--inv-fg) 62%,transparent)}
+.footer-facts dd{margin:0;font-size:13.5px;font-weight:600}
+.footer-snapshot p{margin:0;font-size:13.5px;line-height:1.6;color:color-mix(in srgb,var(--inv-fg) 78%,transparent)}
+.footer-snapshot p+p{margin-top:8px}
+.footer-snapshot a{color:var(--inv-fg);font-weight:600}
+.footer-credit{margin-top:36px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--inv-fg) 20%,transparent)}
+.footer-credit p{margin:0;font-size:13.5px;line-height:1.6;color:color-mix(in srgb,var(--inv-fg) 78%,transparent)}
+.footer-muse{display:inline-flex;align-items:center;gap:5px;color:var(--inv-fg);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.footer-muse:hover{text-decoration-thickness:2px}
+.footer-muse:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-radius:3px}
+/* Muse logo in the credit line: the M-spark itself, with no disc or
+   background behind it — it sits directly against the footer background.
+   The viewBox in the markup is cropped tight to the spark, so at
+   34×22px it reads clearly larger than the old 20px badge. It is stroked
+   in currentColor, coloured here against the footer: a lightened blue
+   (#5aa9ff) that stands out on the dark footer in light mode, and the
+   mark's original blue (#0082ff) on the light footer in dark mode. */
+.muse-icon{width:34px;height:22px;flex:none;display:block;color:#5aa9ff}
+@media(prefers-color-scheme:dark){.muse-icon{color:#0082ff}}
 .hidden{display:none!important}
 .count{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
 .charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
@@ -364,7 +420,7 @@ select#tagSelect{min-width:220px;max-width:100%}
 @media(min-width:700px){.modal{border-radius:16px}}
 .modal h3{font-size:21px;line-height:1.25;margin:8px 0}
 .modal p{color:var(--muted);font-size:14.5px;line-height:1.6}
-.modal-close{float:right;min-height:40px;min-width:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer}
+.modal-close{position:absolute;top:14px;right:14px;z-index:10;display:flex;align-items:center;justify-content:center;min-height:40px;min-width:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;pointer-events:auto}
 .empty-state{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted)}
 /* Dates — option A: monospace, but a better, tighter monospace. JetBrains Mono
    is a narrower, more compact mono than IBM Plex Mono; at a slightly smaller
@@ -404,6 +460,12 @@ select#tagSelect{min-width:220px;max-width:100%}
 .modal{position:relative}
 .modal::before{content:"";position:absolute;z-index:0;top:14px;right:-36px;width:330px;height:330px;background-image:var(--modal-logo,none);background-size:contain;background-repeat:no-repeat;background-position:top right;opacity:.08;pointer-events:none}
 .modal>*{position:relative;z-index:1}
+/* The close button must stay above #modalBody: both are .modal>* (position:relative,
+   z-index:1), and #modalBody comes later in the DOM, so its full-width box used to
+   paint — and hit-test — over the old floated button, swallowing every click on the
+   ×. This higher-specificity rule restores the button to its own top layer. */
+.modal>.modal-close{position:absolute;z-index:10}
+.modal #modalBody>:first-child{padding-right:52px}
 @media(prefers-color-scheme:dark){.modal::before{opacity:.10}}
 .co-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px}
 .co-badge img{width:100%;height:100%;object-fit:contain;display:block}
