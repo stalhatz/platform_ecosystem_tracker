@@ -10,20 +10,34 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,700;6..72,800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 <style>
-/* Hero darkening overlay only. The Berlaymont photo itself is an <img>
-   in the markup below (class .hero-bg), not a CSS background: the served
-   build rewrites every CSS url() pointing at a local file to a
-   transparent placeholder, which silently dropped the photo, while an
-   <img> src in the markup is served as-is. The gradient is painted by a
-   .top::after layer above the photo and below the text — as .top's own
-   background-image it sat behind the <img> and was covered by it, leaving
-   the white text on the un-darkened photo. The gradient uses no url(),
-   so it is safe here; it is repeated in this block, after the stylesheet,
-   so it wins over the copy in assets/styles.css. The title's yellow
-   brush highlight is likewise an inline <svg> in the markup. */
+/* Critical hero rules, inline on purpose. The Berlaymont photo is an
+   <img> in the markup below (class .hero-bg), not a CSS background: the
+   internal build rewrites every CSS url() pointing at a local file to a
+   transparent placeholder, which silently dropped the photo when it was
+   a background, while an <img> src in the markup is served as-is.
+   These rules live in this block — part of index.html itself, after the
+   stylesheet link, so they win ties — because on GitHub Pages the
+   external assets/styles.css can be served stale from a browser cache
+   while index.html is fresh. With an older cached stylesheet the hero
+   broke in Firefox: that sheet predates the <img>, so it had no
+   .hero-bg rule (the photo rendered in-flow at its natural 1500px
+   width, pushing the title below it) and it still painted the photo as
+   a .top background (a second, darker copy beside/behind the first,
+   with a seam at the natural width). Pinning the layout here makes the
+   hero correct no matter which copy of styles.css a browser holds:
+   .top is the positioning frame with any background image explicitly
+   off, the photo is absolutely stretched over it and cover-cropped,
+   and the darkening gradient rides on a .top::after layer above the
+   photo and below the text (as .top's own background-image it would
+   paint behind the <img> and be covered by it). The gradient uses no
+   url(), so nothing here can be rewritten away. The same rules also
+   exist in assets/styles.css; this block is the guarantee. The title's
+   yellow brush highlight is likewise an inline <svg> in the markup. */
+.top{position:relative;overflow:hidden;background-image:none}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 42%;z-index:0;pointer-events:none;display:block}
 .top::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(100deg,rgba(7,13,24,.93) 0%,rgba(7,13,24,.85) 48%,rgba(7,13,24,.60) 100%)}
 .top>.wrap{position:relative;z-index:2}
-@media(max-width:700px){.top::after{background-image:linear-gradient(180deg,rgba(7,13,24,.90) 0%,rgba(7,13,24,.82) 100%)}}
+@media(max-width:700px){.top::after{background-image:linear-gradient(180deg,rgba(7,13,24,.90) 0%,rgba(7,13,24,.82) 100%)}.hero-bg{object-position:center}}
 </style>
 </head>
 <body>
