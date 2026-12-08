@@ -254,6 +254,25 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
 .segmented button{min-height:38px;border:0;border-radius:999px;background:transparent;color:var(--ink);padding:0 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .segmented button.active{background:var(--inv-bg);color:var(--inv-fg)}
 .stack-legend{display:flex;flex-wrap:wrap;gap:8px;margin:0;align-items:center}
+/* Enforcer legend items are real toggle buttons (not static swatches):
+   clicking one filters both charts and the cards to that enforcer only;
+   clicking it again (or leaving both off) shows all enforcers. They must
+   read as controls at rest — button chrome, pointer cursor, hover lift —
+   and the selected state must be unmistakable: the button fills with its
+   enforcer's colour, turns white, and gains a "✓ only" state label (the
+   .legend-state span, filled by the ::after below). Unselected buttons
+   stay on the plain surface with just their coloured dot. */
+button.legend-btn{font:inherit;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;min-height:34px;padding:6px 12px;box-shadow:0 1px 2px rgba(10,18,32,.08);transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease,color .15s ease}
+button.legend-btn:hover{border-color:var(--muted);box-shadow:0 2px 8px rgba(10,18,32,.12);text-decoration:underline;text-underline-offset:3px}
+button.legend-btn:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
+button.legend-btn .legend-state{display:none;font-weight:700;letter-spacing:.02em}
+button.legend-btn[aria-pressed="true"]{color:#fff;text-decoration:none}
+button.legend-btn[aria-pressed="true"] .legend-state{display:inline}
+button.legend-btn[aria-pressed="true"] .legend-state::before{content:"✓ only";margin-left:7px;padding-left:7px;border-left:1px solid rgba(255,255,255,.45)}
+button.legend-btn[aria-pressed="true"] .dot{background:#fff!important;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+button.legend-btn[data-enforcer="EC"][aria-pressed="true"]{background:#004494;border-color:#004494}
+button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;border-color:#b54708}
+@media(prefers-reduced-motion:reduce){button.legend-btn{transition:none}}
 .totals{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 14px}
 .totals h3{margin:0 0 6px;font-size:17px}
 .totals p{margin:0 0 8px;font-size:14px;color:var(--muted);line-height:1.6}

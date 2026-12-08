@@ -481,7 +481,7 @@ document.getElementById('dpaGrid').innerHTML = dpa.map(c=>card(c,'DPA')).join(''
 const q=document.getElementById('q'), coSel=document.getElementById('company'), basisSel=document.getElementById('basis'), countEl=document.getElementById('count');
 const selectedTags=new Set();
 let chartYear=null;
-let chartType=null; /* null | "EC" | "DPA" — set when a single coloured segment of a year bar is clicked */
+let chartType=null; /* null | "EC" | "DPA" — the enforcer filter, set ONLY by the legend toggle buttons above the charts (both off = all enforcers). Clicking a year bar never sets it: a year bar always means the whole year, EC + DPA together. */
 let coverageCountry=null;
 function renderTagCloud(){
   const counts={};
@@ -495,7 +495,8 @@ function renderTagCloud(){
 function renderActiveFilters(){
   const parts=[];
   selectedTags.forEach(t=>{ parts.push({kind:'tag',val:t,label:'Tag: '+t}); });
-  if(chartYear) parts.push({kind:'year',val:String(chartYear),label:'Chart year: '+chartYear+(chartType==='DPA'?' · DPA only':chartType==='EC'?' · Commission only':'')});
+  if(chartYear) parts.push({kind:'year',val:String(chartYear),label:'Chart year: '+chartYear});
+  if(chartType) parts.push({kind:'enforcer',val:chartType,label:'Enforcer: '+(chartType==='EC'?'European Commission only':'Data Protection Authorities only')});
   if(coverageCountry) parts.push({kind:'country',val:coverageCountry,label:'Country: '+coverageCountry});
   if(coSel.value) parts.push({kind:'company',val:coSel.value,label:'Company: '+coSel.value});
   if(basisSel.value) parts.push({kind:'basis',val:basisSel.value,label:'Basis: '+basisSel.value});
@@ -513,11 +514,20 @@ function syncTagButtons(){
    offers the deliberate jump (View cases) and the way out (Clear) —
    so a selection built up on Overview is never a dead end. Only the
    chart dimensions (year / enforcer / company) drive it. */
+/* The legend toggle buttons mirror chartType: exactly one can be on at
+   a time, both off means all enforcers. aria-pressed drives the filled
+   selected styling in styles.css. */
+function syncLegendButtons(){
+  document.querySelectorAll('.legend-btn[data-enforcer]').forEach(b=>{
+    b.setAttribute('aria-pressed', chartType===b.dataset.enforcer ? 'true' : 'false');
+  });
+}
 function updateChartSelectionBar(){
   const bar=document.getElementById('chartSelection');
   if(!bar) return;
   const parts=[];
-  if(chartYear) parts.push(String(chartYear)+(chartType==='DPA'?' · DPA only':chartType==='EC'?' · Commission only':''));
+  if(chartYear) parts.push(String(chartYear));
+  if(chartType) parts.push(chartType==='EC'?'European Commission only':'Data Protection Authorities only');
   if(coSel.value) parts.push(coSel.value);
   if(!parts.length){ bar.hidden=true; return; }
   bar.hidden=false;
@@ -535,14 +545,11 @@ function apply(){
     const okB=!basis||el.dataset.basis===basis;
     const okT=selectedTags.size===0||Array.from(selectedTags).every(t=>cardTags.includes(t));
     const okY=!chartYear||cardYears.includes(String(chartYear));
+    /* The enforcer filter is independent of the year: set only by the
+       legend buttons, it keeps just that enforcer's cards, in any year. */
     const okEnf=!chartType||el.dataset.enforcer===chartType;
-    /* A coloured-segment click (chartType set) is stricter than a whole-bar
-       click: it shows only the fine decisions that make up that segment of
-       the bar — cards carrying that fine year — not every proceeding whose
-       dates mention the year. */
-    const okSeg=!chartType||el.dataset.fineyear===String(chartYear);
     const okCountry=!coverageCountry||el.dataset.country===coverageCountry;
-    const show=okQ&&okC&&okB&&okT&&okY&&okEnf&&okSeg&&okCountry;
+    const show=okQ&&okC&&okB&&okT&&okY&&okEnf&&okCountry;
     el.classList.toggle('hidden',!show); if(show)n++;
   });
   /* A group heading (Commission / national DPAs) is only shown while its
@@ -556,7 +563,7 @@ function apply(){
   const rb=document.getElementById('resultsBar');
   if(rb){ rb.innerHTML='<span><strong>'+n+' of '+totalCards+' cards shown</strong></span><span class="rb-note">'+(n===totalCards?'No filters active.':'Filters are applied below \u2014 clear them from the chips above the list.')+'</span>'; }
   const es=document.getElementById('emptyState'); if(es) es.classList.toggle('hidden', n!==0);
-  renderActiveFilters(); syncTagButtons(); renderTagCloud(); updateChartSelectionBar();
+  renderActiveFilters(); syncTagButtons(); renderTagCloud(); updateChartSelectionBar(); syncLegendButtons();
   if(window.__refreshChartSelection) window.__refreshChartSelection();
 }
 function toggleTag(t){
@@ -603,7 +610,8 @@ document.addEventListener('click',e=>{
   if(cb){
     const k=cb.dataset.clearKind;
     if(k==='tag') selectedTags.delete(cb.dataset.clearVal);
-    if(k==='year'){ chartYear=null; chartType=null; }
+    if(k==='year'){ chartYear=null; }
+    if(k==='enforcer'){ chartType=null; }
     if(k==='country') coverageCountry=null;
     if(k==='company') coSel.value='';
     if(k==='basis') basisSel.value='';
@@ -622,16 +630,28 @@ window.__tracker={
      and the filters combine (year + enforcer + company), but the reader
      stays on Overview. Selecting an already selected bar again
      deselects that dimension. */
-  toggleYear(y){ if(chartYear===y&&!chartType){ chartYear=null; chartType=null; } else { chartYear=y; chartType=null; } apply(); },
-  toggleYearType(y,t){ if(chartYear===y&&chartType===t){ chartYear=null; chartType=null; } else { chartYear=y; chartType=t; } apply(); },
+  /* A year bar always means the whole year (EC + DPA together): toggling
+     or jumping a year never touches the legend's enforcer filter, and
+     the enforcer filter never changes which year is selected. */
+  toggleYear(y){ chartYear=(chartYear===y?null:y); apply(); },
+  /* Legacy segment entry points: a click anywhere on a year bar —
+     coloured segment included — is a whole-year click now, so these
+     ignore the segment's enforcer and behave exactly like the plain
+     year calls. Enforcer selection lives only in toggleEnforcer. */
+  toggleYearType(y,t){ this.toggleYear(y); },
   toggleCompany(co){ coSel.value=(coSel.value===co?'':co); apply(); },
+  /* The legend buttons: click an enforcer to show only that enforcer
+     in both charts and the cards; click it again to go back to all
+     enforcers. Selecting one enforcer replaces the other. */
+  toggleEnforcer(t){ chartType=(chartType===t?null:t); apply(); },
+  setEnforcer(t){ chartType=t||null; apply(); },
   /* Straight click: take the reader to the cards showing exactly what the
      clicked bar shows. The clicked dimension is set (never toggled off by
      a plain click — deselecting is Ctrl+Click's / long-press's job),
      any selection already made on the other chart is kept, so the two
      combine, and the view jumps to Cases. */
-  jumpYear(y){ chartYear=y; chartType=null; apply(); scrollToCards(); },
-  jumpYearType(y,t){ chartYear=y; chartType=t; apply(); scrollToCards(); },
+  jumpYear(y){ chartYear=y; apply(); scrollToCards(); },
+  jumpYearType(y,t){ this.jumpYear(y); },
   jumpCompany(co){ coSel.value=co; apply(); scrollToCards(); },
   /* Legacy names: a plain (keyboard / programmatic) activation is a jump. */
   setYear(y){ this.jumpYear(y); },
@@ -1141,32 +1161,33 @@ function updateChartTitles(){
   var money=MODE==="money";
   var yearEl=document.getElementById('yearChartTitle');
   var coEl=document.getElementById('companyChartTitle');
+  var enfSuffix = st.selType==="EC" ? " · Commission only" : st.selType==="DPA" ? " · DPA only" : "";
   if(yearEl){
     if(st.selCo){
-      yearEl.textContent = money ? ("Fines for "+st.selCo+" — per year (2007–2026)") : ("Condemnations for "+st.selCo+" — per year (2007–2026)");
+      yearEl.textContent = (money ? ("Fines for "+st.selCo+" — per year") : ("Condemnations for "+st.selCo+" — per year"))+enfSuffix;
     } else {
-      yearEl.textContent = money ? "Fines per year — last 20 years (2007–2026)" : "Condemnations per year — last 20 years (2007–2026)";
+      yearEl.textContent = (money ? "Fines per year" : "Condemnations per year")+enfSuffix;
     }
   }
   if(coEl){
     if(st.selYear){
-      var suffix = st.selType==="EC" ? " · Commission only" : st.selType==="DPA" ? " · DPA only" : "";
-      coEl.textContent = money ? ("Fines per company in "+st.selYear+suffix) : ("Condemnations per company in "+st.selYear+suffix);
+      coEl.textContent = (money ? ("Fines per company in "+st.selYear) : ("Condemnations per company in "+st.selYear))+enfSuffix;
     } else {
-      coEl.textContent = money ? "Fines per company" : "Condemnations per company";
+      coEl.textContent = (money ? "Fines per company" : "Condemnations per company")+enfSuffix;
     }
   }
   var yc=document.getElementById('chartYear');
   if(yc){
-    yc.setAttribute('aria-label', st.selCo
-      ? ("Stacked bar chart per year from 2007 to 2026 for "+st.selCo+" only, split between European Commission and data protection authority fines. Values reflect the company selected on the company chart. Click a coloured segment of a year bar to go to exactly that enforcer's fine decisions in that year; click the bar background to go to all proceedings whose main date falls in that year. Ctrl+Click — or a long-press on a touch screen — instead selects or deselects a bar without leaving this page.")
-      : "Stacked bar chart per year from 2007 to 2026, split between European Commission and data protection authority fines. Click a coloured segment of a year bar to go to exactly that enforcer's fine decisions in that year; click the bar background to go to all proceedings whose main date falls in that year. Ctrl+Click — or a long-press on a touch screen — instead selects or deselects a bar without leaving this page. Full figures are in the data table below the charts.");
+    var enfNote = st.selType ? (" Showing "+(st.selType==="EC"?"European Commission":"Data Protection Authorities")+" fines only, as selected with the Enforcer buttons above the charts.") : "";
+    yc.setAttribute('aria-label', (st.selCo
+      ? ("Stacked bar chart per year from 2007 to 2026 for "+st.selCo+" only, split between European Commission and Data Protection Authorities fines. Values reflect the company selected on the company chart.")
+      : "Stacked bar chart per year from 2007 to 2026, split between European Commission and Data Protection Authorities fines.")+enfNote+" Click a year bar — anywhere on it — to go to all proceedings whose main date falls in that year, both enforcers together unless an Enforcer button is selected. Ctrl+Click — or a long-press on a touch screen — instead selects or deselects a bar without leaving this page. Full figures are in the data table below the charts.");
   }
   var cc=document.getElementById('chartCompany');
   if(cc){
-    cc.setAttribute('aria-label', st.selYear
-      ? ("Stacked bar chart per company in "+st.selYear+(st.selType?(" ("+(st.selType==="EC"?"Commission":"DPA")+" only)"):"")+", split between European Commission and data protection authority fines. Values reflect the year selected on the year chart. Click a company bar to go to that company's case cards; Ctrl+Click — or a long-press on a touch screen — instead selects or deselects it without leaving this page.")
-      : "Stacked bar chart per company, split between European Commission and data protection authority fines. Click a company bar to go to that company's case cards; Ctrl+Click — or a long-press on a touch screen — instead selects or deselects it without leaving this page. Full figures are in the data table below the charts.");
+    cc.setAttribute('aria-label', (st.selYear
+      ? ("Stacked bar chart per company in "+st.selYear+(st.selType?(" ("+(st.selType==="EC"?"Commission":"DPA")+" only)"):"")+", split between European Commission and Data Protection Authorities fines. Values reflect the year selected on the year chart.")
+      : ("Stacked bar chart per company, split between European Commission and Data Protection Authorities fines."+(st.selType?(" Showing "+(st.selType==="EC"?"European Commission":"Data Protection Authorities")+" fines only, as selected with the Enforcer buttons above the charts."):"")))+" Click a company bar to go to that company's case cards; Ctrl+Click — or a long-press on a touch screen — instead selects or deselects it without leaving this page. Full figures are in the data table below the charts.");
   }
 }
 function updateTotals(){
@@ -1176,12 +1197,16 @@ function renderYear(){
   updateChartTitles();
   const years=[]; for(let y=2007;y<=2026;y++) years.push(y);
   const byYear={}; years.forEach(y=>byYear[y]={EC:0,DPA:0,total:0});
-  /* Cross-filter: this chart is filtered by the OTHER chart's selection
-     (company), never by its own year selection — so selecting a company
-     re-renders every year bar to that company's fines only, while the
-     year bars stay comparable with each other. */
+  /* Cross-filter: this chart is filtered by the company selection and
+     by the legend's enforcer filter, never by its own year selection —
+     so selecting a company (or one enforcer) re-renders every year bar
+     to that subset only, while the year bars stay comparable. */
   const _stY=crossFilterState();
-  const _srcY=_stY.selCo ? FINES.filter(f=>f.co===_stY.selCo) : FINES;
+  const _srcY=FINES.filter(f=>{
+    if(_stY.selCo && f.co!==_stY.selCo) return false;
+    if(_stY.selType && f.type!==_stY.selType) return false;
+    return true;
+  });
   _srcY.forEach(f=>{ const v=val(f); if(!byYear[f.year]) return; byYear[f.year][f.type]+=v; byYear[f.year].total+=v; });
   const maxV=Math.max.apply(null,years.map(y=>byYear[y].total).concat([0]));
   const step = axisStep(maxV,"year");
@@ -1203,8 +1228,8 @@ function renderYear(){
       const cls='bar-click'+(selYear?(Number(selYear)===yr?' bar-sel':' bar-dim'):'');
       s+='<g class="'+cls+'" data-chart-year="'+yr+'" tabindex="0" role="button" aria-label="Year '+yr+': click to see its cases, Ctrl+Click or long-press to select or deselect it">';
       s+='<rect class="bar-hit" x="'+x+'" y="'+mt+'" width="'+bw+'" height="'+ph+'" fill="transparent"></rect>';
-      if(hDPA>0) s+='<rect data-seg="DPA" x="'+(x+2)+'" y="'+(mt+ph-hDPA)+'" width="'+(bw-4)+'" height="'+hDPA+'" rx="2" fill="'+TYPE_COLORS.DPA+'"><title>'+yr+' DPA'+(_stY.selCo?(' · '+_stY.selCo):'')+': '+fmtVal(d.DPA)+' — click to see '+yr+' DPA cases · Ctrl+Click or long-press to select / deselect</title></rect>';
-      if(hEC>0) s+='<rect data-seg="EC" x="'+(x+2)+'" y="'+yTop+'" width="'+(bw-4)+'" height="'+hEC+'" rx="2" fill="'+TYPE_COLORS.EC+'"><title>'+yr+' Commission'+(_stY.selCo?(' · '+_stY.selCo):'')+': '+fmtVal(d.EC)+' — click to see '+yr+' Commission cases · Ctrl+Click or long-press to select / deselect</title></rect>';
+      if(hDPA>0) s+='<rect data-seg="DPA" x="'+(x+2)+'" y="'+(mt+ph-hDPA)+'" width="'+(bw-4)+'" height="'+hDPA+'" rx="2" fill="'+TYPE_COLORS.DPA+'"><title>'+yr+' DPA'+(_stY.selCo?(' · '+_stY.selCo):'')+': '+fmtVal(d.DPA)+' — click anywhere on the '+yr+' bar to see all '+yr+' cases · Ctrl+Click or long-press to select / deselect</title></rect>';
+      if(hEC>0) s+='<rect data-seg="EC" x="'+(x+2)+'" y="'+yTop+'" width="'+(bw-4)+'" height="'+hEC+'" rx="2" fill="'+TYPE_COLORS.EC+'"><title>'+yr+' Commission'+(_stY.selCo?(' · '+_stY.selCo):'')+': '+fmtVal(d.EC)+' — click anywhere on the '+yr+' bar to see all '+yr+' cases · Ctrl+Click or long-press to select / deselect</title></rect>';
       s+='<rect class="bar-outline" x="'+(x+2)+'" y="'+yTop+'" width="'+(bw-4)+'" height="'+(hEC+hDPA)+'" rx="2"></rect>';
       s+='<text x="'+(x+bw/2)+'" y="'+(yTop-5)+'" font-size="10" font-weight="700" text-anchor="middle">'+fmtVal(d.total)+'</text>';
       s+='</g>';
@@ -1220,12 +1245,12 @@ function renderYear(){
 function renderCompany(){
   updateChartTitles();
   const byCo={}; COMPANIES.forEach(c=>byCo[c]={EC:0,DPA:0,total:0});
-  /* Cross-filter: this chart is filtered by the OTHER chart's selection
-     (year + enforcer segment), never by its own company selection — so
-     selecting a year (or a single EC / DPA segment of a year) re-renders
-     every company bar to that year / segment only, while the company
-     bars stay comparable with each other. In count mode an annulled
-     decision still counts as 1 (val()), in money mode as €0. */
+  /* Cross-filter: this chart is filtered by the year selection and the
+     legend's enforcer filter, never by its own company selection — so
+     selecting a year (or one enforcer) re-renders every company bar to
+     that subset only, while the company bars stay comparable with each
+     other. In count mode an annulled decision still counts as 1
+     (val()), in money mode as €0. */
   const _stC=crossFilterState();
   const _srcC=FINES.filter(f=>{
     if(_stC.selYear && f.year!==_stC.selYear) return false;
@@ -1295,13 +1320,13 @@ function bindChartClicks(){
          does — it is the mobile equivalent, there being no Ctrl key:
          hold a bar for about half a second to select / deselect it.
        — A straight click (or a tap) jumps to Cases showing exactly what
-         the clicked bar shows: one coloured segment of a year bar
-         (blue = Commission, orange = DPA) leads to that enforcer's
-         cases for the year — a year like 2023, whose fines are all DPA,
-         therefore leads to DPA cards only — while the rest of the bar
-         (background / total) leads to the year as a whole. A selection
-         already made on the other chart is kept, so the jump shows the
-         combination. Keyboard Enter / Space is a straight click. */
+         the clicked bar shows. A year bar means the WHOLE year wherever
+         it is clicked — coloured segment or background alike: segments
+         carry no click behaviour of their own, so their clicks simply
+         bubble up to the bar. Enforcer selection lives only in the
+         legend buttons above the charts, and a legend selection already
+         made is kept across the jump, so the jump shows the combination.
+         Keyboard Enter / Space is a straight click. */
   const selecting=e=>!!(e.ctrlKey||e.metaKey);
   const lpSwallowed=e=>{ if(Date.now()<chartLpSuppressUntil){ e.stopPropagation(); return true; } return false; };
   /* Long-press = Ctrl+Click for touch: arm a timer on touch pointerdown.
@@ -1328,18 +1353,10 @@ function bindChartClicks(){
     g.addEventListener('pointerup',cancel);
     g.addEventListener('pointercancel',cancel);
   };
-  document.querySelectorAll('#chartYear [data-seg]').forEach(r=>{
-    r.addEventListener('click',e=>{ e.stopPropagation(); if(Date.now()<chartLpSuppressUntil) return; const g=r.closest('[data-chart-year]'); if(!g||!window.__tracker) return; const y=Number(g.dataset.chartYear); if(selecting(e)) window.__tracker.toggleYearType(y, r.dataset.seg); else window.__tracker.jumpYearType(y, r.dataset.seg); });
-  });
   document.querySelectorAll('[data-chart-year]').forEach(g=>{
     g.addEventListener('click',e=>{ if(lpSwallowed(e)) return; if(!window.__tracker) return; const y=Number(g.dataset.chartYear); if(selecting(e)) window.__tracker.toggleYear(y); else window.__tracker.jumpYear(y); });
     g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(window.__tracker) window.__tracker.jumpYear(Number(g.dataset.chartYear)); } });
-    armLongPress(g,downEvent=>{
-      if(!window.__tracker) return;
-      const seg=(downEvent.target&&downEvent.target.closest)?downEvent.target.closest('[data-seg]'):null;
-      const y=Number(g.dataset.chartYear);
-      if(seg) window.__tracker.toggleYearType(y, seg.dataset.seg); else window.__tracker.toggleYear(y);
-    });
+    armLongPress(g,()=>{ if(window.__tracker) window.__tracker.toggleYear(Number(g.dataset.chartYear)); });
   });
   document.querySelectorAll('[data-chart-company]').forEach(g=>{
     g.addEventListener('click',e=>{ if(lpSwallowed(e)) return; if(!window.__tracker) return; if(selecting(e)) window.__tracker.toggleCompany(g.dataset.chartCompany); else window.__tracker.jumpCompany(g.dataset.chartCompany); });
@@ -1368,6 +1385,14 @@ function setMode(m){
 }
 document.getElementById('modeMoney').addEventListener('click',()=>setMode("money"));
 document.getElementById('modeCount').addEventListener('click',()=>setMode("count"));
+/* Enforcer legend buttons: the only place an enforcer can be selected.
+   Clicking toggles that enforcer in the tracker state; apply() then
+   re-filters both charts and the cards and syncLegendButtons() mirrors
+   the state back onto aria-pressed. The buttons are static markup (not
+   re-rendered), so this binds once, here. */
+document.querySelectorAll('.legend-btn[data-enforcer]').forEach(b=>{
+  b.addEventListener('click',()=>{ if(window.__tracker) window.__tracker.toggleEnforcer(b.dataset.enforcer); });
+});
 /* Selection bar under the charts: View cases is the deliberate jump for a
    chart selection (keeps every selected dimension); Clear drops the
    whole filter state without leaving Overview. */

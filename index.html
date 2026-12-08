@@ -159,20 +159,21 @@
       <button type="button" id="modeMoney" class="active" aria-pressed="true">Total fines (€)</button>
       <button type="button" id="modeCount" aria-pressed="false"># Condemnations</button>
     </div>
-    <div class="stack-legend" aria-label="Chart legend">
-      <span class="pill"><span class="dot" style="background:#004494"></span>European Commission</span>
-      <span class="pill"><span class="dot" style="background:#b54708"></span>Data protection authority (DPA)</span>
+    <div class="stack-legend" role="group" aria-label="Filter by enforcer">
+      <span class="switch-label" id="enforcerLabel">Enforcer</span>
+      <button type="button" class="pill legend-btn" data-enforcer="EC" aria-pressed="false" title="Show only European Commission fines — click again to show all enforcers"><span class="dot" style="background:#004494" aria-hidden="true"></span>European Commission<span class="legend-state" aria-hidden="true"></span></button>
+      <button type="button" class="pill legend-btn" data-enforcer="DPA" aria-pressed="false" title="Show only Data Protection Authorities fines — click again to show all enforcers"><span class="dot" style="background:#b54708" aria-hidden="true"></span>Data Protection Authorities (DPA)<span class="legend-state" aria-hidden="true"></span></button>
     </div>
   </div>
   <div class="charts">
     <div class="chart-box">
-      <h3 id="yearChartTitle">Fines per year — last 20 years (2007–2026)</h3>
-      <div id="chartYear" role="img" aria-label="Stacked bar chart per year from 2007 to 2026, split between European Commission and data protection authority fines. Click a coloured segment of a year bar to go to exactly that enforcer's fine decisions in that year; click the bar background to go to all proceedings whose main date falls in that year. Ctrl+Click — or a long-press on a touch screen — instead selects or deselects a bar without leaving this page. Full figures are in the data table below the charts."></div>
+      <h3 id="yearChartTitle">Fines per year</h3>
+      <div id="chartYear" role="img" aria-label="Stacked bar chart per year from 2007 to 2026, split between European Commission and Data Protection Authorities fines. Click a year bar — anywhere on it — to go to all proceedings whose main date falls in that year, both enforcers together; use the Enforcer buttons above the charts to show only one enforcer. Ctrl+Click — or a long-press on a touch screen — instead selects or deselects a bar without leaving this page. Full figures are in the data table below the charts."></div>
       <div class="chart-foot"><button type="button" class="chart-about-link" data-about-link>About — how the fines are counted &rarr;</button></div>
     </div>
     <div class="chart-box">
       <h3 id="companyChartTitle">Fines per company</h3>
-      <div id="chartCompany" role="img" aria-label="Stacked bar chart per company, split between European Commission and data protection authority fines. Click a company bar to go to that company's case cards; Ctrl+Click — or a long-press on a touch screen — instead selects or deselects it without leaving this page. Google is highest, then Meta, Apple, Microsoft and Amazon. NVIDIA has none. Full figures are in the data table below the charts."></div>
+      <div id="chartCompany" role="img" aria-label="Stacked bar chart per company, split between European Commission and Data Protection Authorities fines. Click a company bar to go to that company's case cards; Ctrl+Click — or a long-press on a touch screen — instead selects or deselects it without leaving this page. Google is highest, then Meta, Apple, Microsoft and Amazon. NVIDIA has none. Full figures are in the data table below the charts."></div>
       <div class="chart-foot"><button type="button" class="chart-about-link" data-about-link>About — how the fines are counted &rarr;</button></div>
     </div>
   </div>
