@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#003078">
 <title>EU vs GAFAMN Tracker — EU proceedings against Google, Apple, Meta, Amazon, Microsoft &amp; NVIDIA</title>
 <meta name="description" content="Platform ecosystems regulation in the EU. Tracking proceedings, fines and regulations — 80 proceedings against Google, Apple, Meta, Amazon, Microsoft &amp; NVIDIA.">
 <meta property="og:type" content="website">
@@ -53,6 +57,7 @@
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 42%;z-index:0;pointer-events:none;display:block}
 .top::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(100deg,rgba(7,13,24,.93) 0%,rgba(7,13,24,.85) 48%,rgba(7,13,24,.60) 100%)}
 .top>.wrap{position:relative;z-index:2}
+h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
 @media(max-width:700px){.top::after{background-image:linear-gradient(180deg,rgba(7,13,24,.90) 0%,rgba(7,13,24,.82) 100%)}.hero-bg{object-position:center}}
 </style>
 </head>
@@ -89,7 +94,7 @@
   <label for="company">Company</label>
   <select id="company"><option value="">All companies</option><option>Google</option><option>Apple</option><option>Meta</option><option>Amazon</option><option>Microsoft</option><option>NVIDIA</option></select>
   <label for="basis">Basis</label>
-  <select id="basis"><option value="">All bases</option><option>DMA</option><option>DSA</option><option>Antitrust</option><option>Merger</option><option>GDPR / ePrivacy</option><option>Other</option></select>
+  <select id="basis"><option value="">All bases</option><option>DMA</option><option>DSA</option><option>Antitrust</option><option>Merger</option><option>GDPR</option><option>ePrivacy</option><option>Other</option></select>
   <button class="btn" id="reset">Reset filters</button>
   <span class="count" id="count"></span>
   <label for="tagSelect">Tag</label>
@@ -211,7 +216,7 @@
   </div>
   <div class="note-frame" role="note" aria-labelledby="anchoringNoteTitle">
     <h3 id="anchoringNoteTitle">A note on &ldquo;anchoring&rdquo;</h3>
-    <p>There is no standard metric for how anchored a company is in the EU, and none of the six publishes what share of the value it creates in Europe stays in Europe. Company-commissioned footprint studies model indirect jobs and GDP contribution, but their methods and multipliers differ so widely they cannot be compared like-for-like. The company profiles therefore use directly observable figures &mdash; <strong>EU employees, EU investment, EU income tax from country-by-country reporting, and data-centre footprint</strong> &mdash; and do not combine them into a single anchoring score.</p>
+    <p>There is no standard metric for how anchored a company is in the EU, and none of the six publishes what share of the value it creates in Europe stays in Europe. Company-commissioned footprint studies model indirect jobs and GDP contribution, but they are the companies&rsquo; own reporting: their methods and multipliers differ so widely they cannot be compared like-for-like. Independent academic research is more cautious. <a href="https://ideas.repec.org/p/iza/izadps/dp944.html" target="_blank" rel="noopener">G&ouml;rg &amp; Greenaway&rsquo;s review</a> of the empirical literature (<em>World Bank Research Observer</em>, 2004) found robust support for positive spillovers from foreign investment to domestic firms &ldquo;at best mixed&rdquo;, and <a href="http://aei.pitt.edu/101953" target="_blank" rel="noopener">Di Ubaldo, Lawless &amp; Siedschlag (ESRI / OECD, 2018)</a>, using Irish firm-level data rather than company figures, found limited evidence that multinational presence raises domestic firms&rsquo; productivity &mdash; positive effects appeared mainly through supply chains, for domestic firms that themselves invest in R&amp;D. The company profiles therefore use directly observable figures &mdash; <strong>EU employees, EU investment, EU income tax from country-by-country reporting, data-centre footprint, and market valuation</strong> &mdash; and do not combine them into a single anchoring score.</p>
   </div>
 
   <h2>What could not be verified</h2>

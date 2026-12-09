@@ -66,7 +66,7 @@ h1{font-family:"Newsreader",serif;font-size:clamp(36px,5vw,62px);line-height:.95
    0.42em on each side, as the reader asked, and the text stays the
    paired dark --highlight-fg in both themes. */
 h1 em{position:relative;display:inline-block;font-style:normal;color:var(--highlight-fg);margin:-.04em -.42em;padding:.04em .42em}
-h1 em svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1 em svg{position:absolute;inset:0;width:100%;height:100%;display:block;transform:translate(-5px,-3px) rotate(2deg)}
 h1 em span{position:relative}
 .u-yellow{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:.11em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 .lede .u-yellow{text-decoration-thickness:3px;text-underline-offset:4px}
@@ -494,6 +494,31 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .facts-grid dt{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;line-height:1.45;padding-top:2px}
 .facts-grid dd{margin:0;font-weight:600;color:var(--ink);line-height:1.5;min-width:0}
 @media(max-width:560px){.facts-grid{grid-template-columns:132px minmax(0,1fr);column-gap:14px}}
+/* Modal references — an expandable field at the very bottom of every
+   modal (a native <details>, closed by default, so the modal still
+   opens on the facts). Fact values no longer carry dates, bases or
+   source notes inline in parentheses: each such note is a numbered
+   item in this field, tied to its value by an exponent-style
+   superscript number (.ref-mark) on the value itself. The modal's
+   sources, which used to run in one long inline "Sources: …" line,
+   sit in the same field under their own label. The base details /
+   summary chrome comes from the generic rules above; these rules add
+   only the modal-specific spacing and the list styling. */
+.modal-refs{margin-top:18px}
+.modal-refs summary{gap:8px}
+.refs-count{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;color:var(--muted)}
+.refs-body{padding:2px 0 2px}
+.refs-checked{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.refs-list{margin:0;padding-left:22px;font-size:13px;line-height:1.6;color:var(--muted)}
+.refs-list li+li{margin-top:5px}
+.refs-list li::marker{font-weight:700;color:var(--ink)}
+.refs-sources-label{margin:12px 0 4px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.refs-sources{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--muted)}
+.refs-sources li+li{margin-top:3px}
+/* Exponent-style reference number on a fact value (and on a case
+   modal's lead, for its source): small, raised, in the link colour so
+   it reads as an annotation marker, never as part of the value. */
+sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;color:var(--link);margin-left:2px;white-space:nowrap}
 /* about page */
 .about-prose{max-width:72ch}
 .about-prose p{color:var(--muted);font-size:15px;line-height:1.7}
