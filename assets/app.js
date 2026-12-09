@@ -27,6 +27,42 @@ const NEWS_ITEMS=[
  {title:"EU ban on AI 'nudification' apps starts to apply",summary:"The EU ban on AI apps that create non-consensual intimate images has started to apply. Platforms and app stores are being asked how such apps are made available and what measures stop them being downloaded.",source:"European Commission",date:"2 December 2026",url:"https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",image:"assets/news-ec-nudification.jpg"},
  {title:"Commission preliminarily finds Meta in breach of the Digital Services Act for failure to protect Instagram and Facebook users from scam advertisements",summary:"The Commission has preliminarily found that Meta did not do enough to protect Facebook and Instagram users from scam advertisements under the Digital Services Act. Meta can now reply before the Commission takes a final decision.",source:"European Commission",date:"3 December 2026",url:"https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2670",image:"assets/news-ec-meta-scam-ads.jpg"}
 ];
+/* ==========================================================================
+   SITE METADATA — the page's own metadata as a table. The <head> in
+   index.html carries the same values for crawlers and no-JS readers;
+   applySiteMeta() (called at the end of this file) writes these values
+   into the live document, so this table is the one to edit — a rebuild
+   copies it into the <head> markup. Per-record metadata does NOT live
+   here: cases, laws and companies each carry their own metadata in
+   their own tables (CASE_META / CASE_TAGS, LAW_CARD_META, COMPANY_CARD_META).
+   ========================================================================== */
+const SITE_META={
+ title:"EU vs GAFAMN Tracker — EU proceedings against Google, Apple, Meta, Amazon, Microsoft & NVIDIA",
+ description:"Platform ecosystems regulation in the EU. Tracking proceedings, fines and regulations — 80 proceedings against Google, Apple, Meta, Amazon, Microsoft & NVIDIA.",
+ siteName:"EU vs GAFAMN Tracker",
+ ogTitle:"EU vs GAFAMN Tracker — Platform ecosystems regulation in the EU",
+ url:"https://stalhatz.github.io/platform_ecosystem_tracker/",
+ image:"https://stalhatz.github.io/platform_ecosystem_tracker/assets/share.png",
+ imageWidth:1200,
+ imageHeight:630,
+ imageAlt:"EU vs GAFAMN Tracker — Platform ecosystems regulation in the EU. Tracking proceedings, fines and regulations.",
+ lastUpdated:"8 December 2026"
+};
+function applySiteMeta(){
+  document.title=SITE_META.title;
+  var set=function(sel,val){ var el=document.querySelector(sel); if(el&&val) el.setAttribute("content",val); };
+  set('meta[name="description"]',SITE_META.description);
+  set('meta[property="og:site_name"]',SITE_META.siteName);
+  set('meta[property="og:title"]',SITE_META.ogTitle);
+  set('meta[property="og:description"]',SITE_META.description.replace(/^Platform ecosystems regulation in the EU\. /,""));
+  set('meta[property="og:url"]',SITE_META.url);
+  set('meta[property="og:image"]',SITE_META.image);
+  set('meta[property="og:image:alt"]',SITE_META.imageAlt);
+  set('meta[name="twitter:title"]',SITE_META.ogTitle);
+  set('meta[name="twitter:description"]',SITE_META.description.replace(/^Platform ecosystems regulation in the EU\. /,""));
+  set('meta[name="twitter:image"]',SITE_META.image);
+  set('meta[name="twitter:image:alt"]',SITE_META.imageAlt);
+}
 const commission=[
  {co:"Google",sub:"Alphabet",title:"Search self-preferencing",basis:"DMA",legal:"DMA Art. 6(5)",status:"Decided — under appeal",cls:"s-decided",dates:"Opened 25 Mar 2024 · Decision 23 Jul 2026",stake:"€460m fine; comply in 60 days or periodic penalties up to 5% daily turnover",desc:"Ranking of Google's own shopping, hotel, transport and sports results over rivals.",src:"https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1670/IP_26_1670_EN.pdf",srcLabel:"Commission IP/26/1670"},
  {co:"Google",sub:"Alphabet",title:"Google Play steering",basis:"DMA",legal:"DMA Art. 5(4)",status:"Decided — under appeal",cls:"s-decided",dates:"Opened 25 Mar 2024 · Decision 23 Jul 2026",stake:"€430m fine (Google DMA total €890m)",desc:"Developers steering users to cheaper offers outside Play; steering fees at issue.",src:"https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1670/IP_26_1670_EN.pdf",srcLabel:"Commission IP/26/1670"},
@@ -70,46 +106,46 @@ const commission=[
  {co:"NVIDIA",sub:"France — national",title:"France: GPU / CUDA probe",basis:"Antitrust",legal:"French competition law (Art. 102 equivalent)",status:"Ongoing — national investigation",cls:"s-live",dates:"Raid Sep 2023 · Rapporteur 9 Jul 2026: “nearing the end”",stake:"Fine up to 10% worldwide turnover if infringement found; no SO yet",desc:"Autorité de la concurrence probe into CUDA dependence and investments in AI cloud providers (e.g. CoreWeave). No statement of objections yet, no timeline given.",src:"https://www.reuters.com/world/french-competition-authoritys-nvidia-probe-nearing-end-2026-07-09/",srcLabel:"Reuters — 9 Jul 2026"},
 ];
 const dpa=[
- {co:"Google",sub:"Ireland — DPC",title:"Location data (Web & App Activity, Location History)",basis:"GDPR / ePrivacy",legal:"GDPR — lawfulness, transparency, retention",status:"Decided — €403m fine",cls:"s-decided",dates:"Inquiry Feb 2020 · Decision 21 Sep 2026",stake:"Compliance order within 6 months (to ~Mar 2027); challenged in Irish High Court (reported)",desc:"Processing 25 May 2018–4 Feb 2020, after BEUC complaints. DPC fines list marks collection “Not Confirmed”.",src:"https://www.dataprotection.ie/en/news-media/latest-news/data-protection-commission-fines-google-eu403-million-following-inquiry-googles-processing-location",srcLabel:"Ireland DPC — 21 Sep 2026"},
- {co:"Google",sub:"Ireland — DPC",title:"PaLM 2 — DPIA inquiry",basis:"GDPR / ePrivacy",legal:"GDPR Art. 35 (DPIA) · s.110 inquiry",status:"Ongoing — no decision",cls:"s-live",dates:"Opened 12 Sep 2024",stake:"Listed as open in DPC AI report (Sep 2026)",desc:"Whether a data-protection impact assessment was required / carried out before processing for PaLM 2.",src:"https://datapacts.com/law/ireland/dpc/",srcLabel:"DPC tracker summary"},
- {co:"Google",sub:"Ireland — DPC",title:"Real-time bidding / adtech",basis:"GDPR / ePrivacy",legal:"GDPR — programmatic advertising",status:"Ongoing — draft prioritised",cls:"s-live",dates:"Opened May 2019",stake:"Art. 60 cooperation to start Q1 / early Q2 2027 (DPC, via MLex 18 Nov 2026)",desc:"Use of personal data in real-time bidding. Draft decision to be prioritised.",src:"https://www.mlex.com/mlex/data-privacy-security/articles/2551732/google-meta-x-to-see-irish-watchdog-push-to-finalize-gdpr-draft-decisions",srcLabel:"MLex — 18 Nov 2026"},
- {co:"Meta",sub:"Ireland — DPC",title:"Right of access — “hive” warehouse",basis:"GDPR / ePrivacy",legal:"GDPR — right of access (Veale complaint)",status:"Ongoing — draft prioritised",cls:"s-live",dates:"Inquiry since 2018",stake:"Draft decision prioritised (MLex, Nov 2026)",desc:"Complaint incl. data held in Meta's internal “hive” warehouse.",src:"https://www.mlex.com/mlex/data-privacy-security/articles/2551732/google-meta-x-to-see-irish-watchdog-push-to-finalize-gdpr-draft-decisions",srcLabel:"MLex — 18 Nov 2026"},
- {co:"Meta",sub:"Ireland — DPC",title:"AI training on public posts + Meta AI",basis:"GDPR / ePrivacy",legal:"GDPR — legitimate interest, opt-out",status:"Supervision / monitoring",cls:"s-monitor",dates:"Paused Jun 2024 · Resumed 27 May 2025",stake:"Training allowed under monitoring; no formal inquiry decision",desc:"Training on public Facebook/Instagram content of EU/EEA adults. noyb filed 11 complaints 6 Jun 2024 (AT, BE, FR, DE, EL, IT, IE, NL, NO, PL, ES) — no outcome recorded.",src:"https://datapacts.com/cases/meta-eu-training/",srcLabel:"Meta AI training tracker"},
- {co:"Microsoft",sub:"Ireland — DPC · LinkedIn",title:"LinkedIn — behavioural advertising",basis:"GDPR / ePrivacy",legal:"GDPR — legal basis, transparency, fairness",status:"Decided — under appeal",cls:"s-decided",dates:"Complaint 2018 · Decision 22 Oct 2024",stake:"€310m fine",desc:"Targeted ads legal basis and transparency (La Quadrature du Net complaint).",src:"https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",srcLabel:"DPC fines list"},
- {co:"Meta",sub:"Spain — AEPD",title:"Sensitive data for advertising without consent",basis:"GDPR / ePrivacy",legal:"Spanish data-protection law (pre-GDPR)",status:"Closed — final",cls:"s-closed",dates:"Decision Sep 2017",stake:"€1.2m fine",desc:"Facebook used data on users' ideology, sex, religious beliefs, personal tastes and browsing — gathered on and off Facebook — for advertising without their consent.",src:"https://techcrunch.com/2017/09/11/facebook-fined-e1-2m-for-privacy-violations-in-spain/",srcLabel:"TechCrunch"},
- {co:"Google",sub:"France — CNIL",title:"Transparency / personalised ads — first big GDPR fine",basis:"GDPR / ePrivacy",legal:"GDPR — transparency, information, consent",status:"Closed — upheld on appeal",cls:"s-closed",dates:"Decision 21 Jan 2019",stake:"€50m fine",desc:"Information about how Google processed data for personalised advertising was scattered and hard to find, and the consent obtained for ads personalisation was not valid.",src:"https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",srcLabel:"USITC working paper"},
- {co:"Meta",sub:"Italy — Garante",title:"Cambridge Analytica",basis:"GDPR / ePrivacy",legal:"Italian Privacy Code / GDPR",status:"Closed — final",cls:"s-closed",dates:"Decision Jun 2019",stake:"€1m fine",desc:"Facebook's handling of Italian users' data in the Cambridge Analytica case, including data gathered through third-party apps.",src:"http://merlin.obs.coe.int/article/8662",srcLabel:"IRIS Merlin"},
- {co:"Google",sub:"Sweden — IMY",title:"Right to be forgotten — delisting notices",basis:"GDPR / ePrivacy",legal:"GDPR — right to erasure",status:"Closed — final",cls:"s-closed",dates:"Decision Mar 2020 · Final amount Dec 2022",stake:"SEK 50m fine (≈ €4.7m), final Dec 2022",desc:"Google's handling of search delisting requests under the right to be forgotten — including notifying website owners — breached the GDPR.",src:"https://iapp.org/news/a/swedish-dpa-fines-google-in-rtbf-case/",srcLabel:"IAPP"},
- {co:"Google",sub:"France — CNIL",title:"Advertising cookies without consent",basis:"GDPR / ePrivacy",legal:"French Data Protection Act Art. 82 (ePrivacy)",status:"Closed — confirmed by Conseil d'État",cls:"s-closed",dates:"Decision Dec 2020",stake:"€100m fine",desc:"google.fr placed advertising cookies on visitors' devices without consent, and its information banner did not adequately explain them.",src:"https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",srcLabel:"USITC working paper"},
- {co:"Amazon",sub:"France — CNIL",title:"Advertising cookies without consent",basis:"GDPR / ePrivacy",legal:"French Data Protection Act Art. 82 (ePrivacy)",status:"Closed — final",cls:"s-closed",dates:"Decision Dec 2020",stake:"€35m fine",desc:"amazon.fr placed advertising cookies on visitors' devices without consent and without adequate information.",src:"https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",srcLabel:"USITC working paper"},
- {co:"Meta",sub:"Ireland — DPC",title:"WhatsApp — transparency",basis:"GDPR / ePrivacy",legal:"GDPR — transparency",status:"Decided — under appeal",cls:"s-decided",dates:"Decision Sep 2021",stake:"€225m fine",desc:"WhatsApp did not tell users clearly how it processed their data, or how that data was shared within the Meta group.",src:"https://privacyterms.io/how-much-has-meta-paid-in-gdpr-fines",srcLabel:"PrivacyTerms compilation"},
- {co:"Google",sub:"France — CNIL",title:"Refusing cookies harder than accepting",basis:"GDPR / ePrivacy",legal:"French Data Protection Act Art. 82 (ePrivacy)",status:"Decided",cls:"s-decided",dates:"Decision 31 Dec 2021",stake:"€150m fine; appeal status not verified",desc:"On google.fr and YouTube, refusing cookies took several clicks while accepting them took one.",src:"https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",srcLabel:"USITC working paper"},
- {co:"Meta",sub:"France — CNIL",title:"Refusing cookies harder than accepting",basis:"GDPR / ePrivacy",legal:"French Data Protection Act Art. 82 (ePrivacy)",status:"Decided",cls:"s-decided",dates:"Decision 31 Dec 2021",stake:"€60m fine; appeal status not verified",desc:"On facebook.com, refusing cookies was made harder than accepting them.",src:"https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",srcLabel:"USITC working paper"},
- {co:"Meta",sub:"Ireland — DPC",title:"Twelve data breaches — security & accountability",basis:"GDPR / ePrivacy",legal:"GDPR — security of processing & accountability",status:"Closed — fine collected",cls:"s-closed",dates:"Decision Mar 2022",stake:"€17m fine — collected",desc:"12 personal-data breaches in the second half of 2018, affecting up to 30m Facebook users; failures in record-keeping and in the technical and organisational measures protecting the data.",src:"https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",srcLabel:"DPC fines list — 19 Nov 2026"},
- {co:"Meta",sub:"Ireland — DPC",title:"Instagram — children's data public by default",basis:"GDPR / ePrivacy",legal:"GDPR — data protection by design & by default",status:"Decided — under appeal",cls:"s-decided",dates:"Decision Sep 2022",stake:"€405m fine",desc:"Children running Instagram business accounts had their email addresses and phone numbers publicly displayed by default, and teen accounts' settings were not protective enough.",src:"https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",srcLabel:"DPC fines list — 19 Nov 2026"},
- {co:"Meta",sub:"Ireland — DPC",title:"Facebook — data scraping",basis:"GDPR / ePrivacy",legal:"GDPR — data protection by design",status:"Decided — under appeal",cls:"s-decided",dates:"Decision Nov 2022",stake:"€265m fine",desc:"Phone numbers and other data of 533m Facebook users were scraped and posted on a hacking forum in 2021; Meta had not applied adequate safeguards against that scraping.",src:"https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",srcLabel:"DPC fines list — 19 Nov 2026"},
- {co:"Google",sub:"Spain — AEPD",title:"Erasure requests forwarded to Lumen",basis:"GDPR / ePrivacy",legal:"GDPR — right to erasure",status:"Decided — under appeal",cls:"s-decided",dates:"Decision May 2022",stake:"€10m fine",desc:"When users exercised their right to erasure, Google sent the requests — including data identifying the requester — to the Lumen Project database, where they were published.",src:"https://www.cliffordchance.com/insights/resources/blogs/talking-tech/en/articles/2022/05/spanish-data-protection-agency-imposes-10-million-euro-fine-on-g.html",srcLabel:"Clifford Chance"},
- {co:"Microsoft",sub:"France — CNIL",title:"Bing — cookies without consent",basis:"GDPR / ePrivacy",legal:"French Data Protection Act Art. 82 (ePrivacy)",status:"Decided",cls:"s-decided",dates:"Decision Dec 2022",stake:"€60m fine; appeal status not verified",desc:"Bing placed advertising cookies on visitors' devices without consent, and refusing them took more effort than accepting them.",src:"https://www.linklaters.com/insights/data-protected/data-protected---france",srcLabel:"Linklaters"},
- {co:"Apple",sub:"France — CNIL",title:"App Store — ad identifiers without consent",basis:"GDPR / ePrivacy",legal:"French Data Protection Act Art. 82 (ePrivacy)",status:"Decided — challenged",cls:"s-decided",dates:"Decision Dec 2022",stake:"€8m fine; later status not verified",desc:"Apple used device identifiers to personalise advertising in the App Store without obtaining users' consent first.",src:"https://www.linklaters.com/insights/data-protected/data-protected---france",srcLabel:"Linklaters"},
- {co:"Meta",sub:"Ireland — DPC",title:"Facebook — no valid legal basis for behavioural ads",basis:"GDPR / ePrivacy",legal:"GDPR — legal basis for processing",status:"Decided — under appeal",cls:"s-decided",dates:"Decision 4 Jan 2023 (adopted 31 Dec 2022)",stake:"€210m fine",desc:"Facebook could not rely on its contract with users to justify behavioural advertising; no valid legal basis had been shown.",src:"https://techcrunch.com/2023/01/04/facebook-instagram-gdpr-forced-consent-final-decisions/amp/",srcLabel:"TechCrunch"},
- {co:"Meta",sub:"Ireland — DPC",title:"Instagram — no valid legal basis for behavioural ads",basis:"GDPR / ePrivacy",legal:"GDPR — legal basis for processing",status:"Decided — under appeal",cls:"s-decided",dates:"Decision 4 Jan 2023 (adopted 31 Dec 2022)",stake:"€180m fine",desc:"The companion decision to the Facebook case: Instagram likewise had no valid legal basis for behavioural advertising.",src:"https://techcrunch.com/2023/01/04/facebook-instagram-gdpr-forced-consent-final-decisions/amp/",srcLabel:"TechCrunch"},
- {co:"Meta",sub:"Ireland — DPC",title:"WhatsApp — legal basis / transparency",basis:"GDPR / ePrivacy",legal:"GDPR — legal basis, transparency",status:"Decided — under appeal",cls:"s-decided",dates:"Decision Jan 2023",stake:"€5.5m fine",desc:"Further DPC findings against WhatsApp on the legal basis for processing and on transparency, following the €225m WhatsApp decision of 2021.",src:"https://privacyterms.io/how-much-has-meta-paid-in-gdpr-fines",srcLabel:"PrivacyTerms compilation"},
- {co:"Meta",sub:"Ireland — DPC",title:"EU–US data transfers (Schrems II)",basis:"GDPR / ePrivacy",legal:"GDPR — international transfers",status:"Decided — under appeal",cls:"s-decided",dates:"Decision May 2023",stake:"€1.2bn fine — the largest GDPR fine to date",desc:"Meta's transfers of EU users' data to the United States breached the GDPR after Schrems II, and transfers were ordered suspended. Across all its decisions the DPC has fined Meta €4.45bn in total, only ~€20m of it collected (DPC fines page, updated 19 Nov 2026).",src:"https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",srcLabel:"DPC fines list"},
- {co:"Amazon",sub:"France — CNIL",title:"Excessive employee monitoring — Amazon France Logistique",basis:"GDPR / ePrivacy",legal:"GDPR — employee monitoring, data minimisation",status:"Closed — final",cls:"s-closed",dates:"Decision Dec 2023 · Reduced Dec 2025",stake:"€15m fine (final; orig. €32m)",desc:"Scanner data on Amazon warehouse workers in France was recorded and kept in ways the CNIL found excessively intrusive; the Conseil d'État reduced the fine to €15m in Dec 2025.",src:"https://www.cnil.fr/fr/node/164843",srcLabel:"CNIL"},
- {co:"Meta",sub:"Ireland — DPC",title:"Plaintext storage of user passwords",basis:"GDPR / ePrivacy",legal:"GDPR — security of processing",status:"Decided — under appeal",cls:"s-decided",dates:"Decision Sep 2024",stake:"€91m fine",desc:"Meta had stored some users' passwords in plaintext on its internal systems, without adequate security measures or timely notification.",src:"https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",srcLabel:"DPC fines list"},
- {co:"Meta",sub:"Ireland — DPC",title:"“View As” breach",basis:"GDPR / ePrivacy",legal:"GDPR — security, data protection by design",status:"Decided — under appeal",cls:"s-decided",dates:"Decision Dec 2024",stake:"€251m fine",desc:"The 2018 “View As” vulnerability let attackers steal access tokens for some 29m Facebook accounts, including about 3m in the EU.",src:"https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",srcLabel:"DPC fines list"},
- {co:"Google",sub:"France — CNIL",title:"Gmail ads as emails + cookies / dark patterns",basis:"GDPR / ePrivacy",legal:"CPCE Art. L.34-5 · French DPA Art. 82",status:"Decided — injunction closed",cls:"s-monitor",dates:"Complaint 24 Aug 2022 · Decision 1 Sep 2025 · Injunction closed 23 Sep 2026",stake:"€325m fine (€200m LLC + €125m Ireland); appeal of fine not verified",desc:"Gmail ads displayed as emails without consent + account-creation cookies without free/informed consent. Injunction closed after Google changed account path and Gmail ad format.",src:"https://www.cnil.fr/en/closure-injunction-google",srcLabel:"CNIL — injunction closure"},
- {co:"Apple",sub:"France — criminal (not CNIL)",title:"Siri recordings — criminal investigation",basis:"Other",legal:"Criminal complaint (LDH)",status:"Ongoing",cls:"s-live",dates:"Complaint 13 Feb 2025 · Investigation opened (OFAC)",stake:"Apple denies wrongdoing",desc:"Alleged unlawful collection of voice recordings (whistleblower Thomas Le Bonniec). Not a DPA proceeding. Apple says Siri data never used for marketing/sold; audio retained only on opt-in since 2019.",src:"https://www.channelnews.com.au/apple-faces-probe-over-siri-recordings/",srcLabel:"Press report — Siri probe"},
- {co:"Meta",sub:"Italy — Garante",title:"Facebook “Get camera roll suggestions” — gallery access",basis:"GDPR / ePrivacy",legal:"Art. 122 Italian Privacy Code (ePrivacy)",status:"Decided — €805m fine",cls:"s-decided",dates:"Complaint 10 Jul 2025 · Decision 13 Nov 2026 (Prov. 815)",stake:"Report in 30 days; separate consent + off by default in 60 days; report in 90 days. Meta said it would appeal.",desc:"Access to photos/videos/metadata on ~20m Italian Android users' phones without specific consent, on by default since 2023. ePrivacy route meant no one-stop-shop — Italy could act despite Irish base. AI training was not examined.",src:"https://www.recordinglaw.com/news/garante-meta-photo-gallery-805-million-fine/",srcLabel:"Garante decision via press report"},
- {co:"Amazon",sub:"Italy — Garante",title:"Warehouse employee monitoring (Passo Corese)",basis:"GDPR / ePrivacy",legal:"GDPR — employee monitoring",status:"Decided — urgent measure",cls:"s-decided",dates:"Inspections 9–12 Feb 2026 · Order 24 Feb 2026 (Prov. 107)",stake:"Processing restricted immediately at all sites using platform; no fine in that order",desc:"Platform free-text notes on health, strike/union participation and family life (retained employment + up to 10 yrs); 4 cameras near toilets/break areas; ~1,800 employees.",src:"https://gdprhub.eu/index.php/Garante_per_la_protezione_dei_dati_personali_(Italy)_-_10224096",srcLabel:"GDPRhub — Prov. 107"},
- {co:"Amazon",sub:"Luxembourg — CNPD",title:"Behavioural advertising",basis:"GDPR / ePrivacy",legal:"GDPR Art. 6(1)(f)",status:"Decided — annulled & remitted",cls:"s-monitor",dates:"Complaint 2018 · Fine 15 Jul 2021 · Annulled 12 Mar 2026 (52757C)",stake:"Remitted to CNPD for possible new penalty",desc:"Court upheld substance of breaches but found CNPD had not assessed intent/negligence or lesser sanctions. Amazon now relies on consent, which CNPD considers compliant.",src:"https://delano.lu/article/eu746m-fine-cnpd-decision-against-amazon-overturned",srcLabel:"Delano — 12 Mar 2026"},
- {co:"Microsoft",sub:"Belgium — APD/GBA",title:"Teams job interviews — US transfers (SCCs / TIA)",basis:"GDPR / ePrivacy",legal:"GDPR Arts. 44, 46(2)(c)",status:"Decided — reprimand to agencies",cls:"s-monitor",dates:"Complaint 2021 · Decision 278/2026, 9 Oct 2026",stake:"No fine; no finding against Microsoft itself",desc:"Reprimand to two Belgian public agencies (controllers) for transfers without a transfer impact assessment in 2020–21. No TIA now needed for transfers covered by EU–US Data Privacy Framework.",src:"https://www.jdsupra.com/legalnews/belgian-data-protection-authority-eu-5012155/",srcLabel:"JD Supra — Belgian APD decision"},
- {co:"Meta",sub:"Netherlands — AP",title:"Ray-Ban Meta smart glasses",basis:"Other",legal:"AP guidance + civil case",status:"No DPA proceeding",cls:"s-none",dates:"AP warning 19 Nov 2026 · Civil suit filed 26 Nov 2026",stake:"Civil ruling expected mid-Dec 2026",desc:"AP warned consumers not to buy smart/AI camera glasses for daily use (guidance, not enforcement). Consumentenbond + Offlimits sued Meta/EssilorLuxottica in Amsterdam, Netherlands — a civil kort geding, not a DPA case.",src:"https://dailyfoxnews.com/news/34920/dutch-groups-ask-court-to-halt-meta-smart-glasses-sales-over-privacy-concerns",srcLabel:"Press report — Nov 2026"},
- {co:"Amazon",sub:"Spain — AEPD / Court",title:"Amazon Flex — criminal-record certificates",basis:"GDPR / ePrivacy",legal:"GDPR Art. 10",status:"Decided — fine annulled",cls:"s-closed",dates:"AEPD fine €2m · Court judgment 359/2026, 8 Jul 2026",stake:"Fine annulled",desc:"Audiencia Nacional held a certificate attesting to absence of convictions is not Art. 10 data.",src:"https://www.medialaws.eu/criminal-record-certificates-and-the-limits-of-article-10-gdpr-the-amazon-flex-case/",srcLabel:"MediaLaws — Amazon Flex case"},
- {co:"Meta",sub:"Spain — Court (not AEPD)",title:"Behavioural ads — publishers' claim",basis:"Other",legal:"GDPR-compliant consent / competition",status:"Decided — first instance (court)",cls:"s-decided",dates:"Madrid Commercial Court, 20 Nov 2025",stake:"€479m to 87 Spanish publishers; appeal status not recorded in source",desc:"Court award, not a DPA fine: ads without GDPR-compliant consent gave Meta an advantage over Spanish publishers.",src:"https://thegermanyeye.com/meta-fined-spain-data-privacy-competition-29635",srcLabel:"Press report — Madrid court"},
- {co:"Apple",sub:"Austria — DSB (via noyb)",title:"Data-subject rights complaint (noyb C017)",basis:"GDPR / ePrivacy",legal:"GDPR — data-subject rights",status:"Pending",cls:"s-live",dates:"Filed 18 Jan 2019",stake:"Referred to Ireland (DPC) as lead; no decision found",desc:"Pending 4+ years per noyb tracker.",src:"https://noyb.eu/index%2ephp/en/project/cases?page=%2C3&controller=&order=noyb_case_controller&sort=asc",srcLabel:"noyb case tracker"},
- {co:"Microsoft",sub:"Austria — DSB (via noyb) · LinkedIn",title:"Data-subject rights complaint (noyb C104)",basis:"GDPR / ePrivacy",legal:"GDPR — data-subject rights",status:"Pending",cls:"s-live",dates:"Filed 5 May 2026",stake:"Pending 6–12 months per noyb tracker",desc:"LinkedIn Ireland complaint via Austrian DSB.",src:"https://noyb.eu/index%2ephp/en/project/cases?page=%2C3&controller=&order=noyb_case_controller&sort=asc",srcLabel:"noyb case tracker"},
- {co:"Amazon",sub:"Germany — Bundeskartellamt (not a DPA)",title:"Price-control mechanisms — competition, not DPA",basis:"Other",legal:"German competition law",status:"Decided — under appeal",cls:"s-decided",dates:"Decision 5 Feb 2026",stake:"Ban + ~€59m disgorgement ordered",desc:"Included to avoid confusion: Germany has no major DPA case against the six found. This is the Bundeskartellamt (competition), plus a separate civil vzbv suit vs Meta on smart glasses (Dec 2026).",src:"https://www.bundeskartellamt.de/EN/Digital_economy/proceedings_against_large_digital_companies/Amazon/Amazon_node.html",srcLabel:"Bundeskartellamt — Amazon"},
+ {co:"Google",dpa:"DPC (Ireland)",title:"Location data (Web & App Activity, Location History)",basis:"GDPR / ePrivacy",legal:"GDPR — lawfulness, transparency, retention",status:"Decided — €403m fine",cls:"s-decided",dates:"Inquiry Feb 2020 · Decision 21 Sep 2026",stake:"Compliance order within 6 months (to ~Mar 2027); challenged in Irish High Court (reported)",desc:"Processing 25 May 2018–4 Feb 2020, after BEUC complaints. DPC fines list marks collection “Not Confirmed”.",src:"https://www.dataprotection.ie/en/news-media/latest-news/data-protection-commission-fines-google-eu403-million-following-inquiry-googles-processing-location",srcLabel:"Ireland DPC — 21 Sep 2026"},
+ {co:"Google",dpa:"DPC (Ireland)",title:"PaLM 2 — DPIA inquiry",basis:"GDPR / ePrivacy",legal:"GDPR Art. 35 (DPIA) · s.110 inquiry",status:"Ongoing — no decision",cls:"s-live",dates:"Opened 12 Sep 2024",stake:"Listed as open in DPC AI report (Sep 2026)",desc:"Whether a data-protection impact assessment was required / carried out before processing for PaLM 2.",src:"https://datapacts.com/law/ireland/dpc/",srcLabel:"DPC tracker summary"},
+ {co:"Google",dpa:"DPC (Ireland)",title:"Real-time bidding / adtech",basis:"GDPR / ePrivacy",legal:"GDPR — programmatic advertising",status:"Ongoing — draft prioritised",cls:"s-live",dates:"Opened May 2019",stake:"Art. 60 cooperation to start Q1 / early Q2 2027 (DPC, via MLex 18 Nov 2026)",desc:"Use of personal data in real-time bidding. Draft decision to be prioritised.",src:"https://www.mlex.com/mlex/data-privacy-security/articles/2551732/google-meta-x-to-see-irish-watchdog-push-to-finalize-gdpr-draft-decisions",srcLabel:"MLex — 18 Nov 2026"},
+ {co:"Meta",dpa:"DPC (Ireland)",title:"Right of access — “hive” warehouse",basis:"GDPR / ePrivacy",legal:"GDPR — right of access (Veale complaint)",status:"Ongoing — draft prioritised",cls:"s-live",dates:"Inquiry since 2018",stake:"Draft decision prioritised (MLex, Nov 2026)",desc:"Complaint incl. data held in Meta's internal “hive” warehouse.",src:"https://www.mlex.com/mlex/data-privacy-security/articles/2551732/google-meta-x-to-see-irish-watchdog-push-to-finalize-gdpr-draft-decisions",srcLabel:"MLex — 18 Nov 2026"},
+ {co:"Meta",dpa:"DPC (Ireland)",title:"AI training on public posts + Meta AI",basis:"GDPR / ePrivacy",legal:"GDPR — legitimate interest, opt-out",status:"Supervision / monitoring",cls:"s-monitor",dates:"Paused Jun 2024 · Resumed 27 May 2025",stake:"Training allowed under monitoring; no formal inquiry decision",desc:"Training on public Facebook/Instagram content of EU/EEA adults. noyb filed 11 complaints 6 Jun 2024 (AT, BE, FR, DE, EL, IT, IE, NL, NO, PL, ES) — no outcome recorded.",src:"https://datapacts.com/cases/meta-eu-training/",srcLabel:"Meta AI training tracker"},
+ {co:"Microsoft",sub:"LinkedIn",dpa:"DPC (Ireland)",title:"LinkedIn — behavioural advertising",basis:"GDPR / ePrivacy",legal:"GDPR — legal basis, transparency, fairness",status:"Decided — under appeal",cls:"s-decided",dates:"Complaint 2018 · Decision 22 Oct 2024",stake:"€310m fine",desc:"Targeted ads legal basis and transparency (La Quadrature du Net complaint).",src:"https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",srcLabel:"DPC fines list"},
+ {co:"Meta",dpa:"AEPD (Spain)",title:"Sensitive data for advertising without consent",basis:"GDPR / ePrivacy",legal:"Spanish data-protection law (pre-GDPR)",status:"Closed — final",cls:"s-closed",dates:"Decision Sep 2017",stake:"€1.2m fine",desc:"Facebook used data on users' ideology, sex, religious beliefs, personal tastes and browsing — gathered on and off Facebook — for advertising without their consent.",src:"https://techcrunch.com/2017/09/11/facebook-fined-e1-2m-for-privacy-violations-in-spain/",srcLabel:"TechCrunch"},
+ {co:"Google",dpa:"CNIL (France)",title:"Transparency / personalised ads — first big GDPR fine",basis:"GDPR / ePrivacy",legal:"GDPR — transparency, information, consent",status:"Closed — upheld on appeal",cls:"s-closed",dates:"Decision 21 Jan 2019",stake:"€50m fine",desc:"Information about how Google processed data for personalised advertising was scattered and hard to find, and the consent obtained for ads personalisation was not valid.",src:"https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",srcLabel:"USITC working paper"},
+ {co:"Meta",dpa:"Garante (Italy)",title:"Cambridge Analytica",basis:"GDPR / ePrivacy",legal:"Italian Privacy Code / GDPR",status:"Closed — final",cls:"s-closed",dates:"Decision Jun 2019",stake:"€1m fine",desc:"Facebook's handling of Italian users' data in the Cambridge Analytica case, including data gathered through third-party apps.",src:"http://merlin.obs.coe.int/article/8662",srcLabel:"IRIS Merlin"},
+ {co:"Google",dpa:"IMY (Sweden)",title:"Right to be forgotten — delisting notices",basis:"GDPR / ePrivacy",legal:"GDPR — right to erasure",status:"Closed — final",cls:"s-closed",dates:"Decision Mar 2020 · Final amount Dec 2022",stake:"SEK 50m fine (≈ €4.7m), final Dec 2022",desc:"Google's handling of search delisting requests under the right to be forgotten — including notifying website owners — breached the GDPR.",src:"https://iapp.org/news/a/swedish-dpa-fines-google-in-rtbf-case/",srcLabel:"IAPP"},
+ {co:"Google",dpa:"CNIL (France)",title:"Advertising cookies without consent",basis:"GDPR / ePrivacy",legal:"French Data Protection Act Art. 82 (ePrivacy)",status:"Closed — confirmed by Conseil d'État",cls:"s-closed",dates:"Decision Dec 2020",stake:"€100m fine",desc:"google.fr placed advertising cookies on visitors' devices without consent, and its information banner did not adequately explain them.",src:"https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",srcLabel:"USITC working paper"},
+ {co:"Amazon",dpa:"CNIL (France)",title:"Advertising cookies without consent",basis:"GDPR / ePrivacy",legal:"French Data Protection Act Art. 82 (ePrivacy)",status:"Closed — final",cls:"s-closed",dates:"Decision Dec 2020",stake:"€35m fine",desc:"amazon.fr placed advertising cookies on visitors' devices without consent and without adequate information.",src:"https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",srcLabel:"USITC working paper"},
+ {co:"Meta",dpa:"DPC (Ireland)",title:"WhatsApp — transparency",basis:"GDPR / ePrivacy",legal:"GDPR — transparency",status:"Decided — under appeal",cls:"s-decided",dates:"Decision Sep 2021",stake:"€225m fine",desc:"WhatsApp did not tell users clearly how it processed their data, or how that data was shared within the Meta group.",src:"https://privacyterms.io/how-much-has-meta-paid-in-gdpr-fines",srcLabel:"PrivacyTerms compilation"},
+ {co:"Google",dpa:"CNIL (France)",title:"Refusing cookies harder than accepting",basis:"GDPR / ePrivacy",legal:"French Data Protection Act Art. 82 (ePrivacy)",status:"Decided",cls:"s-decided",dates:"Decision 31 Dec 2021",stake:"€150m fine; appeal status not verified",desc:"On google.fr and YouTube, refusing cookies took several clicks while accepting them took one.",src:"https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",srcLabel:"USITC working paper"},
+ {co:"Meta",dpa:"CNIL (France)",title:"Refusing cookies harder than accepting",basis:"GDPR / ePrivacy",legal:"French Data Protection Act Art. 82 (ePrivacy)",status:"Decided",cls:"s-decided",dates:"Decision 31 Dec 2021",stake:"€60m fine; appeal status not verified",desc:"On facebook.com, refusing cookies was made harder than accepting them.",src:"https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",srcLabel:"USITC working paper"},
+ {co:"Meta",dpa:"DPC (Ireland)",title:"Twelve data breaches — security & accountability",basis:"GDPR / ePrivacy",legal:"GDPR — security of processing & accountability",status:"Closed — fine collected",cls:"s-closed",dates:"Decision Mar 2022",stake:"€17m fine — collected",desc:"12 personal-data breaches in the second half of 2018, affecting up to 30m Facebook users; failures in record-keeping and in the technical and organisational measures protecting the data.",src:"https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",srcLabel:"DPC fines list — 19 Nov 2026"},
+ {co:"Meta",dpa:"DPC (Ireland)",title:"Instagram — children's data public by default",basis:"GDPR / ePrivacy",legal:"GDPR — data protection by design & by default",status:"Decided — under appeal",cls:"s-decided",dates:"Decision Sep 2022",stake:"€405m fine",desc:"Children running Instagram business accounts had their email addresses and phone numbers publicly displayed by default, and teen accounts' settings were not protective enough.",src:"https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",srcLabel:"DPC fines list — 19 Nov 2026"},
+ {co:"Meta",dpa:"DPC (Ireland)",title:"Facebook — data scraping",basis:"GDPR / ePrivacy",legal:"GDPR — data protection by design",status:"Decided — under appeal",cls:"s-decided",dates:"Decision Nov 2022",stake:"€265m fine",desc:"Phone numbers and other data of 533m Facebook users were scraped and posted on a hacking forum in 2021; Meta had not applied adequate safeguards against that scraping.",src:"https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",srcLabel:"DPC fines list — 19 Nov 2026"},
+ {co:"Google",dpa:"AEPD (Spain)",title:"Erasure requests forwarded to Lumen",basis:"GDPR / ePrivacy",legal:"GDPR — right to erasure",status:"Decided — under appeal",cls:"s-decided",dates:"Decision May 2022",stake:"€10m fine",desc:"When users exercised their right to erasure, Google sent the requests — including data identifying the requester — to the Lumen Project database, where they were published.",src:"https://www.cliffordchance.com/insights/resources/blogs/talking-tech/en/articles/2022/05/spanish-data-protection-agency-imposes-10-million-euro-fine-on-g.html",srcLabel:"Clifford Chance"},
+ {co:"Microsoft",dpa:"CNIL (France)",title:"Bing — cookies without consent",basis:"GDPR / ePrivacy",legal:"French Data Protection Act Art. 82 (ePrivacy)",status:"Decided",cls:"s-decided",dates:"Decision Dec 2022",stake:"€60m fine; appeal status not verified",desc:"Bing placed advertising cookies on visitors' devices without consent, and refusing them took more effort than accepting them.",src:"https://www.linklaters.com/insights/data-protected/data-protected---france",srcLabel:"Linklaters"},
+ {co:"Apple",dpa:"CNIL (France)",title:"App Store — ad identifiers without consent",basis:"GDPR / ePrivacy",legal:"French Data Protection Act Art. 82 (ePrivacy)",status:"Decided — challenged",cls:"s-decided",dates:"Decision Dec 2022",stake:"€8m fine; later status not verified",desc:"Apple used device identifiers to personalise advertising in the App Store without obtaining users' consent first.",src:"https://www.linklaters.com/insights/data-protected/data-protected---france",srcLabel:"Linklaters"},
+ {co:"Meta",dpa:"DPC (Ireland)",title:"Facebook — no valid legal basis for behavioural ads",basis:"GDPR / ePrivacy",legal:"GDPR — legal basis for processing",status:"Decided — under appeal",cls:"s-decided",dates:"Decision 4 Jan 2023 (adopted 31 Dec 2022)",stake:"€210m fine",desc:"Facebook could not rely on its contract with users to justify behavioural advertising; no valid legal basis had been shown.",src:"https://techcrunch.com/2023/01/04/facebook-instagram-gdpr-forced-consent-final-decisions/amp/",srcLabel:"TechCrunch"},
+ {co:"Meta",dpa:"DPC (Ireland)",title:"Instagram — no valid legal basis for behavioural ads",basis:"GDPR / ePrivacy",legal:"GDPR — legal basis for processing",status:"Decided — under appeal",cls:"s-decided",dates:"Decision 4 Jan 2023 (adopted 31 Dec 2022)",stake:"€180m fine",desc:"The companion decision to the Facebook case: Instagram likewise had no valid legal basis for behavioural advertising.",src:"https://techcrunch.com/2023/01/04/facebook-instagram-gdpr-forced-consent-final-decisions/amp/",srcLabel:"TechCrunch"},
+ {co:"Meta",dpa:"DPC (Ireland)",title:"WhatsApp — legal basis / transparency",basis:"GDPR / ePrivacy",legal:"GDPR — legal basis, transparency",status:"Decided — under appeal",cls:"s-decided",dates:"Decision Jan 2023",stake:"€5.5m fine",desc:"Further DPC findings against WhatsApp on the legal basis for processing and on transparency, following the €225m WhatsApp decision of 2021.",src:"https://privacyterms.io/how-much-has-meta-paid-in-gdpr-fines",srcLabel:"PrivacyTerms compilation"},
+ {co:"Meta",dpa:"DPC (Ireland)",title:"EU–US data transfers (Schrems II)",basis:"GDPR / ePrivacy",legal:"GDPR — international transfers",status:"Decided — under appeal",cls:"s-decided",dates:"Decision May 2023",stake:"€1.2bn fine — the largest GDPR fine to date",desc:"Meta's transfers of EU users' data to the United States breached the GDPR after Schrems II, and transfers were ordered suspended. Across all its decisions the DPC has fined Meta €4.45bn in total, only ~€20m of it collected (DPC fines page, updated 19 Nov 2026).",src:"https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",srcLabel:"DPC fines list"},
+ {co:"Amazon",dpa:"CNIL (France)",title:"Excessive employee monitoring — Amazon France Logistique",basis:"GDPR / ePrivacy",legal:"GDPR — employee monitoring, data minimisation",status:"Closed — final",cls:"s-closed",dates:"Decision Dec 2023 · Reduced Dec 2025",stake:"€15m fine (final; orig. €32m)",desc:"Scanner data on Amazon warehouse workers in France was recorded and kept in ways the CNIL found excessively intrusive; the Conseil d'État reduced the fine to €15m in Dec 2025.",src:"https://www.cnil.fr/fr/node/164843",srcLabel:"CNIL"},
+ {co:"Meta",dpa:"DPC (Ireland)",title:"Plaintext storage of user passwords",basis:"GDPR / ePrivacy",legal:"GDPR — security of processing",status:"Decided — under appeal",cls:"s-decided",dates:"Decision Sep 2024",stake:"€91m fine",desc:"Meta had stored some users' passwords in plaintext on its internal systems, without adequate security measures or timely notification.",src:"https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",srcLabel:"DPC fines list"},
+ {co:"Meta",dpa:"DPC (Ireland)",title:"“View As” breach",basis:"GDPR / ePrivacy",legal:"GDPR — security, data protection by design",status:"Decided — under appeal",cls:"s-decided",dates:"Decision Dec 2024",stake:"€251m fine",desc:"The 2018 “View As” vulnerability let attackers steal access tokens for some 29m Facebook accounts, including about 3m in the EU.",src:"https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",srcLabel:"DPC fines list"},
+ {co:"Google",dpa:"CNIL (France)",title:"Gmail ads as emails + cookies / dark patterns",basis:"GDPR / ePrivacy",legal:"CPCE Art. L.34-5 · French DPA Art. 82",status:"Decided — injunction closed",cls:"s-monitor",dates:"Complaint 24 Aug 2022 · Decision 1 Sep 2025 · Injunction closed 23 Sep 2026",stake:"€325m fine (€200m LLC + €125m Ireland); appeal of fine not verified",desc:"Gmail ads displayed as emails without consent + account-creation cookies without free/informed consent. Injunction closed after Google changed account path and Gmail ad format.",src:"https://www.cnil.fr/en/closure-injunction-google",srcLabel:"CNIL — injunction closure"},
+ {co:"Apple",dpa:"Criminal proceedings (France) (not CNIL)",title:"Siri recordings — criminal investigation",basis:"Other",legal:"Criminal complaint (LDH)",status:"Ongoing",cls:"s-live",dates:"Complaint 13 Feb 2025 · Investigation opened (OFAC)",stake:"Apple denies wrongdoing",desc:"Alleged unlawful collection of voice recordings (whistleblower Thomas Le Bonniec). Not a DPA proceeding. Apple says Siri data never used for marketing/sold; audio retained only on opt-in since 2019.",src:"https://www.channelnews.com.au/apple-faces-probe-over-siri-recordings/",srcLabel:"Press report — Siri probe"},
+ {co:"Meta",dpa:"Garante (Italy)",title:"Facebook “Get camera roll suggestions” — gallery access",basis:"GDPR / ePrivacy",legal:"Art. 122 Italian Privacy Code (ePrivacy)",status:"Decided — €805m fine",cls:"s-decided",dates:"Complaint 10 Jul 2025 · Decision 13 Nov 2026 (Prov. 815)",stake:"Report in 30 days; separate consent + off by default in 60 days; report in 90 days. Meta said it would appeal.",desc:"Access to photos/videos/metadata on ~20m Italian Android users' phones without specific consent, on by default since 2023. ePrivacy route meant no one-stop-shop — Italy could act despite Irish base. AI training was not examined.",src:"https://www.recordinglaw.com/news/garante-meta-photo-gallery-805-million-fine/",srcLabel:"Garante decision via press report"},
+ {co:"Amazon",dpa:"Garante (Italy)",title:"Warehouse employee monitoring (Passo Corese)",basis:"GDPR / ePrivacy",legal:"GDPR — employee monitoring",status:"Decided — urgent measure",cls:"s-decided",dates:"Inspections 9–12 Feb 2026 · Order 24 Feb 2026 (Prov. 107)",stake:"Processing restricted immediately at all sites using platform; no fine in that order",desc:"Platform free-text notes on health, strike/union participation and family life (retained employment + up to 10 yrs); 4 cameras near toilets/break areas; ~1,800 employees.",src:"https://gdprhub.eu/index.php/Garante_per_la_protezione_dei_dati_personali_(Italy)_-_10224096",srcLabel:"GDPRhub — Prov. 107"},
+ {co:"Amazon",dpa:"CNPD (Luxembourg)",title:"Behavioural advertising",basis:"GDPR / ePrivacy",legal:"GDPR Art. 6(1)(f)",status:"Decided — annulled & remitted",cls:"s-monitor",dates:"Complaint 2018 · Fine 15 Jul 2021 · Annulled 12 Mar 2026 (52757C)",stake:"Remitted to CNPD for possible new penalty",desc:"Court upheld substance of breaches but found CNPD had not assessed intent/negligence or lesser sanctions. Amazon now relies on consent, which CNPD considers compliant.",src:"https://delano.lu/article/eu746m-fine-cnpd-decision-against-amazon-overturned",srcLabel:"Delano — 12 Mar 2026"},
+ {co:"Microsoft",dpa:"APD/GBA (Belgium)",title:"Teams job interviews — US transfers (SCCs / TIA)",basis:"GDPR / ePrivacy",legal:"GDPR Arts. 44, 46(2)(c)",status:"Decided — reprimand to agencies",cls:"s-monitor",dates:"Complaint 2021 · Decision 278/2026, 9 Oct 2026",stake:"No fine; no finding against Microsoft itself",desc:"Reprimand to two Belgian public agencies (controllers) for transfers without a transfer impact assessment in 2020–21. No TIA now needed for transfers covered by EU–US Data Privacy Framework.",src:"https://www.jdsupra.com/legalnews/belgian-data-protection-authority-eu-5012155/",srcLabel:"JD Supra — Belgian APD decision"},
+ {co:"Meta",dpa:"AP (Netherlands)",title:"Ray-Ban Meta smart glasses",basis:"Other",legal:"AP guidance + civil case",status:"No DPA proceeding",cls:"s-none",dates:"AP warning 19 Nov 2026 · Civil suit filed 26 Nov 2026",stake:"Civil ruling expected mid-Dec 2026",desc:"AP warned consumers not to buy smart/AI camera glasses for daily use (guidance, not enforcement). Consumentenbond + Offlimits sued Meta/EssilorLuxottica in Amsterdam, Netherlands — a civil kort geding, not a DPA case.",src:"https://dailyfoxnews.com/news/34920/dutch-groups-ask-court-to-halt-meta-smart-glasses-sales-over-privacy-concerns",srcLabel:"Press report — Nov 2026"},
+ {co:"Amazon",dpa:"AEPD / Court (Spain)",title:"Amazon Flex — criminal-record certificates",basis:"GDPR / ePrivacy",legal:"GDPR Art. 10",status:"Decided — fine annulled",cls:"s-closed",dates:"AEPD fine €2m · Court judgment 359/2026, 8 Jul 2026",stake:"Fine annulled",desc:"Audiencia Nacional held a certificate attesting to absence of convictions is not Art. 10 data.",src:"https://www.medialaws.eu/criminal-record-certificates-and-the-limits-of-article-10-gdpr-the-amazon-flex-case/",srcLabel:"MediaLaws — Amazon Flex case"},
+ {co:"Meta",dpa:"Court (Spain) (not AEPD)",title:"Behavioural ads — publishers' claim",basis:"Other",legal:"GDPR-compliant consent / competition",status:"Decided — first instance (court)",cls:"s-decided",dates:"Madrid Commercial Court, 20 Nov 2025",stake:"€479m to 87 Spanish publishers; appeal status not recorded in source",desc:"Court award, not a DPA fine: ads without GDPR-compliant consent gave Meta an advantage over Spanish publishers.",src:"https://thegermanyeye.com/meta-fined-spain-data-privacy-competition-29635",srcLabel:"Press report — Madrid court"},
+ {co:"Apple",dpa:"DSB (Austria) (via noyb)",title:"Data-subject rights complaint (noyb C017)",basis:"GDPR / ePrivacy",legal:"GDPR — data-subject rights",status:"Pending",cls:"s-live",dates:"Filed 18 Jan 2019",stake:"Referred to Ireland (DPC) as lead; no decision found",desc:"Pending 4+ years per noyb tracker.",src:"https://noyb.eu/index%2ephp/en/project/cases?page=%2C3&controller=&order=noyb_case_controller&sort=asc",srcLabel:"noyb case tracker"},
+ {co:"Microsoft",sub:"LinkedIn",dpa:"DSB (Austria) (via noyb)",title:"Data-subject rights complaint (noyb C104)",basis:"GDPR / ePrivacy",legal:"GDPR — data-subject rights",status:"Pending",cls:"s-live",dates:"Filed 5 May 2026",stake:"Pending 6–12 months per noyb tracker",desc:"LinkedIn Ireland complaint via Austrian DSB.",src:"https://noyb.eu/index%2ephp/en/project/cases?page=%2C3&controller=&order=noyb_case_controller&sort=asc",srcLabel:"noyb case tracker"},
+ {co:"Amazon",dpa:"Bundeskartellamt (Germany) (not a DPA)",title:"Price-control mechanisms — competition, not DPA",basis:"Other",legal:"German competition law",status:"Decided — under appeal",cls:"s-decided",dates:"Decision 5 Feb 2026",stake:"Ban + ~€59m disgorgement ordered",desc:"Included to avoid confusion: Germany has no major DPA case against the six found. This is the Bundeskartellamt (competition), plus a separate civil vzbv suit vs Meta on smart glasses (Dec 2026).",src:"https://www.bundeskartellamt.de/EN/Digital_economy/proceedings_against_large_digital_companies/Amazon/Amazon_node.html",srcLabel:"Bundeskartellamt — Amazon"},
 ];
 const LAWS={
  "DMA":{name:"Digital Markets Act — Regulation (EU) 2022/1925",vote:"European Parliament final vote 5 July 2022: 588 in favour · 11 against · 31 abstentions",url:"https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02022R1925-20221012&qid=1789817464185",urlLabel:"Law on EUR-Lex",voteUrl:"https://www.europarl.europa.eu/pdfs/news/expert/2022/7/press_release/20220701IPR34364/20220701IPR34364_en.pdf",voteLabel:"Parliament vote"},
@@ -178,6 +214,231 @@ function linkifyLawHTML(s){
   return out;
 }
 function enrichHTML(s){ return linkifyLawHTML(fmtDatesHTML(s)); }
+/* ==========================================================================
+   TAGS & CASE METADATA — EXPLICIT TABLES (table-ized, no longer derived)
+   --------------------------------------------------------------------------
+   Tags used to exist only as a side-effect of code: tagsFor() scanned each
+   case's title / description / legal reference / stake for keywords at page
+   load and guessed the tag list, and yearsFor() / countryFor() likewise
+   parsed the dates and authority strings on the fly. That guessing is now
+   a one-off migration, already run: its output is baked below as data.
+
+   TAGS      — the 36 normalised tags (the old TAG_CANON merge of
+               'Merger' / 'merger' into the single tag 'merger' is baked
+               in: there is one 'merger' row, kind 'basis / topic').
+   CASE_TAGS — case_tags join table: 'Company|Title' -> the case's tags,
+               exactly as the old derivation produced them for all 80
+               cases. To change a case's tags, edit its row here.
+   CASE_META — per-case metadata that was likewise parsed at runtime:
+               year (the single chart year), country (from the authority
+               field) and fineYear (the year of the fine decision this
+               card represents, where it is one of the 40 in FINES).
+   tagsFor() / yearsFor() / countryFor() below now read these tables
+   first; the old keyword / parsing rules remain only as a fallback for
+   a future case added without a row here.
+   ========================================================================== */
+const TAGS=[
+ {name:"Antitrust",kind:"basis"},
+ {name:"DMA",kind:"basis"},
+ {name:"DSA",kind:"basis"},
+ {name:"GDPR / ePrivacy",kind:"basis"},
+ {name:"Other",kind:"basis"},
+ {name:"merger",kind:"basis / topic"},
+ {name:"Amazon",kind:"company"},
+ {name:"Apple",kind:"company"},
+ {name:"Google",kind:"company"},
+ {name:"Meta",kind:"company"},
+ {name:"Microsoft",kind:"company"},
+ {name:"NVIDIA",kind:"company"},
+ {name:"closed / final",kind:"status"},
+ {name:"decided",kind:"status"},
+ {name:"monitoring",kind:"status"},
+ {name:"no formal proceedings",kind:"status"},
+ {name:"ongoing",kind:"status"},
+ {name:"advertising",kind:"topic"},
+ {name:"AI",kind:"topic"},
+ {name:"cloud",kind:"topic"},
+ {name:"consent",kind:"topic"},
+ {name:"cookies",kind:"topic"},
+ {name:"dark patterns",kind:"topic"},
+ {name:"data access",kind:"topic"},
+ {name:"data sharing",kind:"topic"},
+ {name:"data transfers",kind:"topic"},
+ {name:"elections / scams",kind:"topic"},
+ {name:"employee monitoring",kind:"topic"},
+ {name:"gatekeeper designation",kind:"topic"},
+ {name:"interoperability",kind:"topic"},
+ {name:"location data",kind:"topic"},
+ {name:"minors",kind:"topic"},
+ {name:"self-preferencing",kind:"topic"},
+ {name:"specification",kind:"topic"},
+ {name:"steering",kind:"topic"},
+ {name:"tying / bundling",kind:"topic"},
+];
+const CASE_TAGS={
+ "Google|Search self-preferencing":["DMA", "Google", "decided", "self-preferencing"],
+ "Google|Google Play steering":["DMA", "Google", "decided", "steering"],
+ "Google|Android AI assistants — specification":["DMA", "Google", "monitoring", "specification", "AI"],
+ "Google|Search-data sharing — specification":["DMA", "Google", "monitoring", "specification", "AI", "data sharing"],
+ "Google|Publishers — site reputation abuse / FRAND":["DMA", "Google", "ongoing"],
+ "Google|Adtech self-preferencing":["Antitrust", "Google", "monitoring", "self-preferencing", "advertising"],
+ "Google|Use of publishers' + YouTube content for AI":["Antitrust", "Google", "ongoing", "AI"],
+ "Google|Android":["Antitrust", "Google", "closed / final"],
+ "Google|Google Shopping self-preferencing":["Antitrust", "Google", "closed / final", "self-preferencing"],
+ "Google|AdSense for Search":["Antitrust", "Google", "closed / final", "advertising"],
+ "Google|DSA — nudification apps":["DSA", "Google", "no formal proceedings", "minors", "AI"],
+ "Apple|App Store steering":["DMA", "Apple", "decided", "steering"],
+ "Apple|Alternative app distribution":["DMA", "Apple", "ongoing"],
+ "Apple|iOS / iPadOS interoperability — specifications":["DMA", "Apple", "decided", "interoperability", "specification"],
+ "Apple|Music streaming anti-steering":["Antitrust", "Apple", "decided", "steering"],
+ "Apple|User-choice obligations":["DMA", "Apple", "closed / final"],
+ "Apple|Gatekeeper designation (App Store, iOS)":["DMA", "Apple", "closed / final", "gatekeeper designation"],
+ "Apple|DSA — nudification apps":["DSA", "Apple", "no formal proceedings", "minors", "AI"],
+ "Meta|“Consent or pay”":["DMA", "Meta", "decided", "advertising", "consent"],
+ "Meta|DSA — elections, advertising & data access":["DSA", "Meta", "ongoing", "advertising", "data access", "elections / scams"],
+ "Meta|DSA — protection of minors":["DSA", "Meta", "ongoing", "minors"],
+ "Meta|DSA — nudification apps":["DSA", "Meta", "no formal proceedings", "minors", "AI"],
+ "Meta|WhatsApp — rival AI assistants":["Antitrust", "Meta", "ongoing", "AI"],
+ "Meta|Marketplace tying / unfair terms":["Antitrust", "Meta", "decided", "advertising", "tying / bundling"],
+ "Meta|WhatsApp merger — misleading information":["merger", "Meta", "closed / final"],
+ "Amazon|Marketplace self-preferencing / ranking":["DMA", "Amazon", "ongoing", "self-preferencing"],
+ "Amazon|Pricing practices":["DMA", "Amazon", "ongoing"],
+ "Amazon|AWS — cloud gatekeeper designation":["DMA", "Amazon", "ongoing", "gatekeeper designation", "cloud"],
+ "Amazon|Marketplace / Buy Box — seller data, Prime":["Antitrust", "Amazon", "monitoring"],
+ "Amazon|DSA — Amazon Store (VLOP)":["DSA", "Amazon", "no formal proceedings"],
+ "Microsoft|Azure — cloud gatekeeper designation":["DMA", "Microsoft", "ongoing", "gatekeeper designation", "cloud"],
+ "Microsoft|Teams tying":["Antitrust", "Microsoft", "closed / final", "interoperability", "tying / bundling"],
+ "Microsoft|DSA — Bing (VLOSE), LinkedIn (VLOP)":["DSA", "Microsoft", "no formal proceedings"],
+ "Microsoft|DMA — gatekeeper services":["DMA", "Microsoft", "no formal proceedings", "gatekeeper designation", "dark patterns", "consent"],
+ "Microsoft|Interoperability — non-compliance penalty":["Antitrust", "Microsoft", "closed / final", "interoperability"],
+ "Microsoft|Browser-choice commitments breach":["Antitrust", "Microsoft", "closed / final"],
+ "NVIDIA|Run:ai merger — referral challenge":["merger", "NVIDIA", "ongoing", "AI"],
+ "NVIDIA|Hugging Face acquisition":["merger", "NVIDIA", "no formal proceedings", "steering", "AI"],
+ "NVIDIA|GPUs / CUDA — alleged dominance":["Antitrust", "NVIDIA", "no formal proceedings", "location data", "tying / bundling"],
+ "NVIDIA|France: GPU / CUDA probe":["Antitrust", "NVIDIA", "ongoing", "AI", "cloud"],
+ "Google|Location data (Web & App Activity, Location History)":["GDPR / ePrivacy", "Google", "decided", "location data"],
+ "Google|PaLM 2 — DPIA inquiry":["GDPR / ePrivacy", "Google", "ongoing", "AI"],
+ "Google|Real-time bidding / adtech":["GDPR / ePrivacy", "Google", "ongoing", "advertising"],
+ "Meta|Right of access — “hive” warehouse":["GDPR / ePrivacy", "Meta", "ongoing", "data access", "employee monitoring"],
+ "Meta|AI training on public posts + Meta AI":["GDPR / ePrivacy", "Meta", "monitoring", "AI"],
+ "Microsoft|LinkedIn — behavioural advertising":["GDPR / ePrivacy", "Microsoft", "decided", "advertising"],
+ "Meta|Sensitive data for advertising without consent":["GDPR / ePrivacy", "Meta", "closed / final", "advertising", "consent"],
+ "Google|Transparency / personalised ads — first big GDPR fine":["GDPR / ePrivacy", "Google", "closed / final", "advertising", "consent"],
+ "Meta|Cambridge Analytica":["GDPR / ePrivacy", "Meta", "closed / final"],
+ "Google|Right to be forgotten — delisting notices":["GDPR / ePrivacy", "Google", "closed / final"],
+ "Google|Advertising cookies without consent":["GDPR / ePrivacy", "Google", "closed / final", "advertising", "cookies", "consent"],
+ "Amazon|Advertising cookies without consent":["GDPR / ePrivacy", "Amazon", "closed / final", "advertising", "cookies", "consent"],
+ "Meta|WhatsApp — transparency":["GDPR / ePrivacy", "Meta", "decided"],
+ "Google|Refusing cookies harder than accepting":["GDPR / ePrivacy", "Google", "decided", "cookies"],
+ "Meta|Refusing cookies harder than accepting":["GDPR / ePrivacy", "Meta", "decided", "cookies"],
+ "Meta|Twelve data breaches — security & accountability":["GDPR / ePrivacy", "Meta", "closed / final"],
+ "Meta|Instagram — children's data public by default":["GDPR / ePrivacy", "Meta", "decided", "minors"],
+ "Meta|Facebook — data scraping":["GDPR / ePrivacy", "Meta", "decided"],
+ "Google|Erasure requests forwarded to Lumen":["GDPR / ePrivacy", "Google", "decided"],
+ "Microsoft|Bing — cookies without consent":["GDPR / ePrivacy", "Microsoft", "decided", "advertising", "cookies", "consent"],
+ "Apple|App Store — ad identifiers without consent":["GDPR / ePrivacy", "Apple", "decided", "advertising", "consent"],
+ "Meta|Facebook — no valid legal basis for behavioural ads":["GDPR / ePrivacy", "Meta", "decided", "advertising"],
+ "Meta|Instagram — no valid legal basis for behavioural ads":["GDPR / ePrivacy", "Meta", "decided", "advertising"],
+ "Meta|WhatsApp — legal basis / transparency":["GDPR / ePrivacy", "Meta", "decided"],
+ "Meta|EU–US data transfers (Schrems II)":["GDPR / ePrivacy", "Meta", "decided", "data transfers"],
+ "Amazon|Excessive employee monitoring — Amazon France Logistique":["GDPR / ePrivacy", "Amazon", "closed / final", "employee monitoring"],
+ "Meta|Plaintext storage of user passwords":["GDPR / ePrivacy", "Meta", "decided"],
+ "Meta|“View As” breach":["GDPR / ePrivacy", "Meta", "decided"],
+ "Google|Gmail ads as emails + cookies / dark patterns":["GDPR / ePrivacy", "Google", "monitoring", "advertising", "cookies", "dark patterns", "consent"],
+ "Apple|Siri recordings — criminal investigation":["Other", "Apple", "ongoing"],
+ "Meta|Facebook “Get camera roll suggestions” — gallery access":["GDPR / ePrivacy", "Meta", "decided", "AI", "consent"],
+ "Amazon|Warehouse employee monitoring (Passo Corese)":["GDPR / ePrivacy", "Amazon", "decided", "employee monitoring"],
+ "Amazon|Behavioural advertising":["GDPR / ePrivacy", "Amazon", "monitoring", "advertising", "consent"],
+ "Microsoft|Teams job interviews — US transfers (SCCs / TIA)":["GDPR / ePrivacy", "Microsoft", "monitoring", "data transfers"],
+ "Meta|Ray-Ban Meta smart glasses":["Other", "Meta", "no formal proceedings", "AI"],
+ "Amazon|Amazon Flex — criminal-record certificates":["GDPR / ePrivacy", "Amazon", "closed / final"],
+ "Meta|Behavioural ads — publishers' claim":["Other", "Meta", "decided", "advertising", "consent"],
+ "Apple|Data-subject rights complaint (noyb C017)":["GDPR / ePrivacy", "Apple", "ongoing"],
+ "Microsoft|Data-subject rights complaint (noyb C104)":["GDPR / ePrivacy", "Microsoft", "ongoing"],
+ "Amazon|Price-control mechanisms — competition, not DPA":["Other", "Amazon", "decided"],
+};
+const CASE_META={
+ "Google|Search self-preferencing":{year:"2026",fineYear:2026},
+ "Google|Google Play steering":{year:"2026",fineYear:2026},
+ "Google|Android AI assistants — specification":{year:"2026"},
+ "Google|Search-data sharing — specification":{year:"2026"},
+ "Google|Publishers — site reputation abuse / FRAND":{year:"2025"},
+ "Google|Adtech self-preferencing":{year:"2025",fineYear:2025},
+ "Google|Use of publishers' + YouTube content for AI":{year:"2025"},
+ "Google|Android":{year:"2018",fineYear:2018},
+ "Google|Google Shopping self-preferencing":{year:"2017",fineYear:2017},
+ "Google|AdSense for Search":{year:"2019",fineYear:2019},
+ "Google|DSA — nudification apps":{year:"2026"},
+ "Apple|App Store steering":{year:"2025",fineYear:2025},
+ "Apple|Alternative app distribution":{year:"2025"},
+ "Apple|iOS / iPadOS interoperability — specifications":{year:"2025"},
+ "Apple|Music streaming anti-steering":{year:"2024",fineYear:2024},
+ "Apple|User-choice obligations":{year:"2024"},
+ "Apple|Gatekeeper designation (App Store, iOS)":{year:"2026"},
+ "Apple|DSA — nudification apps":{year:"2026"},
+ "Meta|“Consent or pay”":{year:"2025",fineYear:2025},
+ "Meta|DSA — elections, advertising & data access":{year:"2024"},
+ "Meta|DSA — protection of minors":{year:"2024"},
+ "Meta|DSA — nudification apps":{year:"2026"},
+ "Meta|WhatsApp — rival AI assistants":{year:"2025"},
+ "Meta|Marketplace tying / unfair terms":{year:"2024",fineYear:2024},
+ "Meta|WhatsApp merger — misleading information":{year:"2017",fineYear:2017},
+ "Amazon|Marketplace self-preferencing / ranking":{year:"2024"},
+ "Amazon|Pricing practices":{year:"2025"},
+ "Amazon|AWS — cloud gatekeeper designation":{year:"2025"},
+ "Amazon|Marketplace / Buy Box — seller data, Prime":{year:"2022"},
+ "Amazon|DSA — Amazon Store (VLOP)":{year:"2023"},
+ "Microsoft|Azure — cloud gatekeeper designation":{year:"2025"},
+ "Microsoft|Teams tying":{year:"2023"},
+ "Microsoft|DSA — Bing (VLOSE), LinkedIn (VLOP)":{year:"2024"},
+ "Microsoft|DMA — gatekeeper services":{year:""},
+ "Microsoft|Interoperability — non-compliance penalty":{year:"2008",fineYear:2008},
+ "Microsoft|Browser-choice commitments breach":{year:"2013",fineYear:2013},
+ "NVIDIA|Run:ai merger — referral challenge":{year:"2024"},
+ "NVIDIA|Hugging Face acquisition":{year:"2026"},
+ "NVIDIA|GPUs / CUDA — alleged dominance":{year:"2024"},
+ "NVIDIA|France: GPU / CUDA probe":{year:"2023",country:"France"},
+ "Google|Location data (Web & App Activity, Location History)":{year:"2026",country:"Ireland",fineYear:2026},
+ "Google|PaLM 2 — DPIA inquiry":{year:"2024",country:"Ireland"},
+ "Google|Real-time bidding / adtech":{year:"2019",country:"Ireland"},
+ "Meta|Right of access — “hive” warehouse":{year:"2018",country:"Ireland"},
+ "Meta|AI training on public posts + Meta AI":{year:"2024",country:"Ireland"},
+ "Microsoft|LinkedIn — behavioural advertising":{year:"2024",country:"Ireland",fineYear:2024},
+ "Meta|Sensitive data for advertising without consent":{year:"2017",country:"Spain",fineYear:2017},
+ "Google|Transparency / personalised ads — first big GDPR fine":{year:"2019",country:"France",fineYear:2019},
+ "Meta|Cambridge Analytica":{year:"2019",country:"Italy",fineYear:2019},
+ "Google|Right to be forgotten — delisting notices":{year:"2020",country:"Sweden",fineYear:2020},
+ "Google|Advertising cookies without consent":{year:"2020",country:"France",fineYear:2020},
+ "Amazon|Advertising cookies without consent":{year:"2020",country:"France",fineYear:2020},
+ "Meta|WhatsApp — transparency":{year:"2021",country:"Ireland",fineYear:2021},
+ "Google|Refusing cookies harder than accepting":{year:"2021",country:"France",fineYear:2021},
+ "Meta|Refusing cookies harder than accepting":{year:"2021",country:"France",fineYear:2021},
+ "Meta|Twelve data breaches — security & accountability":{year:"2022",country:"Ireland",fineYear:2022},
+ "Meta|Instagram — children's data public by default":{year:"2022",country:"Ireland",fineYear:2022},
+ "Meta|Facebook — data scraping":{year:"2022",country:"Ireland",fineYear:2022},
+ "Google|Erasure requests forwarded to Lumen":{year:"2022",country:"Spain",fineYear:2022},
+ "Microsoft|Bing — cookies without consent":{year:"2022",country:"France",fineYear:2022},
+ "Apple|App Store — ad identifiers without consent":{year:"2022",country:"France",fineYear:2022},
+ "Meta|Facebook — no valid legal basis for behavioural ads":{year:"2023",country:"Ireland",fineYear:2023},
+ "Meta|Instagram — no valid legal basis for behavioural ads":{year:"2023",country:"Ireland",fineYear:2023},
+ "Meta|WhatsApp — legal basis / transparency":{year:"2023",country:"Ireland",fineYear:2023},
+ "Meta|EU–US data transfers (Schrems II)":{year:"2023",country:"Ireland",fineYear:2023},
+ "Amazon|Excessive employee monitoring — Amazon France Logistique":{year:"2023",country:"France",fineYear:2023},
+ "Meta|Plaintext storage of user passwords":{year:"2024",country:"Ireland",fineYear:2024},
+ "Meta|“View As” breach":{year:"2024",country:"Ireland",fineYear:2024},
+ "Google|Gmail ads as emails + cookies / dark patterns":{year:"2025",country:"France",fineYear:2025},
+ "Apple|Siri recordings — criminal investigation":{year:"2025",country:"France"},
+ "Meta|Facebook “Get camera roll suggestions” — gallery access":{year:"2026",country:"Italy",fineYear:2026},
+ "Amazon|Warehouse employee monitoring (Passo Corese)":{year:"2026",country:"Italy"},
+ "Amazon|Behavioural advertising":{year:"2021",country:"Luxembourg",fineYear:2021},
+ "Microsoft|Teams job interviews — US transfers (SCCs / TIA)":{year:"2026",country:"Belgium"},
+ "Meta|Ray-Ban Meta smart glasses":{year:"2026",country:"Netherlands"},
+ "Amazon|Amazon Flex — criminal-record certificates":{year:"2026",country:"Spain"},
+ "Meta|Behavioural ads — publishers' claim":{year:"2025",country:"Spain"},
+ "Apple|Data-subject rights complaint (noyb C017)":{year:"2019",country:"Austria"},
+ "Microsoft|Data-subject rights complaint (noyb C104)":{year:"2026",country:"Austria"},
+ "Amazon|Price-control mechanisms — competition, not DPA":{year:"2026",country:"Germany"},
+};
 /* Tag normalisation: tags are merged case-insensitively, so a tag that
    arrives in two casings is one tag, not two. The basis "Merger" and the
    keyword tag "merger" used to both land on the same three cards, so the
@@ -193,6 +454,8 @@ function canonTag(tag){
   return TAG_CANON[String(tag).toLowerCase()]||tag;
 }
 function tagsFor(c){
+  const explicit=CASE_TAGS[c.co+'|'+c.title];
+  if(explicit) return explicit.slice();
   const byLower=new Map();
   const put=(tag)=>{
     if(!tag) return;
@@ -237,6 +500,8 @@ function yearsFor(c){
      dates (its opening / filing year). Press-release and case numbers
      that look like years ("IP/25/2048", "T-354/25") are stripped first,
      and only 2007–2030 counts. */
+  const _meta=CASE_META[c.co+'|'+c.title];
+  if(_meta&&_meta.year) return [_meta.year];
   const s=String(c.dates||"").replace(/\bIP\/\d+\/\d+\b/g," ").replace(/\b[TC]-\d+\/\d+\b/g," ");
   const dec=s.match(/\bDecisions?\b[^·]*?((?:19|20)\d{2})/)||s.match(/\bFine\b[^·]*?((?:19|20)\d{2})/);
   if(dec) return [dec[1]];
@@ -316,17 +581,27 @@ function statusPillsHTML(status,cls){
 const CARD_REGISTRY=[];
 const COUNTRY_NAMES=["Austria","Belgium","Bulgaria","Croatia","Cyprus","Czechia","Denmark","Estonia","Finland","France","Germany","Greece","Hungary","Ireland","Italy","Latvia","Lithuania","Luxembourg","Malta","Netherlands","Poland","Portugal","Romania","Slovakia","Slovenia","Spain","Sweden"];
 function countryFor(c){
-  const prefix=String(c.sub||"").split(" — ")[0].trim();
+  /* DPA cases carry their authority in c.dpa, named as an entity with its
+     country in parentheses ("DPC (Ireland)"); Commission cases carry it
+     in c.sub ("France — national"), country before the em dash. CASE_META
+     covers every case, so this parsing is only a fallback. */
+  const _meta=CASE_META[c.co+'|'+c.title];
+  if(_meta) return _meta.country||"";
+  const raw=String(c.dpa||c.sub||"");
+  const paren=raw.match(/\(([^)]+)\)/);
+  if(paren && COUNTRY_NAMES.includes(paren[1].trim())) return paren[1].trim();
+  const prefix=raw.split(" — ")[0].trim();
   return COUNTRY_NAMES.includes(prefix)?prefix:"";
 }
 function card(c,enforcer){
   const idx=CARD_REGISTRY.length; CARD_REGISTRY.push(c);
   const tags=tagsFor(c), years=yearsFor(c);
   const country=countryFor(c);
-  const search=(c.co+' '+c.sub+' '+c.title+' '+c.legal+' '+c.desc+' '+c.stake+' '+tags.join(' ')).toLowerCase();
+  const search=(c.co+' '+(c.sub||'')+' '+(c.dpa||'')+' '+c.title+' '+c.legal+' '+c.desc+' '+c.stake+' '+tags.join(' ')).toLowerCase();
   const firstYear=years.length?years[0]:'';
   const logo=CO_LOGO[c.co]||'google';
-  const fineYear=FINE_YEAR[c.co+'|'+c.title]||'';
+  const _cmeta=CASE_META[c.co+'|'+c.title];
+  const fineYear=(_cmeta&&_cmeta.fineYear)||FINE_YEAR[c.co+'|'+c.title]||'';
   return `<article class="card" style="--logo:url('assets/logo-${logo}.png')" data-card-idx="${idx}" tabindex="0" role="button" aria-label="Open the full story: ${c.co} — ${c.title}" data-co="${c.co}" data-basis="${c.basis}" data-enforcer="${enforcer||''}" data-country="${country}" data-tags="${tags.join('|')}" data-years="${years.join(',')}" data-fineyear="${fineYear}" data-search="${search}">
     <div class="card-top"><div class="card-id"><span class="co-badge"><img src="assets/logo-${logo}.png" alt=""></span><div class="company">${c.co}</div></div>${statusPillsHTML(c.status,c.cls)}</div>
     <h3>${c.title}</h3>
@@ -463,13 +738,14 @@ function openCardModal(idx,opts){
   const detailText=CASE_DETAIL[c.co+'|'+c.title]||'';
   const lawProse=detailText?enrichHTML(detailText):'';
   var _modalEl=document.querySelector('.modal'); if(_modalEl) _modalEl.style.setProperty('--modal-logo',"url('assets/logo-"+(CO_LOGO[c.co]||'google')+".png')");
+  setModalFlag(null);
   document.getElementById('modalBody').innerHTML=
     '<div class="company" style="display:flex;align-items:center;gap:10px"><span class="co-badge"><img src="assets/logo-'+(CO_LOGO[c.co]||'google')+'.png" alt=""></span><span>'+c.co+(c.sub?' &middot; '+c.sub:'')+'</span></div>'+
     '<div style="margin-top:8px">'+statusPillsHTML(c.status,c.cls)+'</div>'+
     '<h3 id="modalTitle">'+enrichHTML(c.title)+'</h3>'+
     '<p class="modal-lead">'+enrichHTML(ensurePeriod(c.desc))+'</p>'+
     (lawProse?'<p class="modal-prose">'+lawProse+'</p>':'')+
-    '<dl class="facts-grid"><dt>Basis</dt><dd>'+lawRefBtn(c.basis,key)+'</dd><dt>Provision</dt><dd>'+lawRefBtn(c.legal,key)+'</dd><dt>Status</dt><dd>'+c.status+'</dd><dt>Dates</dt><dd>'+fmtDatesHTML(c.dates)+'</dd><dt>At stake</dt><dd>'+fmtDatesHTML(c.stake)+'</dd></dl>'+
+    '<dl class="facts-grid"><dt>Basis</dt><dd>'+lawRefBtn(c.basis,key)+'</dd><dt>Provision</dt><dd>'+lawRefBtn(c.legal,key)+'</dd>'+(c.dpa?'<dt>Authority</dt><dd>'+c.dpa+'</dd>':'')+'<dt>Status</dt><dd>'+c.status+'</dd><dt>Dates</dt><dd>'+fmtDatesHTML(c.dates)+'</dd><dt>At stake</dt><dd>'+fmtDatesHTML(c.stake)+'</dd></dl>'+
     '<div class="tags" style="margin:12px 0 0">'+tags.map(t=>'<button type="button" class="tagbtn" data-tag="'+t+'">'+t+'</button>').join('')+'</div>'+
     '<p class="source" style="margin-top:12px">Source: <a href="'+c.src+'" target="_blank" rel="noopener">'+c.srcLabel+'</a></p>';
   modalOpenState={type:'case',idx:idx};
@@ -689,6 +965,7 @@ window.addEventListener('popstate',function(e){
     if(st.modal.type==='case') openCardModal(st.modal.idx,{fromPop:true});
     else if(st.modal.type==='law' && typeof openLawModal==='function') openLawModal(st.modal.key,{fromPop:true});
     else if(st.modal.type==='company' && typeof openCompanyModal==='function') openCompanyModal(st.modal.key,{fromPop:true});
+    else if(st.modal.type==='organ' && typeof openOrganModal==='function') openOrganModal(st.modal.key,{fromPop:true});
     return;
   }
   /* No modal in this entry: any open modal closes — this is Back closing a modal. */
@@ -954,12 +1231,58 @@ const LAW_DETAILS={
   facts:[["GDPR default","16"],["Floor","13"],["16","Germany · Ireland · Netherlands"],["15","France"],["14","Austria · Spain · Italy"],["13","Belgium"]],
   sources:[["GDPR Art. 8 age guide — Sota","https://www.sota.io/blog/gdpr-art-8-childrens-consent-age-verification-parental-authorization-digital-services-developer-guide-2026"],["Child digital age by country — PrivacyTerms","https://privacyterms.io/gdpr-child-digital-age-eu-country"]]}
 };
+/* ==========================================================================
+   LAW CARD METADATA — the card each law shows on the Laws & votes page.
+   --------------------------------------------------------------------------
+   These fields used to exist ONLY as handwritten HTML law cards in
+   index.html — the teaser sentence, the card title, the vote line, the
+   section a law sits in and (for the six case bases) its Cases filter
+   had no counterpart in any JS table, while the modal prose lived in
+   LAW_DETAILS. They are now columns on the law's own record: this table
+   is merged into LAW_DETAILS below (Object.assign per key), and
+   renderLaws() at the end of this file builds the three laws grids in
+   the markup from LAW_DETAILS alone. Edit a card by editing its row.
+   ========================================================================== */
+const LAW_CARD_META={
+ dma:{cardTitle:"Digital Markets Act — DMA",teaser:"The EU&rsquo;s rulebook for gatekeeper platforms: duties fixed in advance, enforced directly by the Commission.",voteLine:"Vote 5 Jul 2022 — 588 for · 11 against",section:"platform",vote:{date:"5 Jul 2022",for:588,against:11,abstain:31},ord:1,readLabel:"Read the law &amp; vote &rarr;",ariaLabel:"Read more about the Digital Markets Act and its Parliament vote",basis:"DMA",basisLabel:"Show DMA cards"},
+ dsa:{cardTitle:"Digital Services Act — DSA",teaser:"Rules for very large platforms and search engines: illegal content, advertising, recommender systems and risks to users.",voteLine:"Vote 5 Jul 2022 — 539 for · 54 against",section:"platform",vote:{date:"5 Jul 2022",for:539,against:54,abstain:30},ord:2,readLabel:"Read the law &amp; vote &rarr;",ariaLabel:"Read more about the Digital Services Act and its Parliament vote",basis:"DSA",basisLabel:"Show DSA cards"},
+ gdpr:{cardTitle:"GDPR &amp; ePrivacy",teaser:"The general data-protection law, plus the ePrivacy cookie rules applied through national law in France, Italy and elsewhere.",voteLine:"Adopted 14 Apr 2016 — Council position approved at second reading; no counted split",section:"general",ord:1,readLabel:"Read the law &amp; vote &rarr;",ariaLabel:"Read more about the GDPR, ePrivacy and the 2016 adoption",basis:"GDPR / ePrivacy",basisLabel:"Show GDPR / ePrivacy cards"},
+ antitrust:{cardTitle:"Antitrust — Art. 102 TFEU",teaser:"A dominant company may not abuse its position. Enforced by the Commission and national competition authorities.",voteLine:"Treaty article — no Parliament adoption vote",section:"general",ord:2,readLabel:"Read the law &rarr;",ariaLabel:"Read more about Article 102 TFEU",basis:"Antitrust",basisLabel:"Show antitrust cards"},
+ merger:{cardTitle:"Merger control",teaser:"Commission review of takeovers, including smaller deals a member state refers up &mdash; the route in NVIDIA&rsquo;s Run:ai case.",voteLine:"Council Regulation 139/2004 — no Parliament adoption vote",section:"general",ord:4,readLabel:"Read the law &rarr;",ariaLabel:"Read more about EU merger control",basis:"Merger",basisLabel:"Show merger cards"},
+ other:{cardTitle:"Other / national law",teaser:"Items that rest on national criminal, civil or competition law rather than an EU regulation &mdash; each card names its basis.",voteLine:"No single Parliament vote — see the national laws below",section:"general",ord:3,readLabel:"Read more &rarr;",ariaLabel:"Read more about cases resting on national or other law",basis:"Other",basisLabel:"Show other cards"},
+ usbc:{cardTitle:"USB-C common charger",teaser:"The vote that made USB-C the standard charging port &mdash; and ended Apple&rsquo;s Lightning connector in the EU.",voteLine:"Vote 4 Oct 2022 — 602 for · 13 against",section:"platform",vote:{date:"4 Oct 2022",for:602,against:13,abstain:8},ord:5,readLabel:"Read the law &amp; vote &rarr;",ariaLabel:"Read more about the USB-C common charger vote"},
+ aiact:{cardTitle:"AI Act",teaser:"The first comprehensive AI law: banned uses, duties for high-risk systems and for the most powerful general-purpose models.",voteLine:"Vote 13 Mar 2024 — 523 for · 46 against",section:"platform",vote:{date:"13 Mar 2024",for:523,against:46,abstain:49},ord:3,readLabel:"Read the law &amp; vote &rarr;",ariaLabel:"Read more about the AI Act vote"},
+ dataact:{cardTitle:"Data Act",teaser:"Who can access data from connected products, and how customers switch between cloud providers.",voteLine:"Vote 9 Nov 2023 — 481 for · 31 against",section:"platform",vote:{date:"9 Nov 2023",for:481,against:31,abstain:71},ord:4,readLabel:"Read the law &amp; vote &rarr;",ariaLabel:"Read more about the Data Act vote"},
+ copyright:{cardTitle:"Copyright Directive",teaser:"Publishers&rsquo; neighbouring right and platform liability for uploads &mdash; behind Google&rsquo;s press disputes.",voteLine:"Vote 26 Mar 2019 — 348 for · 274 against",section:"general",vote:{date:"26 Mar 2019",for:348,against:274,abstain:36},ord:7,readLabel:"Read the law &amp; vote &rarr;",ariaLabel:"Read more about the Copyright Directive vote"},
+ dga:{cardTitle:"Data Governance Act",teaser:"Re-use of public-sector data, regulated data intermediaries and data altruism.",voteLine:"Vote 6 Apr 2022 — 501 for · 12 against",section:"general",vote:{date:"6 Apr 2022",for:501,against:12,abstain:40},ord:5,readLabel:"Read the law &amp; vote &rarr;",ariaLabel:"Read more about the Data Governance Act vote"},
+ nis2:{cardTitle:"NIS2 Directive",teaser:"Cybersecurity duties for essential and important entities, including cloud, data-centre and platform providers.",voteLine:"Vote 10 Nov 2022 — 577 for · 6 against",section:"general",vote:{date:"10 Nov 2022",for:577,against:6,abstain:31},ord:6,readLabel:"Read the law &amp; vote &rarr;",ariaLabel:"Read more about the NIS2 Directive vote"},
+ cra:{cardTitle:"Cyber Resilience Act",teaser:"Security requirements for products with digital elements: vulnerability reporting and guaranteed updates.",voteLine:"Vote 12 Mar 2024 — 517 for · 12 against",section:"platform",vote:{date:"12 Mar 2024",for:517,against:12,abstain:78},ord:6,readLabel:"Read the law &amp; vote &rarr;",ariaLabel:"Read more about the Cyber Resilience Act vote"},
+ p2b:{cardTitle:"Platform-to-Business Regulation",teaser:"The first EU platform rules: fair terms, ranking transparency and redress for business users of marketplaces and search.",voteLine:"Adopted 17 Apr 2019 — no tally in Parliament&rsquo;s press record",section:"platform",ord:7,readLabel:"Read the law &rarr;",ariaLabel:"Read more about the Platform-to-Business Regulation"},
+ omnibus:{cardTitle:"Omnibus Directive",teaser:"Stronger consumer law for the platform era: marketplace and ranking transparency, tougher sanctions.",voteLine:"Adopted 17 Apr 2019 — no tally in Parliament&rsquo;s press record",section:"platform",ord:8,readLabel:"Read the law &rarr;",ariaLabel:"Read more about the Omnibus Directive"},
+ eprivacy:{cardTitle:"ePrivacy Regulation",teaser:"The planned replacement for the 2002 cookie directive &mdash; proposed in 2017, never adopted, withdrawn in 2025.",voteLine:"No adoption vote — proposal withdrawn 2025",section:"general",ord:8,statusTag:"Withdrawn",readLabel:"Read what happened &rarr;",ariaLabel:"Read more about the ePrivacy Regulation that was never adopted — withdrawn, not in effect"},
+ de19a:{cardTitle:"Germany — §19a GWB",teaser:"Germany&rsquo;s pre-DMA tool against companies of &ldquo;paramount significance&rdquo; &mdash; all five US gatekeepers are designated under it.",voteLine:"In force Jan 2021 · Bundeskartellamt",section:"national",flag:"de",ord:1,readLabel:"Read the law &amp; cases &rarr;",ariaLabel:"Read more about Germany's section 19a GWB"},
+ fr:{cardTitle:"France — Loi 78-17 &amp; SREN",teaser:"Cookie enforcement under national Article 82 &mdash; the route for the CNIL&rsquo;s Google and Meta fines &mdash; plus the SREN law layering French rules onto the DSA and Data Act.",voteLine:"Art. 82 cookie fines 2021 · SREN Law 2024-449",section:"national",flag:"fr",ord:2,readLabel:"Read the laws &amp; cases &rarr;",ariaLabel:"Read more about French data and digital law"},
+ ie:{cardTitle:"Ireland — Data Protection Act 2018",teaser:"Not a divergent rulebook but a jurisdictional one: Ireland&rsquo;s DPC leads most GDPR cases against the six.",voteLine:"Lead supervisor under the GDPR one-stop-shop",section:"national",flag:"ie",ord:3,readLabel:"Read the law &rarr;",ariaLabel:"Read more about Ireland's Data Protection Act 2018"},
+ nl:{cardTitle:"Netherlands — Competition Act &amp; ACM",teaser:"The ACM used national abuse-of-dominance law against Apple&rsquo;s App Store before DMA duties applied.",voteLine:"ACM v Apple — dating apps",section:"national",flag:"nl",ord:4,readLabel:"Read the law &amp; case &rarr;",ariaLabel:"Read more about Dutch competition law and the ACM"},
+ it:{cardTitle:"Italy — Law 287/1990 &amp; AGCM",teaser:"Aggressive national application of abuse-of-dominance law, including the &euro;1.128bn Amazon logistics decision.",voteLine:"AGCM — Amazon, Google and Apple decisions",section:"national",flag:"it",ord:5,readLabel:"Read the law &amp; cases &rarr;",ariaLabel:"Read more about Italian competition law and the AGCM"},
+ es:{cardTitle:"Spain — LOPDGDD",teaser:"GDPR implementation plus a digital-rights charter and wider data-protection-officer duties than the GDPR itself requires.",voteLine:"Organic Law 3/2018",section:"national",flag:"es",ord:6,readLabel:"Read the law &rarr;",ariaLabel:"Read more about Spain's LOPDGDD"},
+ be:{cardTitle:"Belgium — Act of 30 July 2018",teaser:"The EU&rsquo;s lowest child-consent age, 13, and collective redress for GDPR infringements.",voteLine:"Child consent age 13",section:"national",flag:"be",ord:7,readLabel:"Read the law &rarr;",ariaLabel:"Read more about Belgium's 2018 data protection act"},
+ at:{cardTitle:"Austria — Datenschutzgesetz",teaser:"Child consent at 14, strict video-surveillance rules, and no GDPR fines against public authorities.",voteLine:"Child consent age 14",section:"national",flag:"at",ord:8,readLabel:"Read the law &rarr;",ariaLabel:"Read more about Austria's Datenschutzgesetz"},
+ childage:{cardTitle:"Children&rsquo;s consent ages — GDPR Art. 8",teaser:"The GDPR sets 16; member states may go as low as 13. The six face a different age in almost every large market.",voteLine:"16 DE/IE/NL · 15 FR · 14 AT/ES/IT · 13 BE",section:"national",ord:9,readLabel:"Read the full picture &rarr;",ariaLabel:"Read more about children's consent ages under GDPR Article 8"},
+};
+Object.keys(LAW_CARD_META).forEach(function(k){ if(LAW_DETAILS[k]) Object.assign(LAW_DETAILS[k],LAW_CARD_META[k]); });
 function openLawModal(key,opts){
   opts=opts||{};
   const d=LAW_DETAILS[key]; if(!d) return;
   var _modalEl=document.querySelector('.modal'); if(_modalEl) _modalEl.style.removeProperty('--modal-logo');
+  setModalFlag(d.flag||null);
+  /* National laws carry their member state's flag as the modal's header
+     icon (the same flag SVG as the card / modal backgrounds); every
+     other law keeps the generic EU-stars badge. */
+  const badge=(d.flag&&NATIONAL_FLAGS[d.flag])?'<span class="co-badge flag-badge">'+NATIONAL_FLAGS[d.flag]+'</span>':'<span class="co-badge organ-badge">'+(ORGAN_BADGES[key]||ORGAN_BADGE_SVG)+'</span>';
   document.getElementById('modalBody').innerHTML=
-    '<div class="company">'+fmtDatesHTML(d.kick)+'</div>'+
+    '<div class="company" style="display:flex;align-items:center;gap:10px">'+badge+'<span>'+fmtDatesHTML(d.kick)+'</span></div>'+
+    (d.statusTag?'<div style="margin-top:8px"><span class="law-status-tag">'+d.statusTag+'</span></div>':'')+
     '<h3 id="modalTitle">'+fmtDatesHTML(d.title)+'</h3>'+
     '<p class="modal-lead">'+enrichHTML(d.lead)+'</p>'+
     d.prose.map(p=>'<p class="modal-prose">'+enrichHTML(p)+'</p>').join('')+
@@ -983,7 +1306,7 @@ document.addEventListener('keydown',function(e){
 const COMPANY_DETAILS={
  google:{kick:"Company profile · Alphabet",title:"Google — Dublin, Ireland",
   lead:"Google runs its European business from Dublin, Ireland: Google Ireland Ltd, at Barrow Street in Grand Canal Dock, is the EMEA headquarters, the data controller for EEA and Swiss users, and the entity taxed by Irish Revenue. It has been there since 2003.",
-  prose:["<strong>Tax.</strong> There is no EU state-aid decision against Google. The structure that drew scrutiny was the &ldquo;Double Irish / Dutch sandwich&rdquo;, which routed royalties through the Netherlands to a Bermuda-managed Irish company; the loopholes behind it were closed from 2020. In France, Google settled a four-year fiscal-fraud investigation in September 2019 for &euro;945m &mdash; a &euro;500m fine plus &euro;465m in additional tax &mdash; after the Paris, France, Court of Appeal had ruled that Google Ireland had no taxable permanent establishment in France. Google Ireland Ltd&rsquo;s FY2024 filings show turnover of &euro;86.6bn and pre-tax profit of &euro;4.536bn.",
+  prose:["<strong>Taxation.</strong> There is no EU state-aid decision against Google. The structure that drew scrutiny was the &ldquo;Double Irish / Dutch sandwich&rdquo;, which routed royalties through the Netherlands to a Bermuda-managed Irish company; the loopholes behind it were closed from 2020. In France, Google settled a four-year fiscal-fraud investigation in September 2019 for &euro;945m &mdash; a &euro;500m fine plus &euro;465m in additional tax &mdash; after the Paris, France, Court of Appeal had ruled that Google Ireland had no taxable permanent establishment in France. Google Ireland Ltd&rsquo;s FY2024 filings show turnover of &euro;86.6bn and pre-tax profit of &euro;4.536bn.",
   "<strong>People.</strong> Google reports more than 15,800 employees in EU offices in 2025, plus some 20,400 temporary workers, vendors and contractors. Ireland alone accounts for more than 6,000 employees. Globally, Alphabet employed 190,820 people at 31 December 2025. Its largest EU engineering hub outside Ireland is Zurich &mdash; in Switzerland, not the EU.",
   "<strong>Investment.</strong> A Copenhagen Economics study commissioned by Google puts investment in European data centres and related infrastructure at &euro;6.9bn between 2007 and 2018, rising to about &euro;11.9bn by 2021. Google operated 8 EU data centres and 26 offices in 17 member states in 2025.",
   "<strong>Anchoring.</strong> The Copenhagen Economics study models direct, indirect and induced effects from Eurostat and WIOD tables; for Ireland, Google&rsquo;s own impact report gives 18,600 jobs supported against 9,400 direct staff and contractors. Google puts its contribution to EU GDP in 2025 at more than &euro;200bn, most of it the value of its products to users and advertisers. No local value-added share is published."],
@@ -991,7 +1314,7 @@ const COMPANY_DETAILS={
   sources:[["Copenhagen Economics — Google data centres in Europe","https://copenhageneconomics.com/publication/googles-hyperscale-data-centres-and-infrastructure-ecosystem-in-europe/"],["Google — European economic impact report","https://blog.google/company-news/inside-google/around-the-globe/google-europe/european-economic-impact-report/"],["Google Ireland economic impact report (PDF)","https://services.google.com/fh/files/blogs/google_ireland_economic_impact_25_final.pdf"],["France settlement, September 2019","https://www.engadget.com/2019-09-13-google-1-billion-fine-france.html"]]},
  apple:{kick:"Company profile",title:"Apple — Cork, Ireland, since 1980, and the €13bn tax case",
   lead:"Apple&rsquo;s European headquarters is in Cork, Ireland, where it has operated since 1980: the Hollyhill campus is the EMEA headquarters, home to Apple Operations International, the subsidiary that files Apple&rsquo;s EU country-by-country tax report. Its tax authority is Irish Revenue.",
-  prose:["<strong>Tax.</strong> Apple is the company behind the largest EU tax case of the period. On 30 August 2016 the Commission decided that Irish tax rulings of 1991 and 2007 gave Apple unlawful state aid, and ordered recovery of &euro;13bn plus interest for 2004&ndash;2014 &mdash; it had found an effective tax rate as low as 0.005% in 2011. The General Court annulled the decision on 15 July 2020; the Court of Justice reinstated it on 10 September 2024 (Case C-465/20 P), finally, and the money held in escrow was released to Ireland. In Apple&rsquo;s first public country-by-country report (FY2025, under Directive (EU) 2021/2101), Ireland accounts for $213.6bn of revenue and $34.6bn of pre-tax profit; the $17.08bn of cash tax paid there was, the report says, primarily due to that escrow release, with $4.78bn of tax accrued in Ireland.",
+  prose:["<strong>Taxation.</strong> Apple is the company behind the largest EU tax case of the period. On 30 August 2016 the Commission decided that Irish tax rulings of 1991 and 2007 gave Apple unlawful state aid, and ordered recovery of &euro;13bn plus interest for 2004&ndash;2014 &mdash; it had found an effective tax rate as low as 0.005% in 2011. The General Court annulled the decision on 15 July 2020; the Court of Justice reinstated it on 10 September 2024 (Case C-465/20 P), finally, and the money held in escrow was released to Ireland. In Apple&rsquo;s first public country-by-country report (FY2025, under Directive (EU) 2021/2101), Ireland accounts for $213.6bn of revenue and $34.6bn of pre-tax profit; the $17.08bn of cash tax paid there was, the report says, primarily due to that escrow release, with $4.78bn of tax accrued in Ireland.",
   "<strong>People.</strong> Apple does not publish an EU total. Summing the country headcounts in its FY2025 country-by-country report gives about 17,559 employees across the EU-27 &mdash; Ireland 5,575, Germany 4,089, France 2,611, Spain 1,803 and Italy 1,670, with the rest spread across thirteen more member states. Globally, Apple employed 166,000 people in FY2025.",
   "<strong>Investment.</strong> No cumulative EU investment total is published. The identifiable announcements are: &euro;1.7bn for two data centres in February 2015 &mdash; the Athenry site in Ireland was later abandoned, and the Viborg centre in Denmark now employs only about 80 people on site; &euro;1bn for the Munich European Silicon Design Centre in Munich, Germany, in March 2021, with a further &euro;1bn announced in March 2023; and about &euro;220m invested in the Hollyhill campus since 2012.",
   "<strong>Anchoring.</strong> Apple publishes no EU multiplier study. It puts European &ldquo;jobs supported&rdquo; at 1.76 million, including 1.57 million App Store ecosystem jobs. Its country-by-country report gives about $6.2m of pre-tax profit per employee booked in Ireland, against about $51,000 per employee in Germany."],
@@ -999,7 +1322,7 @@ const COMPANY_DETAILS={
   sources:[["Apple — job creation in Ireland","https://www.apple.com/ie/job-creation/"],["Apple FY2025 country-by-country report — summary","https://ppc.land/ireland-gains-17-1bn-dollars-in-apple-tax-after-state-aid-escrow-release/"],["The €13bn state-aid case","https://en.wikipedia.org/wiki/EU_illegal_State_aid_case_against_Apple_in_Ireland"],["Apple — Munich silicon design centre, 2023","https://www.apple.com/uk/newsroom/2023/03/apple-accelerates-investment-in-germany-to-expand-silicon-design-center/"]]},
  meta:{kick:"Company profile",title:"Meta — Dublin, Ireland, with a shrinking Irish headcount",
   lead:"Meta&rsquo;s international headquarters has been in Dublin, Ireland, since 2008&ndash;09: Meta Platforms Ireland Ltd, in Ballsbridge, Dublin, Ireland, is the primary operating entity for the EU and EEA and is taxed by Irish Revenue.",
-  prose:["<strong>Tax.</strong> There is no EU state-aid case against Meta. Its Irish company&rsquo;s 2024 accounts show revenue of &euro;85.29bn, pre-tax profit of &euro;2.9bn and corporation tax of &euro;366m &mdash; an effective rate of about 12.6%. Meta&rsquo;s 10-K filings put the income tax it paid in Ireland in 2025 at $567m.",
+  prose:["<strong>Taxation.</strong> There is no EU state-aid case against Meta. Its Irish company&rsquo;s 2024 accounts show revenue of &euro;85.29bn, pre-tax profit of &euro;2.9bn and corporation tax of &euro;366m &mdash; an effective rate of about 12.6%. Meta&rsquo;s 10-K filings put the income tax it paid in Ireland in 2025 at $567m.",
   "<strong>People.</strong> Meta does not publish an EU-wide headcount. In Ireland, Meta Platforms Ireland Ltd employed an average of 1,738 people in 2024, down from 2,171 in 2023; across all its Irish sites, reporting puts the figure at about 1,500 after some 350 further cuts announced in May 2026 &mdash; roughly half the post-Covid peak of about 3,000. Its three EU data centres (Clonee in Ireland, Odense in Denmark and Lule&aring; in Sweden) employ more than 900 operational staff between them. Globally, Meta employed 74,067 people at 31 December 2024.",
   "<strong>Investment.</strong> No cumulative EU total with a stated period is published. Meta&rsquo;s own data-centre sheet puts its European data-centre investment at more than &euro;2.5bn, undated; per-site figures reported for Lule&aring;, Sweden, Clonee, Ireland, and Odense, Denmark, sum to roughly &euro;3.5bn, in different currencies and years.",
   "<strong>Anchoring.</strong> Meta publishes no EU multiplier study. Meta puts cumulative economic impact across Denmark, Ireland and Sweden between 2011 and 2018 at more than &euro;5bn. Its Irish headcount is about 1,500 against &euro;85bn of Irish-booked revenue, and it operates three EU data centres."],
@@ -1007,7 +1330,7 @@ const COMPANY_DETAILS={
   sources:[["Meta — Europe data centres fact sheet","https://datacenters.atmeta.com/asset/europe-info-sheet/"],["Meta Ireland 2024 accounts — Irish Times","https://irishtimes-irishtimes-prod.cdn.arcpublishing.com/business/2025/11/26/profits-at-facebook-parent-meta-ireland-surge-57-to-29bn/"],["Meta Ireland headcount — Irish Times","https://irishtimes-irishtimes-prod.cdn.arcpublishing.com/business/2026/05/21/meta-ireland-staff-shrinks-50-from-covid-peak/"]]},
  amazon:{kick:"Company profile",title:"Amazon — Luxembourg City, Luxembourg, and by far the largest EU employer",
   lead:"Amazon&rsquo;s European head office is Amazon EU S.&agrave; r.l. in the Kirchberg district of Luxembourg City, Luxembourg &mdash; the principal operator of its EU websites, in Luxembourg since 2003 and taxed by the Luxembourg Administration des contributions directes.",
-  prose:["<strong>Tax.</strong> Amazon&rsquo;s state-aid case ended in its favour. On 4 October 2017 the Commission decided that a 2003 Luxembourg tax ruling had unduly lowered Amazon&rsquo;s tax by about &euro;250m; the General Court annulled that decision on 12 May 2021, the Court of Justice confirmed the annulment on 14 December 2023, and the Commission closed the investigation on 28 November 2024, accepting that no selective advantage had been granted. More recent reporting of Amazon EU S.&agrave; r.l.&rsquo;s public filings puts its EU e-commerce sales at &euro;70.4bn against taxable profit of just &euro;180m.",
+  prose:["<strong>Taxation.</strong> Amazon&rsquo;s state-aid case ended in its favour. On 4 October 2017 the Commission decided that a 2003 Luxembourg tax ruling had unduly lowered Amazon&rsquo;s tax by about &euro;250m; the General Court annulled that decision on 12 May 2021, the Court of Justice confirmed the annulment on 14 December 2023, and the Commission closed the investigation on 28 November 2024, accepting that no selective advantage had been granted. More recent reporting of Amazon EU S.&agrave; r.l.&rsquo;s public filings puts its EU e-commerce sales at &euro;70.4bn against taxable profit of just &euro;180m.",
   "<strong>People.</strong> Amazon is the largest EU employer of the six by an order of magnitude: 150,000 employees across 21 member states in 2025, and more than 230,000 across Europe including the UK. Luxembourg itself had about 4,370 Amazon employees before cuts of some 370 announced in October 2025. Globally, Amazon employed 1,576,000 people at 31 December 2025.",
   "<strong>Investment.</strong> Amazon invested more than &euro;60bn in Europe in 2025 alone, including more than &euro;40bn in the EU &mdash; its largest annual investment to date. Amazon&rsquo;s EU submission puts cumulative European investment since 2010 at &euro;225bn. A summary of Amazon&rsquo;s 2024 impact report gives a figure above &euro;320bn for the same period.",
   "<strong>Anchoring.</strong> Keystone Strategy estimates more than 1.5 million European jobs &ldquo;supported&rdquo; for Amazon, including more than 600,000 jobs at independent marketplace sellers. Amazon has 150,000 EU employees, fulfilment networks across most large member states, AWS regions in six EU states, and more than &euro;40bn invested in the EU in 2025."],
@@ -1015,7 +1338,7 @@ const COMPANY_DETAILS={
   sources:[["Amazon — record €60bn invested in Europe in 2025","https://www.aboutamazon.eu/news/job-creation-and-investment/amazon-invested-a-record-60-billion-in-europe-in-2025-and-now-supports-over-1-5-million-jobs-across-the-region"],["Commission — Amazon state-aid case closed","https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_24_6105/IP_24_6105_EN.pdf"],["Amazon — what €40bn in the EU means","https://www.aboutamazon.eu/news/job-creation-and-investment/what-40-billion-means-for-europe-and-what-happens-next"]]},
  microsoft:{kick:"Company profile",title:"Microsoft — Dublin, Ireland, since 1985, profit booked where the people are not",
   lead:"Microsoft&rsquo;s EMEA headquarters is Microsoft Ireland Operations Ltd at One Microsoft Place in Leopardstown, Dublin, Ireland. Microsoft has been in Ireland since 1985 &mdash; it arrived with fewer than 100 people, in manufacturing &mdash; and is taxed by Irish Revenue. It is present in all 27 member states.",
-  prose:["<strong>Tax.</strong> There is no EU state-aid case against Microsoft. On 30 June 2026 it published its first public country-by-country report, for FY2025, under Directive (EU) 2021/2101: $6.3bn of income tax paid in the EU in that year. The detail behind the total is striking &mdash; Ireland shows revenue of $196bn, pre-tax profit of $47.08bn (about 38% of Microsoft&rsquo;s global profit) and $6.65bn of the EU&rsquo;s $7.49bn accrued tax, while Germany shows revenue of $11.7bn, profit of $661m and accrued tax of $221m. Microsoft&rsquo;s framing is that its tax structure reflects where its people work, where it invests, and where its functions, assets and risks sit.",
+  prose:["<strong>Taxation.</strong> There is no EU state-aid case against Microsoft. On 30 June 2026 it published its first public country-by-country report, for FY2025, under Directive (EU) 2021/2101: $6.3bn of income tax paid in the EU in that year. The detail behind the total is striking &mdash; Ireland shows revenue of $196bn, pre-tax profit of $47.08bn (about 38% of Microsoft&rsquo;s global profit) and $6.65bn of the EU&rsquo;s $7.49bn accrued tax, while Germany shows revenue of $11.7bn, profit of $661m and accrued tax of $221m. Microsoft&rsquo;s framing is that its tax structure reflects where its people work, where it invests, and where its functions, assets and risks sit.",
   "<strong>People.</strong> Microsoft does not publish an EU total. Its country-by-country report gives 6,654 employees in Ireland and 3,471 in Germany for FY2025; Microsoft&rsquo;s own Irish figure, including LinkedIn and Activision Blizzard King, is more than 6,400. Globally it employed 228,000 people at 30 June 2025.",
   "<strong>Investment.</strong> No EU cumulative total is published. Announced commitments from 2023&ndash;2025 total about &euro;14.5bn and a further $3.9bn &mdash; Germany &euro;3.2bn, France &euro;4bn, Italy &euro;4.3bn, Spain &euro;1.95bn, plus Sweden and Poland. For Ireland, Indecon puts Microsoft&rsquo;s R&amp;D spending since 2014 at &euro;1.8bn.",
   "<strong>Anchoring.</strong> Indecon&rsquo;s study of Microsoft in Ireland gives more than 20,000 jobs sustained in Ireland against more than 6,400 direct employees, with 550+ Irish suppliers behind 3,300 supplier jobs. Microsoft also cites an IDC partner figure of $8.45 (services partners) and $10.93 (software partners) generated per $1 of Microsoft revenue globally. Its country-by-country report gives about $7.07m of pre-tax profit per employee in Ireland."],
@@ -1023,18 +1346,36 @@ const COMPANY_DETAILS={
   sources:[["Microsoft — country-by-country tax footprint","https://blogs.microsoft.com/on-the-issues/2026/06/30/context-on-our-country-by-country-tax-footprint/"],["Microsoft — 40 years investing in Ireland","https://news.microsoft.com/europe/2025/11/27/taoiseach-joins-microsoft-as-company-celebrates-40-years-investing-in-ireland/"],["Microsoft FY2025 CbCR — analysis","https://ppc.land/microsofts-eu-filing-puts-almost-40-of-profit-in-tax-friendly-ireland/"]]},
  nvidia:{kick:"Company profile",title:"NVIDIA — the limiting case: almost no EU footprint at all",
   lead:"NVIDIA is the exception among the six. Headquartered in Santa Clara, California, United States, it has no designated EU or EMEA headquarters: a Dutch subsidiary, NVIDIA Netherlands B.V. in Amsterdam, Netherlands, an engineering and sales hub in Munich, Germany, and single offices scattered across the member states. Its main EMEA commercial hub is London, United Kingdom &mdash; outside the EU.",
-  prose:["<strong>Tax.</strong> No EU state-aid or tax-ruling case against NVIDIA was found, and no single EU tax hub exists: its Dutch, German and French subsidiaries answer to their own national authorities. No EU public country-by-country report for NVIDIA was located in the research behind this page, so there are no EU revenue, profit or tax figures to give. (Its French offices were raided in 2023, but that was a competition investigation, not a tax one.)",
+  prose:["<strong>Taxation.</strong> No EU state-aid or tax-ruling case against NVIDIA was found, and no single EU tax hub exists: its Dutch, German and French subsidiaries answer to their own national authorities. No EU public country-by-country report for NVIDIA was located in the research behind this page, so there are no EU revenue, profit or tax figures to give. (Its French offices were raided in 2023, but that was a competition investigation, not a tax one.)",
   "<strong>People.</strong> NVIDIA does not disclose an EU headcount. A published estimate gives a range of 1,000&ndash;5,000 employees for &ldquo;Europe&rdquo; as a whole. Globally, NVIDIA employed about 42,000 people in FY2026 &mdash; 31,000 of them in research and development, concentrated in the US, Taiwan and Israel.",
   "<strong>Investment.</strong> Before 2025 NVIDIA&rsquo;s EU physical footprint was negligible: it owns no factories and no data centres in the EU, and the EU share of its $10.4bn of property and equipment sits inside a residual of about 5%. In October 2026 Jensen Huang announced about $10bn across Europe &mdash; $8bn said to have been deployed in the previous twelve months, plus $2bn in new deals with thirteen startups.",
   "<strong>Anchoring.</strong> There is none to measure in the usual sense &mdash; which is itself the finding. NVIDIA&rsquo;s value is created in the US (chip design), Taiwan (manufacturing) and Israel (R&amp;D); its EU presence is sales and engineering offices plus, since 2025, startup equity and sovereign-AI partnerships. Its anchoring in Europe runs the other way: the EU&rsquo;s own AI factories and gigafactories are planned overwhelmingly on NVIDIA technology, so the dependency is Europe&rsquo;s on NVIDIA, not NVIDIA&rsquo;s on Europe."],
   facts:[["EU base","None — Amsterdam, Netherlands, subsidiary; Munich, Germany, hub"],["Tax authority","National authorities per subsidiary"],["EU employees","Not disclosed"],["Global employees","≈42,000 (FY2026)"],["EU investment","No EU capex disclosed"],["EU data centres / fabs","None owned"]],
   sources:[["NVIDIA offices worldwide","https://bizolaunch.com/nvidia-offices-worldwide/"],["NVIDIA&rsquo;s Europe AI deals — October 2026","https://www.nextfin.ai/en/news/nvidia-s-huang-plans-2-billion-in-europe-ai-deals-as-sovereign-build-out-accelerates-cef5ee5626"],["NVIDIA global headcount","https://fourweekmba.com/nvidia-employees/"]]}
 };
+/* ==========================================================================
+   COMPANY CARD METADATA — the snapshot card each company shows on the
+   Companies page. The snapshot paragraph, card title and aria label used
+   to exist ONLY as handwritten HTML in index.html, while the profile
+   prose lived in COMPANY_DETAILS. They are now fields on the company's
+   own record: merged into COMPANY_DETAILS below, and renderCompanies()
+   builds the snapshot cards in the markup from COMPANY_DETAILS alone.
+   ========================================================================== */
+const COMPANY_CARD_META={
+ google:{name:"Google",snapshot:"Runs Google Search, YouTube, Android, Chrome, Maps and Google Cloud, and builds the Gemini AI models. Founded in California in 1998. In the EU since 2003 — its European headquarters is in Dublin, Ireland.",ariaLabel:"Open the full company profile: Google — EU base, tax, jobs and investment"},
+ apple:{name:"Apple",snapshot:"Makes the iPhone, iPad, Mac and Apple Watch, and runs the App Store, iCloud and Apple Music. Founded in California in 1976. In Europe since 1980 — the longest of the six — with its EU headquarters in Cork, Ireland.",ariaLabel:"Open the full company profile: Apple — EU base, tax, jobs and investment"},
+ meta:{name:"Meta",snapshot:"Runs Facebook, Instagram, WhatsApp and Messenger, and builds AI and virtual-reality products. Founded in the US in 2004 as Facebook. Its EU headquarters has been in Dublin, Ireland, since 2008.",ariaLabel:"Open the full company profile: Meta — EU base, tax, jobs and investment"},
+ amazon:{name:"Amazon",snapshot:"Runs online shopping and Prime, Kindle and Alexa, and Amazon Web Services, the world&rsquo;s largest cloud provider. Founded in Seattle, United States, in 1994. Its EU head office has been in Luxembourg City, Luxembourg, since 2003, and it is by far the largest EU employer of the six.",ariaLabel:"Open the full company profile: Amazon — EU base, tax, jobs and investment"},
+ microsoft:{name:"Microsoft",snapshot:"Makes Windows and Microsoft 365 (Word, Excel, Teams), runs the Azure cloud, and owns LinkedIn and Xbox. Founded in the US in 1975. In Ireland since 1985, and now present in all 27 EU countries.",ariaLabel:"Open the full company profile: Microsoft — EU base, tax, jobs and investment"},
+ nvidia:{name:"NVIDIA",snapshot:"Designs the graphics and AI chips (GPUs) that power gaming, data centres and most large AI models. Founded in California in 1993. It has no EU headquarters — just sales and engineering offices, including Amsterdam, Netherlands, and Munich, Germany; its main European hub is London, United Kingdom, outside the EU.",ariaLabel:"Open the full company profile: NVIDIA — EU base, tax, jobs and investment",dashed:true},
+};
+Object.keys(COMPANY_CARD_META).forEach(function(k){ if(COMPANY_DETAILS[k]) Object.assign(COMPANY_DETAILS[k],COMPANY_CARD_META[k]); });
 function openCompanyModal(key,opts){
   opts=opts||{};
   const d=COMPANY_DETAILS[key]; if(!d) return;
   const logo=key;
   var _modalEl=document.querySelector('.modal'); if(_modalEl) _modalEl.style.setProperty('--modal-logo',"url('assets/logo-"+logo+".png')");
+  setModalFlag(null);
   document.getElementById('modalBody').innerHTML=
     '<div class="company" style="display:flex;align-items:center;gap:10px"><span class="co-badge"><img src="assets/logo-'+logo+'.png" alt=""></span><span>'+fmtDatesHTML(d.kick)+'</span></div>'+
     '<h3 id="modalTitle">'+fmtDatesHTML(d.title)+'</h3>'+
@@ -1053,6 +1394,66 @@ document.addEventListener('click',function(e){
 document.addEventListener('keydown',function(e){
   if((e.key==='Enter'||e.key===' ') && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.company){
     e.preventDefault(); openCompanyModal(document.activeElement.dataset.company);
+  }
+});
+/* ==========================================================================
+   EU ORGANS — the European Commission, the European Parliament and the
+   European Data Protection Board: the bodies behind the rules, their
+   enforcement and their coordination. Like the companies,
+   each organ carries its own metadata (card name, snapshot, aria label)
+   and its own profile (kick, title, lead, prose, facts, sources) in this
+   one table; renderOrgans() builds the cards on the Entities page from it.
+   Role summaries checked 8 December 2026.
+   ========================================================================== */
+const ORGAN_DETAILS={
+ commission:{name:"European Commission",snapshot:"The EU&rsquo;s executive &mdash; and the enforcer. From the Berlaymont in Brussels, Belgium, it designates the gatekeepers, runs the DMA and DSA proceedings against the largest platforms, and brings the antitrust, merger and state-aid cases. It also drafts the laws, but cannot pass them alone.",ariaLabel:"Open the profile: European Commission — its role in platform regulation",
+  kick:"EU organ · Executive &amp; enforcer",title:"European Commission — the enforcer in the Berlaymont, Brussels, Belgium",
+  lead:"The Commission is the EU&rsquo;s executive body, based at the Berlaymont in Brussels, Belgium. In platform regulation it wears three hats: it proposes the laws, it polices the biggest platforms directly, and it acts as the EU&rsquo;s competition authority.",
+  prose:["<strong>Enforcing the DMA and DSA.</strong> Under the Digital Markets Act, the Commission designates the gatekeepers &mdash; the six companies above &mdash; and is their sole enforcer: it opens the non-compliance proceedings, adopts the specification decisions, and imposes the fines, up to 10% of worldwide turnover. Under the Digital Services Act it supervises the very large platforms directly, the six companies&rsquo; main services among them, with powers to request information, issue preliminary findings and fine up to 6% of worldwide turnover; smaller platforms answer to national regulators instead.",
+  "<strong>Competition, mergers and state aid.</strong> The Commission is also the EU&rsquo;s antitrust authority under Articles 101 and 102 TFEU &mdash; the Google Shopping, Android and Adtech cases &mdash; it clears or blocks mergers under the Merger Regulation, including fining Facebook &euro;110m for misleading information in the WhatsApp review, and it polices state aid, which produced the &euro;13bn Apple recovery order against Ireland. Its decisions can be challenged before the General Court and the Court of Justice, and several were annulled or reduced there.",
+  "<strong>What it does not do.</strong> The Commission does not fine anyone under the GDPR: day-to-day GDPR enforcement belongs to the national data protection authorities listed below, coordinated by the European Data Protection Board. And it does not make law on its own &mdash; it proposes legislation, but the DMA, DSA, GDPR and AI Act became law only once Parliament and the Council adopted them."],
+  facts:[["Seat","Berlaymont, Brussels, Belgium"],["Role","EU executive — proposes legislation, enforces EU law"],["DMA / DSA","Sole enforcer against gatekeepers; direct supervisor of very large platforms"],["Competition","Antitrust (Arts. 101/102 TFEU), merger control, state aid"],["Accountable to","European Parliament — which elects its President and approves the College of Commissioners"]],
+  sources:[["European Commission — role and organisation","https://commission.europa.eu/about_en"],["Commission — DSA supervision: designated VLOPs and VLOSEs","https://digital-strategy.ec.europa.eu/en/policies/list-designated-vlops-and-vloses"]]},
+ parliament:{name:"European Parliament",snapshot:"The EU&rsquo;s directly elected legislature &mdash; and the lawmaker behind every regulation. Based mainly in Brussels, Belgium, with plenary sessions in both Brussels and Strasbourg, France, it co-wrote and voted through the GDPR, DMA, DSA and AI Act. It fines no one: its power is making the rules the Commission then enforces.",ariaLabel:"Open the profile: European Parliament — its role in platform regulation",
+  kick:"EU organ · Legislature",title:"European Parliament — the lawmaker: Brussels, Belgium, and Strasbourg, France",
+  lead:"The European Parliament is the EU&rsquo;s only directly elected institution &mdash; 720 MEPs. Its official seat is Strasbourg, France, where it holds 12 monthly plenary sessions a year, but it also holds additional plenary sessions in Brussels, Belgium, where its committees meet and most of its day-to-day work happens; its secretariat is in Luxembourg. It is not an enforcer but the author of the rules: every major law behind the 80 proceedings passed a plenary vote in Strasbourg or Brussels.",
+  prose:["<strong>Co-legislator.</strong> Under the ordinary legislative procedure, Parliament amends and adopts legislation jointly with the Council, on proposals from the Commission. The tallies on the Laws &amp; votes page are its plenary votes &mdash; the DMA passed 588 to 11 and the DSA 539 to 54 on 5 July 2022, the GDPR was adopted on 14 April 2016, and the AI Act, Data Act, USB-C common charger and Cyber Resilience Act went through the same route. Its committees &mdash; IMCO for the DMA and DSA, LIBE for the GDPR &mdash; negotiate the text with the Council in trilogues before the final vote.",
+  "<strong>Scrutiny, not enforcement.</strong> Parliament cannot open a case, designate a gatekeeper or impose a fine. Its levers over enforcement are political: it elects the Commission President and approves the College of Commissioners, it questions Commissioners in committee and in plenary &mdash; several entries rest on the Commission&rsquo;s written answers to MEPs&rsquo; questions &mdash; it holds hearings with platform executives, and it decides the EU budget jointly with the Council. It can press the Commission with resolutions, and it can ultimately censure the Commission, though it has never done so.",
+  "<strong>Why it matters here.</strong> The shape of platform regulation &mdash; which companies count as gatekeepers, how high the fines run, what the DSA requires of recommender systems &mdash; was set in Parliament&rsquo;s amendments as much as in the Commission&rsquo;s proposals. When a law bites, the bite was voted on in plenary &mdash; in Strasbourg, France, or Brussels, Belgium."],
+  facts:[["Seats","Strasbourg, France — official seat, monthly plenaries · Brussels, Belgium — additional plenaries and committees · Luxembourg — secretariat"],["Members","720 MEPs, directly elected"],["Role","Co-legislator with the Council; co-decides the EU budget"],["Enforcement powers","None — no cases, no designations, no fines"],["Scrutiny","Elects the Commission President, approves the College, questions Commissioners"]],
+  sources:[["European Parliament — powers and organisation","https://www.europarl.europa.eu/about-parliament/en"],["Parliament — DMA and DSA final votes, 5 July 2022","https://www.europarl.europa.eu/pdfs/news/expert/2022/7/press_release/20220701IPR34364/20220701IPR34364_en.pdf"]]},
+ edpb:{name:"European Data Protection Board",snapshot:"The board of the national DPAs themselves. The heads of the authorities sit on it together with the European Data Protection Supervisor. It keeps the GDPR applied consistently across the EU and, when authorities disagree on a cross-border case, settles the dispute with a binding decision.",ariaLabel:"Open the profile: European Data Protection Board — its role in platform regulation",
+  kick:"EU organ · GDPR coordination",title:"European Data Protection Board — the DPAs&rsquo; own board, Brussels, Belgium",
+  lead:"The European Data Protection Board (EDPB) is an independent EU body with legal personality, established by Article 68 of the GDPR and at work since 25 May 2018. It takes no cases from the public and fines no company itself: its members are the enforcers &mdash; the head of one data protection authority from each member state, plus the European Data Protection Supervisor &mdash; with the Commission attending without a vote. Its secretariat is in Brussels, Belgium, provided by the EDPS, and its chair is Anu Talus.",
+  prose:["<strong>Consistency.</strong> Under the GDPR&rsquo;s one-stop-shop, a cross-border case is led by a single authority &mdash; for most of the six companies, DPC (Ireland) &mdash; but the outcome has to hold for the whole EU. The Board issues the guidelines, recommendations and opinions that keep 27 authorities reading the same regulation the same way, runs the GDPR&rsquo;s consistency mechanism, and advises the Commission on data-protection legislation.",
+  "<strong>Binding decisions.</strong> When a concerned authority objects to a lead authority&rsquo;s draft decision and the lead authority will not follow the objection, the dispute goes to the Board under Article 65 GDPR, and its ruling binds the final decision. That is how several fines on this tracker reached their final form &mdash; the Board&rsquo;s binding decisions underlie the WhatsApp transparency fine and the &euro;1.2bn Meta data-transfers fine imposed by DPC (Ireland) in May 2023.",
+  "<strong>What it does not do.</strong> The EDPB investigates no company, hears no individual complaint and imposes no fine in its own name. Enforcement stays with the national authorities below, and DMA and DSA enforcement with the Commission; the Board&rsquo;s power runs between authorities, not over platforms."],
+  facts:[["Seat","Brussels, Belgium — secretariat provided by the EDPS"],["Established","25 May 2018 — Article 68 GDPR; replaced the Article 29 Working Party"],["Members","Heads of the 27 national DPAs + the European Data Protection Supervisor"],["Chair","Anu Talus"],["Role","Consistent GDPR application — guidelines, opinions, binding dispute decisions (Art. 65)"],["On this tracker","Its binding decisions set the final terms of several DPC (Ireland) fines"]],
+  sources:[["EDPB — EU institutions and bodies profile","https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies/european-data-protection-board-edpb_en?prefLang=uk"],["European Commission — what the EDPB is","https://commission.europa.eu/law/law-topic/data-protection/rules-business-and-organisations/enforcement-and-sanctions/enforcement/what-european-data-protection-board-edpb_en"]]}
+};
+function openOrganModal(key,opts){
+  opts=opts||{};
+  const d=ORGAN_DETAILS[key]; if(!d) return;
+  var _modalEl=document.querySelector('.modal'); if(_modalEl) _modalEl.style.removeProperty('--modal-logo');
+  setModalFlag(null);
+  document.getElementById('modalBody').innerHTML=
+    '<div class="company" style="display:flex;align-items:center;gap:10px"><span class="co-badge organ-badge">'+(ORGAN_BADGES[key]||ORGAN_BADGE_SVG)+'</span><span>'+fmtDatesHTML(d.kick)+'</span></div>'+
+    '<h3 id="modalTitle">'+fmtDatesHTML(d.title)+'</h3>'+
+    '<p class="modal-lead">'+enrichHTML(d.lead)+'</p>'+
+    d.prose.map(p=>'<p class="modal-prose">'+enrichHTML(p)+'</p>').join('')+
+    (d.facts&&d.facts.length?'<dl class="facts-grid">'+d.facts.map(f=>'<dt>'+f[0]+'</dt><dd>'+enrichHTML(f[1])+'</dd>').join('')+'</dl>':'')+
+    '<p class="source">Profile checked 8 December 2026. Sources: '+d.sources.map(s=>'<a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a>').join(' · ')+'</p>';
+  modalOpenState={type:'organ',key:key};
+  showModalDOM();
+  if(!opts.fromPop) _pushState({view:currentView,modal:{type:'organ',key:key}});
+}
+document.addEventListener('click',function(e){
+  const sn=e.target.closest('[data-organ]');
+  if(sn && !e.target.closest('a,button')) openOrganModal(sn.dataset.organ);
+});
+document.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ') && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.organ){
+    e.preventDefault(); openOrganModal(document.activeElement.dataset.organ);
   }
 });
 renderTagCloud();
@@ -1402,6 +1803,165 @@ document.querySelectorAll('.legend-btn[data-enforcer]').forEach(b=>{
   const clearBtn=document.getElementById('chartSelectionClear');
   if(clearBtn) clearBtn.addEventListener('click',()=>clearAll());
 })();
+/* ==========================================================================
+   COUNTRIES — EU-27 coverage table. Country, DPA label and whether the
+   country has a notable item used to be handwritten chips in index.html,
+   with the case counts typed into aria-labels by hand (Ireland 16,
+   France 11, …). The rows below are the table; renderCoverage() counts
+   each country's cases from CASE_META at render time, so the count on
+   a chip can no longer drift from the cases themselves. Germany is a
+   no-DPA-case row ('Germany (as DPA)') even though one Commission-side
+   card names the Bundeskartellamt — a competition authority, not a DPA.
+   ========================================================================== */
+const COUNTRIES=[
+ {name:"Ireland",label:"DPC (Ireland)",hasCase:true},
+ {name:"France",label:"CNIL (France)",hasCase:true},
+ {name:"Italy",label:"Garante (Italy)",hasCase:true},
+ {name:"Luxembourg",label:"CNPD (Luxembourg)",hasCase:true},
+ {name:"Belgium",label:"APD/GBA (Belgium)",hasCase:true},
+ {name:"Netherlands",label:"AP (Netherlands) *",hasCase:true},
+ {name:"Spain",label:"AEPD (Spain) *",hasCase:true},
+ {name:"Austria",label:"DSB (Austria)",hasCase:true},
+ {name:"Sweden",label:"IMY (Sweden)",hasCase:true},
+ {name:"Bulgaria",label:"Bulgaria",hasCase:false},
+ {name:"Croatia",label:"Croatia",hasCase:false},
+ {name:"Cyprus",label:"Cyprus",hasCase:false},
+ {name:"Czechia",label:"Czechia",hasCase:false},
+ {name:"Denmark",label:"Denmark",hasCase:false},
+ {name:"Estonia",label:"Estonia",hasCase:false},
+ {name:"Finland",label:"Finland",hasCase:false},
+ {name:"Germany",label:"Germany (as DPA)",hasCase:false},
+ {name:"Greece",label:"Greece",hasCase:false},
+ {name:"Hungary",label:"Hungary",hasCase:false},
+ {name:"Latvia",label:"Latvia",hasCase:false},
+ {name:"Lithuania",label:"Lithuania",hasCase:false},
+ {name:"Malta",label:"Malta",hasCase:false},
+ {name:"Poland",label:"Poland",hasCase:false},
+ {name:"Portugal",label:"Portugal",hasCase:false},
+ {name:"Romania",label:"Romania",hasCase:false},
+ {name:"Slovakia",label:"Slovakia",hasCase:false},
+ {name:"Slovenia",label:"Slovenia",hasCase:false},
+];
+
+/* ==========================================================================
+   RENDERING THE TABLE-IZED MARKUP — the law cards, company snapshot cards
+   and EU-27 coverage chips are built here, from the tables above, and
+   inserted into the (now empty) containers in index.html. There are no
+   handwritten copies of these records left in the HTML: what a card says
+   comes from LAW_DETAILS / COMPANY_DETAILS / COUNTRIES + CASE_META.
+   ========================================================================== */
+/* Ballot box shown beside every counted Parliament tally on a law card:
+   the for / against numbers that follow it are coloured green / red,
+   with a tick and a cross, so the split reads without relying on colour
+   alone. Abstentions are not shown on the cards — they wrapped the tally
+   onto extra lines and broke the card layout; the full tally, abstentions
+   included, stays in each law's modal facts and prose. */
+const BALLOT_ICON='<svg class="vote-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.4" y="2.2" width="7.2" height="9.6" rx="1" fill="currentColor"/><path d="M10.3 6.7l1.2 1.2 2.3-2.5" fill="none" style="stroke:var(--surface)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.8 12.6h16.4l-1.5 7.6a2 2 0 0 1-2 1.6H7.3a2 2 0 0 1-2-1.6z" fill="currentColor"/><rect x="8.2" y="14.9" width="7.6" height="1.6" rx=".8" style="fill:var(--surface)"/></svg>';
+function voteHTML(d){
+  if(!d.vote) return fmtDatesHTML(d.voteLine);
+  const v=d.vote;
+  return BALLOT_ICON+'<span class="vote-date">'+fmtDatesHTML('Vote '+v.date)+'</span>'
+    +'<span class="v-for">&#10003; '+v.for+' for</span>'
+    +'<span class="v-against">&#10007; '+v.against+' against</span>';
+}
+/* National-law modals carry the member state's flag in their background,
+   like the cards do: this swaps a .modal-flag-bg layer (the flag SVG from
+   NATIONAL_FLAGS) into the modal for the given flag key, or removes any
+   flag layer when called with no key — every modal opener calls it, so a
+   flag never leaks from one modal into the next. */
+function setModalFlag(flagKey){
+  const modalEl=document.querySelector('.modal'); if(!modalEl) return;
+  const old=modalEl.querySelector('.modal-flag-bg'); if(old) old.remove();
+  if(!flagKey||!NATIONAL_FLAGS[flagKey]) return;
+  const layer=document.createElement('span');
+  layer.className='modal-flag-bg'; layer.setAttribute('aria-hidden','true');
+  layer.innerHTML=NATIONAL_FLAGS[flagKey];
+  const body=document.getElementById('modalBody');
+  modalEl.insertBefore(layer,body||null);
+}
+/* National-law card backgrounds: the member state's flag, drawn as a
+   simple banded SVG (no coat of arms) and laid faintly across the right
+   of the card, under the text. Keyed by the law's flag column. */
+const NATIONAL_FLAGS={
+ de:'<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="60" height="13.34" fill="#000000"/><rect y="13.33" width="60" height="13.34" fill="#dd0000"/><rect y="26.66" width="60" height="13.34" fill="#ffcc00"/></svg>',
+ fr:'<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#0055a4"/><rect x="20" width="20" height="40" fill="#ffffff"/><rect x="40" width="20" height="40" fill="#ef4135"/></svg>',
+ ie:'<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#169b62"/><rect x="20" width="20" height="40" fill="#ffffff"/><rect x="40" width="20" height="40" fill="#ff883e"/></svg>',
+ nl:'<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="60" height="13.34" fill="#ae1c28"/><rect y="13.33" width="60" height="13.34" fill="#ffffff"/><rect y="26.66" width="60" height="13.34" fill="#21468b"/></svg>',
+ it:'<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#009246"/><rect x="20" width="20" height="40" fill="#ffffff"/><rect x="40" width="20" height="40" fill="#ce2b37"/></svg>',
+ es:'<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#aa151b"/><rect y="10" width="60" height="20" fill="#f1bf00"/></svg>',
+ be:'<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#000000"/><rect x="20" width="20" height="40" fill="#fdda24"/><rect x="40" width="20" height="40" fill="#ef3340"/></svg>',
+ at:'<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="60" height="13.34" fill="#ed2939"/><rect y="13.33" width="60" height="13.34" fill="#ffffff"/><rect y="26.66" width="60" height="13.34" fill="#ed2939"/></svg>'
+};
+function renderLaws(){
+  const grids={platform:document.getElementById('lawsPlatformGrid'),general:document.getElementById('lawsGeneralGrid'),national:document.getElementById('lawsNationalGrid')};
+  Object.keys(LAW_DETAILS).filter(function(key){ return LAW_DETAILS[key]&&LAW_DETAILS[key].cardTitle; })
+  .sort(function(a,b){ return (LAW_DETAILS[a].ord||99)-(LAW_DETAILS[b].ord||99); })
+  .forEach(function(key){
+    const d=LAW_DETAILS[key];
+    const grid=grids[d.section]; if(!grid) return;
+    const btn=d.basis?'<button class="btn law-filter" type="button" data-law-basis="'+d.basis+'">'+d.basisLabel+'</button>':'';
+    const flag=(d.flag&&NATIONAL_FLAGS[d.flag])?'<span class="law-flag" aria-hidden="true">'+NATIONAL_FLAGS[d.flag]+'</span>':'';
+    const tag=d.statusTag?'<span class="status-group"><span class="status law-status-tag">'+d.statusTag+'</span></span>':'';
+    const art=document.createElement('article');
+    art.className='law-card'+(d.vote?' has-tally':''); art.setAttribute('data-law',key); art.tabIndex=0; art.setAttribute('role','button'); art.setAttribute('aria-label',d.ariaLabel||'');
+    art.innerHTML=flag+'<div class="card-top law-card-top"><h3>'+fmtDatesHTML(d.cardTitle)+'</h3>'+tag+'</div><p class="law-teaser">'+fmtDatesHTML(d.teaser)+'</p><p class="vote'+(d.vote?' vote-tally':'')+'">'+voteHTML(d)+'</p><div class="law-card-foot"><span class="read-more">'+d.readLabel+'</span>'+btn+'</div>';
+    grid.appendChild(art);
+  });
+}
+function renderCompanies(){
+  const grid=document.getElementById('companySnapGrid'); if(!grid) return;
+  Object.keys(COMPANY_DETAILS).forEach(function(key){
+    const d=COMPANY_DETAILS[key]; if(!d||!d.snapshot) return;
+    const art=document.createElement('article');
+    art.className='snap'; art.setAttribute('data-company',key); art.tabIndex=0; art.setAttribute('role','button'); art.setAttribute('aria-label',d.ariaLabel||'');
+    art.style.setProperty('--logo',"url('assets/logo-"+key+".png')");
+    if(d.dashed) art.style.borderStyle='dashed';
+    art.innerHTML='<span class="co-badge co-badge-lg"><img src="assets/logo-'+key+'.png" alt=""></span><div class="snap-body"><h3>'+d.name+'</h3><p>'+d.snapshot+'</p><p class="snap-foot"><span class="read-more">Company profile &rarr;</span></p></div>';
+    grid.appendChild(art);
+  });
+}
+/* EU organ cards on the Entities page, built from ORGAN_DETAILS. Each
+   organ carries its own badge artwork, drawn from the symbol the body
+   itself uses: the Berlaymont building for the Commission (its logo is
+   built around the Berlaymont), the hemicycle for the Parliament (its
+   logo is a stylised hemicycle), and a ring of member authorities around
+   a shield for the EDPB, the board the national DPAs sit on. The badges
+   are inline SVG, not company logos, so the cards carry no --logo wash. */
+const ORGAN_BADGES={
+ commission:'<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect width="36" height="36" rx="7" fill="#003078"/><path d="M6.5 28.5h23" stroke="#ffcc00" stroke-width="1.7" stroke-linecap="round"/><path d="M9 28.5V15.2l4-2.6v15.9z" fill="#ffffff" opacity=".72"/><path d="M14.6 28.5V11.4c4.4-2.5 9.4-2.5 13.8 0v17.1z" fill="#ffffff"/><path d="M18.2 13.1v13.2M21.4 12.2v14.1M24.6 12.2v14.1" stroke="#003078" stroke-width="1.25"/></svg>',
+ parliament:'<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect width="36" height="36" rx="7" fill="#003078"/><g fill="none" stroke-linecap="round"><path d="M5.5 27.5a12.5 12.5 0 0 1 25 0" stroke="#ffcc00" stroke-width="2.6" stroke-dasharray="0.1 4.35"/><path d="M9.2 27.5a8.8 8.8 0 0 1 17.6 0" stroke="#ffffff" stroke-width="2.6" stroke-dasharray="0.1 4.1"/><path d="M13 27.5a5 5 0 0 1 10 0" stroke="#ffcc00" stroke-width="2.6" stroke-dasharray="0.1 3.9"/></g><path d="M4.5 29.8h27" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/></svg>',
+ edpb:'<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect width="36" height="36" rx="7" fill="#003078"/><circle cx="18" cy="18" r="13.4" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-dasharray="0.1 4.62" stroke-linecap="round"/><path d="M18 11.2l5.2 1.9v4.1c0 3.5-2.2 5.9-5.2 7.3-3-1.4-5.2-3.8-5.2-7.3v-4.1z" fill="#ffffff"/><path d="M18 14.1l.95 2.05 2.24.27-1.65 1.53.44 2.2L18 19.05l-1.98 1.1.44-2.2-1.65-1.53 2.24-.27z" fill="#003078"/></svg>'
+};
+const ORGAN_BADGE_SVG='<svg viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect width="36" height="36" rx="7" fill="#003078"/><defs><path id="organStar" d="M0-2.2l.52 1.49L2.09-.68.84.27l.45 1.51L0 .88l-1.29.9.45-1.51L-2.09-.68l1.57.03z"/></defs><g fill="#ffcc00"><use href="#organStar" transform="translate(18 7.5)"/><use href="#organStar" transform="translate(23.25 8.91)"/><use href="#organStar" transform="translate(27.09 12.75)"/><use href="#organStar" transform="translate(28.5 18)"/><use href="#organStar" transform="translate(27.09 23.25)"/><use href="#organStar" transform="translate(23.25 27.09)"/><use href="#organStar" transform="translate(18 28.5)"/><use href="#organStar" transform="translate(12.75 27.09)"/><use href="#organStar" transform="translate(8.91 23.25)"/><use href="#organStar" transform="translate(7.5 18)"/><use href="#organStar" transform="translate(8.91 12.75)"/><use href="#organStar" transform="translate(12.75 8.91)"/></g></svg>';
+function renderOrgans(){
+  const grid=document.getElementById('organSnapGrid'); if(!grid) return;
+  Object.keys(ORGAN_DETAILS).forEach(function(key){
+    const d=ORGAN_DETAILS[key]; if(!d||!d.snapshot) return;
+    const art=document.createElement('article');
+    art.className='snap snap-organ'; art.setAttribute('data-organ',key); art.tabIndex=0; art.setAttribute('role','button'); art.setAttribute('aria-label',d.ariaLabel||'');
+    art.innerHTML='<span class="co-badge co-badge-lg organ-badge">'+(ORGAN_BADGES[key]||ORGAN_BADGE_SVG)+'</span><div class="snap-body"><h3>'+d.name+'</h3><p>'+d.snapshot+'</p><p class="snap-foot"><span class="read-more">Role in this context &rarr;</span></p></div>';
+    grid.appendChild(art);
+  });
+}
+function renderCoverage(){
+  const hasBox=document.getElementById('coverageHasChips');
+  if(hasBox){
+    COUNTRIES.filter(function(c){ return c.hasCase; }).forEach(function(c){
+      const n=Object.keys(CASE_META).filter(function(k){ return CASE_META[k].country===c.name; }).length;
+      const b=document.createElement('button');
+      b.type='button'; b.className='chip has chip-link'; b.setAttribute('data-country-filter',c.name);
+      b.setAttribute('aria-label','Show cases linked to '+c.label.replace(/ \*$/,'')+' ('+n+' case'+(n===1?'':'s')+')');
+      b.textContent=c.label;
+      hasBox.appendChild(b);
+    });
+  }
+  const noneBox=document.getElementById('coverageNoneChips');
+  if(noneBox){
+    COUNTRIES.filter(function(c){ return !c.hasCase; }).forEach(function(c){
+      const s=document.createElement('span'); s.className='chip'; s.textContent=c.label; noneBox.appendChild(s);
+    });
+  }
+}
 /* "In the news" cards — built solely from the NEWS_ITEMS list at the top
    of this file. The preview image is an <img>, not a CSS background, for
    the same reason as the hero photo: the served build rewrites CSS url()s
@@ -1455,6 +2015,11 @@ function renderNews(){
     grid.appendChild(a);
   });
 }
+applySiteMeta();
+renderLaws();
+renderCompanies();
+renderOrgans();
+renderCoverage();
 renderNews();
 renderAll();
 renderTable();

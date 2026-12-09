@@ -320,9 +320,50 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .law-card:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 .law-card h3{margin:0}
 .law-card .law-teaser{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
-.law-card .vote{margin:0}
-.law-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+/* The vote line sits at the bottom of the card, directly above the foot's
+   rule: its auto top margin absorbs all the card's spare height, so on a
+   tall card the tally drops to the foot instead of floating under the
+   teaser, and the foot itself then follows it with no extra gap. */
+.law-card .vote{margin:auto 0 0}
+.law-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:0;padding-top:8px;border-top:1px solid var(--line)}
 .law-card:hover .read-more{text-decoration:underline;text-underline-offset:3px}
+/* Counted Parliament tallies: ballot-box icon, then the split in green
+   (for) and red (against), each with its own symbol so the numbers never
+   rest on colour alone. Abstentions are not shown on the cards (the full
+   tally, abstentions included, stays in the modal). The two vote colours
+   are theme pairs: the dark-scheme values are brightened to stay legible
+   on the dark card surface. */
+:root{--vote-for:#067647;--vote-against:#b42318}
+@media(prefers-color-scheme:dark){:root{--vote-for:#3fb97f;--vote-against:#f08379}}
+.law-card .vote-tally{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;font-size:13.5px}
+.vote-icon{width:18px;height:18px;flex:none;color:var(--eu)}
+.vote-tally .vote-date{font-weight:700;color:var(--ink)}
+.vote-tally .v-for{color:var(--vote-for);font-weight:700;white-space:nowrap}
+.vote-tally .v-against{color:var(--vote-against);font-weight:700;white-space:nowrap}
+/* Visible status tag on a law card / law modal — e.g. "Withdrawn" on the
+   ePrivacy Regulation, so a proposal that never took effect does not read
+   as a law in force. Same red family as the decided status pills, with an
+   explicit dark-scheme pair. On the card the tag sits in the header row,
+   to the right of the title, reusing the case cards' pattern: the
+   .card-top row (never wraps, space-between) with the pill in a
+   .status-group pushed right by margin-left:auto. Two adjustments to
+   that pattern: the title is the flexible item so it wraps instead of
+   pushing the pill out, and the case cards' 7px top offset on the pill
+   group — calibrated to their 40px logo badge — is reset, because here
+   the pill aligns with the title's first line itself. */
+.law-card-top h3{flex:1 1 auto;min-width:0}
+.law-card .card-top .status-group{margin-top:0}
+.law-status-tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:6px 9px;border-radius:999px;line-height:1.3;background:#fee4e2;color:#7a271a}
+@media(prefers-color-scheme:dark){.law-status-tag{background:#3f1d1d;color:#fecaca}}
+/* National-law cards: the member state's flag as a faint wash across the
+   right of the card, fading out to the left so the text stays on the
+   plain surface. The flag is an inline SVG in a .law-flag layer; the
+   card's own content is lifted above it. */
+.law-card{position:relative;overflow:hidden}
+.law-card>*{position:relative;z-index:1}
+.law-card>.law-flag{position:absolute;z-index:0;top:0;right:0;width:64%;height:100%;opacity:.13;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 58%);mask-image:linear-gradient(90deg,transparent 0%,#000 58%)}
+.law-flag svg{display:block;width:100%;height:100%}
+@media(prefers-color-scheme:dark){.law-card>.law-flag{opacity:.16}}
 .laws-subhead{font-family:"Newsreader",serif;font-size:25px;line-height:1.1;margin:32px 0 4px;letter-spacing:-.01em}
 .laws-subhead+p{color:var(--muted);margin:0 0 14px;max-width:74ch;font-size:14.5px;line-height:1.6}
 @media(prefers-reduced-motion:reduce){.law-card{transition:none}}
@@ -521,9 +562,34 @@ select#tagSelect{min-width:220px;max-width:100%}
 .modal>.modal-close{position:absolute;z-index:10}
 .modal #modalBody>:first-child{padding-right:52px}
 @media(prefers-color-scheme:dark){.modal::before{opacity:.10}}
+/* National-law modals: the member state's flag as a faint wash across the
+   top-right of the modal, behind the text — the same treatment the
+   national-law cards carry (see .law-flag), so a law reads with its flag
+   in both places. The layer is a .modal-flag-bg element inserted by
+   openLawModal (and removed by every other modal opener); it fades out
+   to the left and downwards so the prose stays on the plain surface. */
+.modal>.modal-flag-bg{position:absolute;z-index:0;top:0;right:0;width:64%;height:300px;opacity:.13;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 58%),linear-gradient(180deg,#000 55%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 58%),linear-gradient(180deg,#000 55%,transparent 100%);mask-composite:intersect}
+.modal-flag-bg svg{display:block;width:100%;height:100%}
+@media(prefers-color-scheme:dark){.modal>.modal-flag-bg{opacity:.16}}
 .co-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px}
 .co-badge img{width:100%;height:100%;object-fit:contain;display:block}
 .co-badge-lg{width:54px;height:54px;border-radius:12px;padding:9px}
+.organ-badge{background:#003078;border-color:#003078;padding:6px}
+.organ-badge svg{width:100%;height:100%;display:block}
+/* National-law modals: the badge in the modal header is the member
+   state's flag (the same NATIONAL_FLAGS SVG the card and modal
+   backgrounds use) instead of the generic EU-stars badge. Most of
+   these flags contain white, so the white badge chrome used for the
+   company logos made their white bands vanish into the background.
+   The flag badge therefore sits on a fixed dark slate in both themes
+   — white reads as a colour against it, not as empty space — and the
+   flag itself carries a crisp outline (a light inner ring against the
+   dark badge plus a darker outer edge) so its rectangle stays defined
+   even where a pale band meets the badge. The flag keeps its 3:2
+   shape — width fills the badge, height follows the viewBox ratio. */
+.flag-badge{background:#263449;border-color:#263449;padding:6px}
+.flag-badge svg{width:100%;height:auto;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.92),0 0 0 2px rgba(10,18,32,.38)}
+.snap-organ::before{display:none}
 .card-id{display:flex;align-items:center;gap:10px;min-width:0;flex:none}
 .snap{display:flex;gap:14px;align-items:flex-start}
 .snap-body{min-width:0}
