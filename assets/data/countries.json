@@ -1,0 +1,140 @@
+[
+  {
+    "name": "Ireland",
+    "label": "DPC (Ireland)",
+    "hasCase": true
+  },
+  {
+    "name": "France",
+    "label": "CNIL (France)",
+    "hasCase": true
+  },
+  {
+    "name": "Italy",
+    "label": "Garante (Italy)",
+    "hasCase": true
+  },
+  {
+    "name": "Luxembourg",
+    "label": "CNPD (Luxembourg)",
+    "hasCase": true
+  },
+  {
+    "name": "Belgium",
+    "label": "APD/GBA (Belgium)",
+    "hasCase": true
+  },
+  {
+    "name": "Netherlands",
+    "label": "AP (Netherlands) *",
+    "hasCase": true,
+    "note": "Netherlands: AP warning + civil suit on Meta glasses, not a DPA proceeding."
+  },
+  {
+    "name": "Spain",
+    "label": "AEPD (Spain) *",
+    "hasCase": true,
+    "note": "Spain: includes a court award and an annulled fine — labelled as such on the cards."
+  },
+  {
+    "name": "Austria",
+    "label": "DSB (Austria)",
+    "hasCase": true
+  },
+  {
+    "name": "Sweden",
+    "label": "IMY (Sweden)",
+    "hasCase": true
+  },
+  {
+    "name": "Bulgaria",
+    "label": "Bulgaria",
+    "hasCase": false
+  },
+  {
+    "name": "Croatia",
+    "label": "Croatia",
+    "hasCase": false
+  },
+  {
+    "name": "Cyprus",
+    "label": "Cyprus",
+    "hasCase": false
+  },
+  {
+    "name": "Czechia",
+    "label": "Czechia",
+    "hasCase": false
+  },
+  {
+    "name": "Denmark",
+    "label": "Denmark",
+    "hasCase": false
+  },
+  {
+    "name": "Estonia",
+    "label": "Estonia",
+    "hasCase": false
+  },
+  {
+    "name": "Finland",
+    "label": "Finland",
+    "hasCase": false
+  },
+  {
+    "name": "Germany",
+    "label": "Germany (as DPA)",
+    "hasCase": false,
+    "note": "Germany has no major DPA case found; its notable item is competition (Bundeskartellamt vs Amazon, Feb 2026)."
+  },
+  {
+    "name": "Greece",
+    "label": "Greece",
+    "hasCase": false
+  },
+  {
+    "name": "Hungary",
+    "label": "Hungary",
+    "hasCase": false
+  },
+  {
+    "name": "Latvia",
+    "label": "Latvia",
+    "hasCase": false
+  },
+  {
+    "name": "Lithuania",
+    "label": "Lithuania",
+    "hasCase": false
+  },
+  {
+    "name": "Malta",
+    "label": "Malta",
+    "hasCase": false
+  },
+  {
+    "name": "Poland",
+    "label": "Poland",
+    "hasCase": false
+  },
+  {
+    "name": "Portugal",
+    "label": "Portugal",
+    "hasCase": false
+  },
+  {
+    "name": "Romania",
+    "label": "Romania",
+    "hasCase": false
+  },
+  {
+    "name": "Slovakia",
+    "label": "Slovakia",
+    "hasCase": false
+  },
+  {
+    "name": "Slovenia",
+    "label": "Slovenia",
+    "hasCase": false
+  }
+]

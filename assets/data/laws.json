@@ -1,0 +1,1131 @@
+{
+  "dma": {
+    "kick": "EU law · basis of the DMA cases",
+    "title": "Digital Markets Act — DMA",
+    "lead": "The Digital Markets Act is the law behind most of the Commission&rsquo;s recent platform cases on this tracker. Instead of proving abuse market by market, it names the largest platforms as gatekeepers and imposes duties on them in advance.",
+    "prose": [
+      "Regulation (EU) 2022/1925 of 14 September 2022 sets the designation test in Article 3 and the duties in Articles 5, 6 and 7 &mdash; among them the bans on self-preferencing and anti-steering that produced the first DMA fines against Apple, Meta and Google. Where a duty needs spelling out for one company, the Commission opens specification proceedings under Article 8(2), as it has for Apple and Google.",
+      "Parliament adopted the Act at its final vote on 5 July 2022 by 588 votes to 11, with 31 abstentions &mdash; one of the largest majorities for any digital law on this page. The same sitting adopted the Digital Services Act."
+    ],
+    "facts": [
+      [
+        "Regulation",
+        "(EU) 2022/1925"
+      ],
+      [
+        "Final vote",
+        "5 July 2022",
+        "Adopted in the same sitting as the Digital Services Act."
+      ],
+      [
+        "Tally",
+        "588 for · 11 against · 31 abstentions"
+      ]
+    ],
+    "sources": [
+      [
+        "Text on EUR-Lex",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02022R1925-20221012&qid=1789817464185"
+      ],
+      [
+        "Parliament vote — press release",
+        "https://www.europarl.europa.eu/pdfs/news/expert/2022/7/press_release/20220701IPR34364/20220701IPR34364_en.pdf"
+      ]
+    ],
+    "cardTitle": "Digital Markets Act — DMA",
+    "teaser": "The EU&rsquo;s rulebook for gatekeeper platforms: duties fixed in advance, enforced directly by the Commission.",
+    "voteLine": "Vote 5 Jul 2022 — 588 for · 11 against",
+    "section": "platform",
+    "vote": {
+      "date": "5 Jul 2022",
+      "for": 588,
+      "against": 11,
+      "abstain": 31
+    },
+    "ord": 1,
+    "readLabel": "Read the law &amp; vote &rarr;",
+    "ariaLabel": "Read more about the Digital Markets Act and its Parliament vote",
+    "basis": "DMA",
+    "basisLabel": "Show DMA cards"
+  },
+  "dsa": {
+    "kick": "EU law · basis of the DSA cases",
+    "title": "Digital Services Act — DSA",
+    "lead": "The Digital Services Act is the EU&rsquo;s content and platform-risk law: it governs how the largest online platforms handle illegal content, advertising, recommender systems and risks to their users.",
+    "prose": [
+      "Regulation (EU) 2022/2065 of 19 October 2022 places the heaviest duties on very large online platforms and search engines, supervised directly by the Commission. The articles cited on the case cards &mdash; notice-and-action (Art. 16), dark patterns (Art. 25), protection of minors (Art. 28), risk assessment (Arts. 34&ndash;35) and researcher data access (Art. 40) &mdash; are the ones Meta&rsquo;s DSA proceedings turn on.",
+      "Parliament adopted it on 5 July 2022, in the same sitting as the DMA, by 539 votes to 54, with 30 abstentions."
+    ],
+    "facts": [
+      [
+        "Regulation",
+        "(EU) 2022/2065"
+      ],
+      [
+        "Final vote",
+        "5 July 2022",
+        "Adopted in the same sitting as the Digital Markets Act."
+      ],
+      [
+        "Tally",
+        "539 for · 54 against · 30 abstentions"
+      ]
+    ],
+    "sources": [
+      [
+        "Text on EUR-Lex",
+        "https://eur-lex.europa.eu/eli/reg/2022/2065"
+      ],
+      [
+        "Parliament vote — press release",
+        "https://www.europarl.europa.eu/pdfs/news/expert/2022/7/press_release/20220701IPR34364/20220701IPR34364_en.pdf"
+      ]
+    ],
+    "cardTitle": "Digital Services Act — DSA",
+    "teaser": "Rules for very large platforms and search engines: illegal content, advertising, recommender systems and risks to users.",
+    "voteLine": "Vote 5 Jul 2022 — 539 for · 54 against",
+    "section": "platform",
+    "vote": {
+      "date": "5 Jul 2022",
+      "for": 539,
+      "against": 54,
+      "abstain": 30
+    },
+    "ord": 2,
+    "readLabel": "Read the law &amp; vote &rarr;",
+    "ariaLabel": "Read more about the Digital Services Act and its Parliament vote",
+    "basis": "DSA",
+    "basisLabel": "Show DSA cards"
+  },
+  "gdpr": {
+    "kick": "EU law · basis of the DPA cases",
+    "title": "GDPR — General Data Protection Regulation",
+    "lead": "The GDPR is the EU&rsquo;s general data-protection regulation &mdash; the basis of most of the data-protection cards on this tracker. Each GDPR case rests on this regulation alone; the cookie and device-access cases rest on the ePrivacy Directive instead, and have their own entry.",
+    "prose": [
+      "Regulation (EU) 2016/679 supplies the rules cited on the GDPR cards &mdash; a lawful basis for processing, transparency, data-subject rights, impact assessments (Art. 35), security of processing and the rules on transfers out of the EU (Arts. 44&ndash;49). Cross-border cases are led by the authority of the company&rsquo;s EU main establishment under the one-stop-shop (Art. 56), which is why so many of these cases are Irish.",
+      "Parliament adopted the GDPR on 14 April 2016, approving the Council&rsquo;s position at second reading (P8_TA(2016)0125). The adopted text records that approval rather than a counted for/against split, so no tally is given for this vote."
+    ],
+    "facts": [
+      [
+        "Regulation",
+        "(EU) 2016/679"
+      ],
+      [
+        "Adopted",
+        "14 April 2016",
+        "Parliament approved the Council’s position at second reading (P8_TA(2016)0125); the adopted text records that approval rather than a counted for/against split, so no tally is given for this vote."
+      ]
+    ],
+    "sources": [
+      [
+        "Parliament adopted text — 14 April 2016",
+        "https://www.europarl.europa.eu/doceo/document/TA-8-2016-0125_EN.html"
+      ]
+    ],
+    "cardTitle": "GDPR",
+    "teaser": "The general data-protection law: lawful basis, transparency, data-subject rights, security and transfers out of the EU.",
+    "voteLine": "Adopted 14 Apr 2016 — Council position approved at second reading; no counted split",
+    "section": "general",
+    "ord": 1,
+    "readLabel": "Read the law &amp; vote &rarr;",
+    "ariaLabel": "Read more about the GDPR and the 2016 adoption",
+    "basis": "GDPR",
+    "basisLabel": "Show GDPR cards"
+  },
+  "eprivacydir": {
+    "kick": "EU law · basis of the cookie &amp; device-access cases",
+    "title": "ePrivacy Directive — 2002/58/EC",
+    "lead": "The ePrivacy Directive is the older, narrower instrument behind the cookie cases: it governs confidentiality of electronic communications and, in Article 5(3), storing or accessing information on a user&rsquo;s device. Each ePrivacy case on this tracker rests on this directive as transposed nationally &mdash; not on the GDPR.",
+    "prose": [
+      "Because it is a directive, the cookie rule reaches the companies through national provisions &mdash; Article 82 of France&rsquo;s data-protection act for the CNIL fines, Article 122 of Italy&rsquo;s Privacy Code for the Garante&rsquo;s camera-roll decision, and the French postal and electronic communications code for direct marketing by email. That national route is also why the CNIL and the Garante could fine companies whose GDPR lead supervisor sits in Ireland: ePrivacy enforcement is not channelled through the GDPR one-stop-shop.",
+      "The directive dates from 2002 and was amended in 2009. Its planned replacement, the ePrivacy Regulation, was proposed in 2017, never adopted and withdrawn in 2025 &mdash; it has its own entry below &mdash; so the 2002 directive remains the governing law for cookies and device access."
+    ],
+    "facts": [
+      [
+        "Directive",
+        "2002/58/EC",
+        "Adopted in 2002 and amended in 2009."
+      ],
+      [
+        "Key rule",
+        "Art. 5(3) — consent for storing / accessing information on a user&rsquo;s device"
+      ],
+      [
+        "Applied through",
+        "National law — e.g. Art. 82 (France), Art. 122 (Italy)"
+      ]
+    ],
+    "sources": [
+      [
+        "Directive on EUR-Lex",
+        "https://eur-lex.europa.eu/eli/dir/2002/58/oj"
+      ]
+    ],
+    "cardTitle": "ePrivacy Directive",
+    "teaser": "The cookie and device-access rules, applied through national law in France, Italy and elsewhere &mdash; the basis of the CNIL and Garante cookie fines.",
+    "voteLine": "Directive 2002/58/EC — applied through national law",
+    "section": "general",
+    "ord": 2,
+    "readLabel": "Read the law &rarr;",
+    "ariaLabel": "Read more about the ePrivacy Directive and the cookie cases",
+    "basis": "ePrivacy",
+    "basisLabel": "Show ePrivacy cards"
+  },
+  "antitrust": {
+    "kick": "EU law · basis of the antitrust cases",
+    "title": "Antitrust — Article 102 TFEU",
+    "lead": "Article 102 of the Treaty on the Functioning of the EU is the classic abuse-of-dominance prohibition &mdash; the basis of the Google Shopping, Android, adtech and Marketplace cases.",
+    "prose": [
+      "It forbids a dominant company from abusing its position, for example by favouring its own services, tying products together or shutting rivals out of a market it controls. Enforcement runs under Regulation (EC) No 1/2003 &mdash; including interim measures under its Article 8 &mdash; and sits with the Commission and national competition authorities, not with Parliament.",
+      "There is therefore no Parliament adoption vote to record: Article 102 is primary Treaty law. Parliament&rsquo;s role in these cases is scrutiny &mdash; hearings, written questions and the Commission&rsquo;s answers to them, several of which are cited on the case cards."
+    ],
+    "facts": [
+      [
+        "Basis",
+        "Article 102 TFEU"
+      ],
+      [
+        "Enforcement",
+        "Regulation (EC) No 1/2003",
+        "Including interim measures under its Article 8."
+      ],
+      [
+        "Parliament vote",
+        "None — Treaty article"
+      ]
+    ],
+    "sources": [],
+    "cardTitle": "Antitrust — Art. 102 TFEU",
+    "teaser": "A dominant company may not abuse its position. Enforced by the Commission and national competition authorities.",
+    "voteLine": "Treaty article — no Parliament adoption vote",
+    "section": "general",
+    "ord": 3,
+    "readLabel": "Read the law &rarr;",
+    "ariaLabel": "Read more about Article 102 TFEU",
+    "basis": "Antitrust",
+    "basisLabel": "Show antitrust cards"
+  },
+  "merger": {
+    "kick": "EU law · basis of the merger cases",
+    "title": "Merger control",
+    "lead": "Merger control is the system that reviews takeovers before they close &mdash; including, since Illumina/Grail, smaller deals that a member state refers up to the Commission.",
+    "prose": [
+      "Council Regulation (EC) No 139/2004 sets the thresholds and the procedure. Article 22 lets a member state ask the Commission to examine a deal that falls below the EU thresholds but may affect competition in that state &mdash; the route Italy used for NVIDIA&rsquo;s acquisition of Run:ai, and the precedent NVIDIA is now challenging in case T-15/25.",
+      "The Merger Regulation is a Council regulation: there was no Parliament plenary adoption vote of the DMA or DSA kind. The pertinent record on the cards is the referral and the litigation, not a tally."
+    ],
+    "facts": [
+      [
+        "Regulation",
+        "(EC) No 139/2004"
+      ],
+      [
+        "Key route",
+        "Art. 22 member-state referrals",
+        "The route Italy used to refer NVIDIA’s acquisition of Run:ai to the Commission."
+      ],
+      [
+        "Parliament vote",
+        "None — Council regulation"
+      ]
+    ],
+    "sources": [],
+    "cardTitle": "Merger control",
+    "teaser": "Commission review of takeovers, including smaller deals a member state refers up &mdash; the route in NVIDIA&rsquo;s Run:ai case.",
+    "voteLine": "Council Regulation 139/2004 — no Parliament adoption vote",
+    "section": "general",
+    "ord": 5,
+    "readLabel": "Read the law &rarr;",
+    "ariaLabel": "Read more about EU merger control",
+    "basis": "Merger",
+    "basisLabel": "Show merger cards"
+  },
+  "other": {
+    "kick": "Mixed bases",
+    "title": "Other / national law",
+    "lead": "Some items on the Cases page are not EU regulation cases at all, and their cards say so.",
+    "prose": [
+      "This group covers a French criminal investigation into Siri recordings, Dutch civil litigation over Meta&rsquo;s smart glasses, a Spanish court award to publishers, and the German Bundeskartellamt&rsquo;s competition decision against Amazon. Each card names its actual basis &mdash; national criminal, civil or competition law &mdash; so it is not mistaken for a Commission or data-protection case.",
+      "No single Parliament vote applies to this group. The national-laws section below explains the main national frameworks these items rest on."
+    ],
+    "facts": [
+      [
+        "Basis",
+        "As named on each card",
+        "Covers a French criminal investigation, Dutch civil litigation, a Spanish court award and the Bundeskartellamt’s competition decision against Amazon."
+      ],
+      [
+        "Parliament vote",
+        "None applies"
+      ]
+    ],
+    "sources": [],
+    "cardTitle": "Other / national law",
+    "teaser": "Items that rest on national criminal, civil or competition law rather than an EU regulation &mdash; each card names its basis.",
+    "voteLine": "No single Parliament vote — see the national laws below",
+    "section": "general",
+    "ord": 4,
+    "readLabel": "Read more &rarr;",
+    "ariaLabel": "Read more about cases resting on national or other law",
+    "basis": "Other",
+    "basisLabel": "Show other cards"
+  },
+  "usbc": {
+    "kick": "European Parliament vote",
+    "title": "USB-C common charger — Directive (EU) 2022/2380",
+    "lead": "This is the vote that made USB-C the common charging port in the EU &mdash; and forced Apple to abandon its proprietary Lightning connector on devices sold here.",
+    "prose": [
+      "Directive (EU) 2022/2380 of 23 November 2022 amended the Radio Equipment Directive to require a USB Type-C receptacle and USB Power Delivery on wired-charging devices up to 100 W, with harmonised fast charging and labels showing charging characteristics; buyers may also choose to buy a device without a charger. It covers phones, tablets, digital cameras, headphones and headsets, handheld videogame consoles, portable speakers, e-readers, keyboards, mice, portable navigation systems and earbuds.",
+      "Parliament voted on 4 October 2022: 602 in favour, 13 against, 8 abstentions, with Alex Agius Saliba (S&amp;D, Malta) as rapporteur, following a provisional agreement on 7 June 2022 and Council approval on 24 October 2022. The rules applied from 28 December 2024 for the main categories; laptops follow on 28 April 2026. Apple was the hold-out in coverage at the time; the same rules reach Google, Microsoft and NVIDIA hardware as manufacturers."
+    ],
+    "facts": [
+      [
+        "Directive",
+        "(EU) 2022/2380"
+      ],
+      [
+        "Vote",
+        "4 October 2022",
+        "Rapporteur Alex Agius Saliba (S&D, Malta); a provisional agreement was reached on 7 June 2022 and the Council approved the text on 24 October 2022."
+      ],
+      [
+        "Tally",
+        "602 for · 13 against · 8 abstentions"
+      ],
+      [
+        "Applies",
+        "28 Dec 2024",
+        "For the main categories; laptops follow on 28 April 2026."
+      ]
+    ],
+    "sources": [
+      [
+        "Parliament press release",
+        "https://www.europarl.europa.eu/news/en/press-room/20220930IPR41928/long-awaited-common-charger-for-mobile-devices-will-be-a-reality-in-2024"
+      ],
+      [
+        "Commission — one common charging solution",
+        "https://single-market-economy.ec.europa.eu/sectors/electrical-and-electronic-engineering-industries-eei/radio-equipment-directive-red/one-common-charging-solution-all_mt"
+      ]
+    ],
+    "cardTitle": "USB-C common charger",
+    "teaser": "The vote that made USB-C the standard charging port &mdash; and ended Apple&rsquo;s Lightning connector in the EU.",
+    "voteLine": "Vote 4 Oct 2022 — 602 for · 13 against",
+    "section": "platform",
+    "vote": {
+      "date": "4 Oct 2022",
+      "for": 602,
+      "against": 13,
+      "abstain": 8
+    },
+    "ord": 5,
+    "readLabel": "Read the law &amp; vote &rarr;",
+    "ariaLabel": "Read more about the USB-C common charger vote"
+  },
+  "aiact": {
+    "kick": "European Parliament vote",
+    "title": "AI Act — Regulation (EU) 2024/1689",
+    "lead": "The AI Act is the EU&rsquo;s risk-based law for artificial intelligence &mdash; the framework behind the scrutiny of the six companies&rsquo; models, assistants and chips.",
+    "prose": [
+      "Regulation (EU) 2024/1689 bans certain AI uses outright, imposes obligations on high-risk systems, and adds transparency and systemic-risk duties for the most powerful general-purpose AI models. That reaches Google, Microsoft, Meta and Amazon as model developers, NVIDIA through models and compute, and Apple through on-device AI.",
+      "Parliament adopted it on 13 March 2024 by 523 votes to 46, with 49 abstentions; the Council followed on 21 May 2024. It entered into force on 1 August 2024, with application phased through to mid-2027. No vote targets NVIDIA specifically &mdash; its exposure runs through these general duties.",
+      "Regulation (EU) 2026/1744 &mdash; the Digital Omnibus on AI, adopted 8 July 2026 &mdash; amends the AI Act. From 2 December 2026 the Act applies to AI systems that generate non-consensual sexually explicit or intimate content, including &ldquo;nudification&rdquo; apps, and child sexual abuse material: such systems cannot be placed on the market, put into service or used in the EU. Draft guidelines on the changes are open for feedback until 8 January 2027."
+    ],
+    "facts": [
+      [
+        "Regulation",
+        "(EU) 2024/1689"
+      ],
+      [
+        "Vote",
+        "13 March 2024",
+        "The Council followed on 21 May 2024."
+      ],
+      [
+        "Tally",
+        "523 for · 46 against · 49 abstentions"
+      ],
+      [
+        "In force",
+        "1 August 2024",
+        "Application is phased through to mid-2027."
+      ],
+      [
+        "Amended by",
+        "(EU) 2026/1744 — Digital Omnibus on AI",
+        "From 2 December 2026 the Act applies to AI systems that generate non-consensual sexually explicit or intimate content, including “nudification” apps, and child sexual abuse material."
+      ],
+      [
+        "Omnibus adopted",
+        "8 July 2026"
+      ],
+      [
+        "Guidelines feedback",
+        "Until 8 January 2027"
+      ]
+    ],
+    "sources": [
+      [
+        "Parliament press release",
+        "https://www.europarl.europa.eu/pdfs/news/expert/2024/3/press_release/20240308IPR19015/20240308IPR19015_en.pdf"
+      ],
+      [
+        "OEIL procedure summary",
+        "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1780523"
+      ],
+      [
+        "Commission — EU ban on AI nudification apps",
+        "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply"
+      ]
+    ],
+    "cardTitle": "AI Act",
+    "teaser": "The first comprehensive AI law: banned uses, duties for high-risk systems and for the most powerful general-purpose models.",
+    "voteLine": "Vote 13 Mar 2024 — 523 for · 46 against",
+    "section": "platform",
+    "vote": {
+      "date": "13 Mar 2024",
+      "for": 523,
+      "against": 46,
+      "abstain": 49
+    },
+    "ord": 3,
+    "readLabel": "Read the law &amp; vote &rarr;",
+    "ariaLabel": "Read more about the AI Act vote"
+  },
+  "dataact": {
+    "kick": "European Parliament vote",
+    "title": "Data Act — Regulation (EU) 2023/2854",
+    "lead": "The Data Act decides who can access and share data generated by connected products &mdash; and how easily customers can leave a cloud provider.",
+    "prose": [
+      "Regulation (EU) 2023/2854 gives users access to data from their connected products, sets rules for sharing it, regulates switching between cloud and data-processing services, and lays down requirements for smart contracts. It matters most directly to Amazon, Microsoft and Google as cloud providers, and to all six as holders of product and cloud data.",
+      "Parliament&rsquo;s final adoption vote was on 9 November 2023: 481 in favour, 31 against, 71 abstentions. An earlier partial first-reading vote on 14 March 2023 is not the adoption. The Act entered into force on 11 January 2024 and applies from 12 September 2025; the Council approved it on 27 November 2023."
+    ],
+    "facts": [
+      [
+        "Regulation",
+        "(EU) 2023/2854"
+      ],
+      [
+        "Vote",
+        "9 November 2023",
+        "The final adoption vote; an earlier partial first-reading vote on 14 March 2023 is not the adoption."
+      ],
+      [
+        "Tally",
+        "481 for · 31 against · 71 abstentions"
+      ],
+      [
+        "Applies",
+        "12 September 2025",
+        "Entered into force on 11 January 2024; the Council approved it on 27 November 2023."
+      ]
+    ],
+    "sources": [
+      [
+        "Adopted text — EUR-Lex",
+        "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=EP:P9_TA(2023)0385"
+      ],
+      [
+        "Adoption report — Mondaq",
+        "https://www.mondaq.com:443/data-protection/1393188/european-parliament-adopts-final-version-of-the-data-act"
+      ]
+    ],
+    "cardTitle": "Data Act",
+    "teaser": "Who can access data from connected products, and how customers switch between cloud providers.",
+    "voteLine": "Vote 9 Nov 2023 — 481 for · 31 against",
+    "section": "platform",
+    "vote": {
+      "date": "9 Nov 2023",
+      "for": 481,
+      "against": 31,
+      "abstain": 71
+    },
+    "ord": 4,
+    "readLabel": "Read the law &amp; vote &rarr;",
+    "ariaLabel": "Read more about the Data Act vote"
+  },
+  "copyright": {
+    "kick": "European Parliament vote",
+    "title": "Copyright Directive — Directive (EU) 2019/790",
+    "lead": "The Copyright Directive rewrote the economics of online content &mdash; and sits behind Google&rsquo;s long-running disputes with European press publishers.",
+    "prose": [
+      "Directive (EU) 2019/790 created a neighbouring right for press publishers (Article 15) and made platforms liable for user-uploaded copyrighted content unless they license it or act on it (Article 17). It bears directly on Google &mdash; Google News and YouTube &mdash; and on Meta&rsquo;s services. France transposed the publishers&rsquo; right first, in July 2019, which led to the French competition fines against Google described in the national-laws section.",
+      "Parliament adopted it on 26 March 2019 in the closest vote on this page: 348 in favour, 274 against, 36 abstentions, as announced in the chamber. After corrections of mistaken votes, the roll-call record stands at 338&ndash;284. The Council approved the text on 15 April 2019 and member states had two years to transpose it."
+    ],
+    "facts": [
+      [
+        "Directive",
+        "(EU) 2019/790"
+      ],
+      [
+        "Vote",
+        "26 March 2019",
+        "The Council approved the text on 15 April 2019, and member states had two years to transpose it."
+      ],
+      [
+        "Tally",
+        "348 for · 274 against · 36 abstentions",
+        "As announced in the chamber; after corrections of mistaken votes, the roll-call record stands at 338–284."
+      ]
+    ],
+    "sources": [
+      [
+        "Parliament press release",
+        "https://www.europarl.europa.eu/news/en/press-room/20190321IPR32110/european-parliament-approves-new-copyright-rules-for-the-internet"
+      ]
+    ],
+    "cardTitle": "Copyright Directive",
+    "teaser": "Publishers&rsquo; neighbouring right and platform liability for uploads &mdash; behind Google&rsquo;s press disputes.",
+    "voteLine": "Vote 26 Mar 2019 — 348 for · 274 against",
+    "section": "general",
+    "vote": {
+      "date": "26 Mar 2019",
+      "for": 348,
+      "against": 274,
+      "abstain": 36
+    },
+    "ord": 8,
+    "readLabel": "Read the law &amp; vote &rarr;",
+    "ariaLabel": "Read more about the Copyright Directive vote"
+  },
+  "dga": {
+    "kick": "European Parliament vote",
+    "title": "Data Governance Act — Regulation (EU) 2022/868",
+    "lead": "The Data Governance Act is the quieter sibling of the Data Act: it governs re-use of public-sector data and the intermediaries who broker data sharing.",
+    "prose": [
+      "Regulation (EU) 2022/868 sets conditions for re-using protected public-sector data, regulates data-intermediation services, and creates a framework for data altruism &mdash; sharing data voluntarily for public-interest purposes. All six companies are affected as data holders, intermediaries or users of training data.",
+      "Parliament adopted it on 6 April 2022 by 501 votes to 12, with 40 abstentions. It entered into force on 23 June 2022 and applies from 24 September 2023."
+    ],
+    "facts": [
+      [
+        "Regulation",
+        "(EU) 2022/868"
+      ],
+      [
+        "Vote",
+        "6 April 2022"
+      ],
+      [
+        "Tally",
+        "501 for · 12 against · 40 abstentions"
+      ],
+      [
+        "Applies",
+        "24 September 2023",
+        "Entered into force on 23 June 2022."
+      ]
+    ],
+    "sources": [
+      [
+        "Procedure record — RegEx",
+        "https://regelex.com/procedures/2020-0340"
+      ]
+    ],
+    "cardTitle": "Data Governance Act",
+    "teaser": "Re-use of public-sector data, regulated data intermediaries and data altruism.",
+    "voteLine": "Vote 6 Apr 2022 — 501 for · 12 against",
+    "section": "general",
+    "vote": {
+      "date": "6 Apr 2022",
+      "for": 501,
+      "against": 12,
+      "abstain": 40
+    },
+    "ord": 6,
+    "readLabel": "Read the law &amp; vote &rarr;",
+    "ariaLabel": "Read more about the Data Governance Act vote"
+  },
+  "nis2": {
+    "kick": "European Parliament vote",
+    "title": "NIS2 Directive — Directive (EU) 2022/2555",
+    "lead": "NIS2 is the EU&rsquo;s main cybersecurity law, and it names the sectors these companies operate in: cloud, data centres, online marketplaces and search.",
+    "prose": [
+      "Directive (EU) 2022/2555 requires essential and important entities to manage cyber risk and report incidents, with supervision and sanctions at national level. For the six, it bites hardest on Microsoft, Amazon and Google cloud services and on the platforms&rsquo; own infrastructure.",
+      "Parliament adopted it on 10 November 2022 by 577 votes to 6, with 31 abstentions. Member states had to transpose it by 18 October 2024."
+    ],
+    "facts": [
+      [
+        "Directive",
+        "(EU) 2022/2555",
+        "Supervision and sanctions under NIS2 sit at national level."
+      ],
+      [
+        "Vote",
+        "10 November 2022"
+      ],
+      [
+        "Tally",
+        "577 for · 6 against · 31 abstentions"
+      ],
+      [
+        "Transposition due",
+        "18 October 2024"
+      ]
+    ],
+    "sources": [
+      [
+        "Parliament legislative train",
+        "https://www.europarl.europa.eu/legislative-train/theme-a-europe-fit-for-the-digital-age/file-review-of-the-nis-directive"
+      ]
+    ],
+    "cardTitle": "NIS2 Directive",
+    "teaser": "Cybersecurity duties for essential and important entities, including cloud, data-centre and platform providers.",
+    "voteLine": "Vote 10 Nov 2022 — 577 for · 6 against",
+    "section": "general",
+    "vote": {
+      "date": "10 Nov 2022",
+      "for": 577,
+      "against": 6,
+      "abstain": 31
+    },
+    "ord": 7,
+    "readLabel": "Read the law &amp; vote &rarr;",
+    "ariaLabel": "Read more about the NIS2 Directive vote"
+  },
+  "cra": {
+    "kick": "European Parliament vote",
+    "title": "Cyber Resilience Act — Regulation (EU) 2024/2847",
+    "lead": "The Cyber Resilience Act sets baseline security requirements for products with digital elements &mdash; phones, laptops, operating systems and connected devices.",
+    "prose": [
+      "Regulation (EU) 2024/2847 requires manufacturers to report vulnerabilities, provide security updates &mdash; including automatic updates, kept separate from feature updates &mdash; and meet essential requirements before products reach the market, with ENISA in a supporting role. It reaches Apple, Google, Microsoft and NVIDIA hardware and software, and Amazon&rsquo;s devices.",
+      "Parliament adopted it on 12 March 2024 by 517 votes to 12, with 78 abstentions &mdash; the day before the AI Act vote in the same part-session. It entered into force on 10 December 2024, with the main obligations applying from 2027."
+    ],
+    "facts": [
+      [
+        "Regulation",
+        "(EU) 2024/2847"
+      ],
+      [
+        "Vote",
+        "12 March 2024",
+        "Adopted the day before the AI Act vote in the same part-session."
+      ],
+      [
+        "Tally",
+        "517 for · 12 against · 78 abstentions"
+      ],
+      [
+        "In force",
+        "10 December 2024",
+        "The main obligations apply from 2027."
+      ]
+    ],
+    "sources": [
+      [
+        "Parliament press release",
+        "https://www.europarl.europa.eu/news/en/press-room/20240308IPR18991/cyber-resilience-act-meps-adopt-plans-to-boost-security-of-digital-products"
+      ]
+    ],
+    "cardTitle": "Cyber Resilience Act",
+    "teaser": "Security requirements for products with digital elements: vulnerability reporting and guaranteed updates.",
+    "voteLine": "Vote 12 Mar 2024 — 517 for · 12 against",
+    "section": "platform",
+    "vote": {
+      "date": "12 Mar 2024",
+      "for": 517,
+      "against": 12,
+      "abstain": 78
+    },
+    "ord": 6,
+    "readLabel": "Read the law &amp; vote &rarr;",
+    "ariaLabel": "Read more about the Cyber Resilience Act vote"
+  },
+  "p2b": {
+    "kick": "European Parliament vote",
+    "title": "Platform-to-Business Regulation — Regulation (EU) 2019/1150",
+    "lead": "The Platform-to-Business Regulation was the EU&rsquo;s first platform law &mdash; the template the DMA later built on.",
+    "prose": [
+      "Regulation (EU) 2019/1150 requires online intermediation services and search engines to be transparent about their terms, their ranking parameters and their use of business users&rsquo; data, and to offer redress when they restrict or delist a business. It was written with Amazon&rsquo;s Marketplace and Google Search squarely in view.",
+      "Parliament adopted it on 17 April 2019, and it applied from 12 July 2020. Parliament&rsquo;s press record of the adoption carries no for/against/abstention split, so no tally is given."
+    ],
+    "facts": [
+      [
+        "Regulation",
+        "(EU) 2019/1150"
+      ],
+      [
+        "Adopted",
+        "17 April 2019"
+      ],
+      [
+        "Applies",
+        "12 July 2020"
+      ],
+      [
+        "Tally",
+        "None published",
+        "Parliament’s press record of the adoption carries no for/against/abstention split, so no tally is given."
+      ]
+    ],
+    "sources": [
+      [
+        "Text on EUR-Lex",
+        "https://eur-lex.europa.eu/eli/reg/2019/1150"
+      ]
+    ],
+    "cardTitle": "Platform-to-Business Regulation",
+    "teaser": "The first EU platform rules: fair terms, ranking transparency and redress for business users of marketplaces and search.",
+    "voteLine": "Adopted 17 Apr 2019 — no tally in Parliament&rsquo;s press record",
+    "section": "platform",
+    "ord": 7,
+    "readLabel": "Read the law &rarr;",
+    "ariaLabel": "Read more about the Platform-to-Business Regulation"
+  },
+  "omnibus": {
+    "kick": "European Parliament vote",
+    "title": "Omnibus Directive — Directive (EU) 2019/2161",
+    "lead": "The Omnibus Directive modernised EU consumer law for online marketplaces &mdash; transparency about ranking and reviews, and fines with real teeth.",
+    "prose": [
+      "Directive (EU) 2019/2161 amended the unfair-terms, price-indication, unfair-commercial-practices and consumer-rights directives. Traders and platforms &mdash; Amazon, Google, Apple and Meta among them &mdash; must say when search results are paid placements, how rankings are ordered and whether reviews are genuine, and member states gained stronger sanctioning powers.",
+      "Parliament adopted its position on 17 April 2019, the same day as the P2B Regulation. The Directive entered into force on 7 January 2020 and national rules applied from 28 May 2022. As with P2B, no counted tally accompanies the adoption in the sources for this page, so none is given."
+    ],
+    "facts": [
+      [
+        "Directive",
+        "(EU) 2019/2161"
+      ],
+      [
+        "Adopted",
+        "17 April 2019",
+        "Adopted the same day as the Platform-to-Business Regulation."
+      ],
+      [
+        "National rules apply",
+        "28 May 2022",
+        "The Directive entered into force on 7 January 2020."
+      ],
+      [
+        "Tally",
+        "None published",
+        "No counted tally accompanies the adoption in the sources for this page, so none is given."
+      ]
+    ],
+    "sources": [
+      [
+        "Text on EUR-Lex",
+        "https://eur-lex.europa.eu/eli/dir/2019/2161/oj/eng?ref=therecursive.com"
+      ]
+    ],
+    "cardTitle": "Omnibus Directive",
+    "teaser": "Stronger consumer law for the platform era: marketplace and ranking transparency, tougher sanctions.",
+    "voteLine": "Adopted 17 Apr 2019 — no tally in Parliament&rsquo;s press record",
+    "section": "platform",
+    "ord": 8,
+    "readLabel": "Read the law &rarr;",
+    "ariaLabel": "Read more about the Omnibus Directive"
+  },
+  "eprivacy": {
+    "kick": "The vote that never happened",
+    "title": "ePrivacy Regulation — proposed, never adopted",
+    "lead": "There is no ePrivacy Regulation &mdash; and that absence explains several cases on this tracker.",
+    "prose": [
+      "The Commission proposed a regulation to replace the 2002 ePrivacy Directive on 10 January 2017. Parliament&rsquo;s LIBE committee settled its position in October 2017 and plenary confirmed the negotiating mandate, but the Council only agreed its own mandate in February 2021 and the trilogue talks that began on 20 May 2021 stalled. There was never a final plenary adoption vote.",
+      "The Commission announced the proposal&rsquo;s withdrawal in its 2025 work programme, and the withdrawal was published in the Official Journal on 6 October 2025. The 2002 Directive&rsquo;s cookie rule (Article 5(3)) therefore remains the governing law &mdash; applied through national provisions such as Article 82 in France, the basis of the CNIL cookie fines on the case cards."
+    ],
+    "facts": [
+      [
+        "Proposed",
+        "10 January 2017"
+      ],
+      [
+        "Adoption vote",
+        "None — never adopted",
+        "Parliament confirmed a negotiating mandate, but there was never a final plenary adoption vote."
+      ],
+      [
+        "Withdrawn",
+        "2025",
+        "The withdrawal was published in the Official Journal on 6 October 2025."
+      ],
+      [
+        "Still governing",
+        "ePrivacy Directive 2002/58/EC"
+      ]
+    ],
+    "sources": [
+      [
+        "Parliament legislative train",
+        "https://www.europarl.europa.eu/legislative-train/theme-connected-digital-single-market/file-jd-e-privacy-reform"
+      ]
+    ],
+    "cardTitle": "ePrivacy Regulation",
+    "teaser": "The planned replacement for the 2002 cookie directive &mdash; proposed in 2017, never adopted, withdrawn in 2025.",
+    "voteLine": "No adoption vote — proposal withdrawn 2025",
+    "section": "general",
+    "ord": 9,
+    "statusTag": "Withdrawn",
+    "readLabel": "Read what happened &rarr;",
+    "ariaLabel": "Read more about the ePrivacy Regulation that was never adopted — withdrawn, not in effect"
+  },
+  "de19a": {
+    "kick": "National law · Germany",
+    "title": "Germany — §19a GWB, the pre-DMA gatekeeper regime",
+    "lead": "Germany built its own gatekeeper regime two years before the DMA applied &mdash; and it still runs in parallel with it.",
+    "prose": [
+      "The tenth amendment to the German Competition Act (GWB), in force since January 2021, created §19a: the Bundeskartellamt first designates a company as being of &ldquo;paramount significance for competition across markets&rdquo;, then may prohibit conduct such as self-preferencing, tying and bundling to expand rapidly into new markets, or raising entry barriers by processing competition-relevant data &mdash; without first proving dominance in a single defined market, as Article 102 requires. A designation lasts five years.",
+      "All five US gatekeepers have been designated: Alphabet/Google, Amazon, Apple, Meta and Microsoft, with the Amazon and Apple designations confirmed by the Federal Court of Justice. Live §19a work includes Apple&rsquo;s App Tracking Transparency framework, Google&rsquo;s data processing, News Showcase, Maps and Automotive Services, and Meta&rsquo;s Quest headsets. The tool&rsquo;s logic has a longer pedigree: the Bundeskartellamt&rsquo;s 2019 Facebook decision combined competition law with a GDPR assessment, and the Court of Justice confirmed in C-252/21 (4 July 2023) that a competition authority may assess GDPR compliance where necessary to an abuse case, in cooperation with the data-protection authority."
+    ],
+    "facts": [
+      [
+        "Law",
+        "GWB §19a (10th amendment)"
+      ],
+      [
+        "In force",
+        "January 2021"
+      ],
+      [
+        "Designated",
+        "Alphabet/Google, Amazon, Apple, Meta, Microsoft",
+        "The Amazon and Apple designations were confirmed by the Federal Court of Justice."
+      ]
+    ],
+    "sources": [
+      [
+        "Bundeskartellamt — proceedings against large digital companies",
+        "https://www.bundeskartellamt.de/EN/Digital_economy/proceedings_against_large_digital_companies/proceedings_against_large_digital_companies.html"
+      ],
+      [
+        "CJEU C-252/21 — Meta v Bundeskartellamt",
+        "https://www.ipcuria.eu/case?reference=C-252/21"
+      ]
+    ],
+    "cardTitle": "Germany — §19a GWB",
+    "teaser": "Germany&rsquo;s pre-DMA tool against companies of &ldquo;paramount significance&rdquo; &mdash; all five US gatekeepers are designated under it.",
+    "voteLine": "In force Jan 2021 · Bundeskartellamt",
+    "section": "national",
+    "flag": "de",
+    "ord": 1,
+    "readLabel": "Read the law &amp; cases &rarr;",
+    "ariaLabel": "Read more about Germany's section 19a GWB"
+  },
+  "fr": {
+    "kick": "National law · France",
+    "title": "France — Loi Informatique et Libertés &amp; the SREN law",
+    "lead": "France complements the GDPR in two ways that have produced real fines: its own cookie article, and a national digital law that layers French rules onto the EU&rsquo;s.",
+    "prose": [
+      "Cookie enforcement in France runs under Article 82 of the Loi Informatique et Libertés (Law 78-17 of 1978, as amended to implement the GDPR), which transposes the ePrivacy cookie rule &mdash; not under the GDPR itself. That is why the CNIL could fine Google &euro;150m and Facebook/Meta &euro;60m on 31 December 2021 for making it harder to refuse cookies than to accept them, even though both companies&rsquo; GDPR lead supervisor is Ireland. Earlier cookie fines hit Google (&euro;100m) and Amazon (&euro;35m) in December 2020.",
+      "The SREN law (Law 2024-449 of 21 May 2024) adapts French law to the DSA, the Data Act and the DMA, in places going beyond them &mdash; it pre-enacted the Data Act&rsquo;s cloud-switching provisions before they applied at EU level. Separately, the Autorité de la concurrence applies French and EU abuse-of-dominance law in parallel with the Commission: it fined Google &euro;500m in July 2021 and &euro;250m in March 2024 over press publishers&rsquo; neighbouring rights, and &euro;220m in June 2021 for adtech self-preferencing."
+    ],
+    "facts": [
+      [
+        "Cookie basis",
+        "Art. 82, Loi 78-17",
+        "Article 82 transposes the ePrivacy cookie rule; the fines under it are not GDPR fines."
+      ],
+      [
+        "CNIL fines",
+        "Google €150m · Meta €60m",
+        "Fines of 31 December 2021, for making it harder to refuse cookies than to accept them."
+      ],
+      [
+        "SREN",
+        "Law 2024-449",
+        "Law 2024-449 of 21 May 2024, adapting French law to the DSA, the Data Act and the DMA."
+      ]
+    ],
+    "sources": [
+      [
+        "CNIL cookie fines — Hunton Andrews Kurth",
+        "https://www.hunton.com/privacy-and-cybersecurity-law-blog/cnil-fines-big-tech-companies-210-million-euros-for-cookie-violations"
+      ],
+      [
+        "SREN law — Orrick",
+        "https://www.Orrick.com/en/Insights/2024/06/The-SREN-Law-5-Things-to-Know-About-New-French-Legislation-to-Supplement-the-EU-Data-Act"
+      ],
+      [
+        "Autorité — Google €250m (2024)",
+        "https://www.autoritedelaconcurrence.fr/en/print/pdf/node/10180"
+      ]
+    ],
+    "cardTitle": "France — Loi 78-17 &amp; SREN",
+    "teaser": "Cookie enforcement under national Article 82 &mdash; the route for the CNIL&rsquo;s Google and Meta fines &mdash; plus the SREN law layering French rules onto the DSA and Data Act.",
+    "voteLine": "Art. 82 cookie fines 2021 · SREN Law 2024-449",
+    "section": "national",
+    "flag": "fr",
+    "ord": 2,
+    "readLabel": "Read the laws &amp; cases &rarr;",
+    "ariaLabel": "Read more about French data and digital law"
+  },
+  "ie": {
+    "kick": "National law · Ireland",
+    "title": "Ireland — Data Protection Act 2018",
+    "lead": "Ireland&rsquo;s divergence is jurisdictional, not substantive: its 2018 Act made the Irish DPC the gateway for most GDPR cases against the six.",
+    "prose": [
+      "The Data Protection Act 2018 (ss. 10&ndash;11) established the Data Protection Commission and filled in the GDPR&rsquo;s national derogations, keeping the default child-consent age of 16 (s. 31). Under the GDPR&rsquo;s one-stop-shop (Article 56), cross-border cases against companies with their EU main establishment in Ireland are led by the DPC &mdash; which covers Meta, Google, Apple and Microsoft, including LinkedIn. That is why so many of the largest GDPR proceedings on this tracker are Irish, and why the DPC&rsquo;s pace is itself a subject of debate.",
+      "The largest example is the DPC&rsquo;s &euro;1.2bn fine against Meta in May 2023 over EU&ndash;US data transfers &mdash; at the time the largest GDPR fine ever imposed."
+    ],
+    "facts": [
+      [
+        "Act",
+        "Data Protection Act 2018"
+      ],
+      [
+        "Child consent",
+        "16 (s. 31)"
+      ],
+      [
+        "Role",
+        "Lead supervisor, GDPR Art. 56",
+        "Under the one-stop-shop, the DPC leads cross-border cases against Meta, Google, Apple and Microsoft, including LinkedIn."
+      ]
+    ],
+    "sources": [
+      [
+        "Ireland DPC — regulator profile",
+        "https://klarproof.com/regulators/ireland/dpc/"
+      ]
+    ],
+    "cardTitle": "Ireland — Data Protection Act 2018",
+    "teaser": "Not a divergent rulebook but a jurisdictional one: Ireland&rsquo;s DPC leads most GDPR cases against the six.",
+    "voteLine": "Lead supervisor under the GDPR one-stop-shop",
+    "section": "national",
+    "flag": "ie",
+    "ord": 3,
+    "readLabel": "Read the law &rarr;",
+    "ariaLabel": "Read more about Ireland's Data Protection Act 2018"
+  },
+  "nl": {
+    "kick": "National law · Netherlands",
+    "title": "Netherlands — Competition Act &amp; the ACM",
+    "lead": "The Netherlands has no DMA-equivalent statute of its own; its divergence is enforcement &mdash; using national competition law early, against Apple.",
+    "prose": [
+      "Under Article 24 of the Dutch Competition Act, the national equivalent of Article 102, the ACM ordered Apple to let dating-app providers use alternative payment methods in the App Store. The Rotterdam, Netherlands, District Court ruled in 2025 that the ACM had rightly ordered the change; the ACM is to decide on compliance &mdash; and on periodic penalty payments &mdash; by April 2026, taking DMA compliance into account, while Apple&rsquo;s appeal continues to the highest administrative court.",
+      "On data protection, the Dutch GDPR Implementation Act (UAVG) keeps the child-consent age at the GDPR default of 16. The ACM now works alongside the Commission &mdash; including on whether Microsoft&rsquo;s and Amazon&rsquo;s cloud services should face DMA obligations."
+    ],
+    "facts": [
+      [
+        "Law",
+        "Mededingingswet Art. 24"
+      ],
+      [
+        "Case",
+        "ACM v Apple — dating apps",
+        "The Rotterdam District Court upheld the ACM’s order in 2025; the ACM is to decide on compliance by April 2026."
+      ],
+      [
+        "Child consent",
+        "16 (UAVG)"
+      ]
+    ],
+    "sources": [
+      [
+        "ACM — Focus on the digital economy 2026",
+        "https://www.acm.nl/system/files/documents/focus-on-the-digital-economy-2026.pdf"
+      ]
+    ],
+    "cardTitle": "Netherlands — Competition Act &amp; ACM",
+    "teaser": "The ACM used national abuse-of-dominance law against Apple&rsquo;s App Store before DMA duties applied.",
+    "voteLine": "ACM v Apple — dating apps",
+    "section": "national",
+    "flag": "nl",
+    "ord": 4,
+    "readLabel": "Read the law &amp; case &rarr;",
+    "ariaLabel": "Read more about Dutch competition law and the ACM"
+  },
+  "it": {
+    "kick": "National law · Italy",
+    "title": "Italy — Law 287/1990 &amp; the AGCM",
+    "lead": "Italy complements EU law mainly through enforcement: its competition authority applies abuse-of-dominance law to the six aggressively, and in parallel with the Commission.",
+    "prose": [
+      "Under Law 287/1990, the AGCM fined Amazon &euro;1.128bn in December 2021 for tying Prime visibility and the Buy Box advantage to its Fulfilment by Amazon logistics service &mdash; a fine later reduced to &euro;752.4m on appeal. It fined Google &euro;102m over Android Auto&rsquo;s exclusion of Enel X&rsquo;s app, and Apple and Amazon a combined &euro;200m+ in November 2021 over a deal restricting Apple and Beats resellers.",
+      "On the data side, Italy&rsquo;s Privacy Code sets the child-consent age at 14 (Art. 2-quinquies) &mdash; and, as the case cards show, its ePrivacy article (Art. 122) is what allowed the Garante to fine Meta &euro;805m in November 2026 despite Meta&rsquo;s Irish establishment."
+    ],
+    "facts": [
+      [
+        "Law",
+        "Law 287/1990 (AGCM)"
+      ],
+      [
+        "Headline case",
+        "Amazon €1.128bn",
+        "AGCM decision of December 2021, for tying Prime visibility and the Buy Box advantage to Fulfilment by Amazon; the fine was later reduced to €752.4m on appeal."
+      ],
+      [
+        "Child consent",
+        "14 (Privacy Code)",
+        "Article 2-quinquies of the Privacy Code."
+      ]
+    ],
+    "sources": [
+      [
+        "Reuters — European regulators crack down on Big Tech",
+        "https://www.reuters.com/technology/european-regulators-crack-down-big-tech-2026-02-06/"
+      ]
+    ],
+    "cardTitle": "Italy — Law 287/1990 &amp; AGCM",
+    "teaser": "Aggressive national application of abuse-of-dominance law, including the &euro;1.128bn Amazon logistics decision.",
+    "voteLine": "AGCM — Amazon, Google and Apple decisions",
+    "section": "national",
+    "flag": "it",
+    "ord": 5,
+    "readLabel": "Read the law &amp; cases &rarr;",
+    "ariaLabel": "Read more about Italian competition law and the AGCM"
+  },
+  "es": {
+    "kick": "National law · Spain",
+    "title": "Spain — LOPDGDD",
+    "lead": "Spain&rsquo;s GDPR law goes beyond the regulation itself: it adds a charter of digital rights and wider duties to appoint data-protection officers.",
+    "prose": [
+      "The LOPDGDD (Organic Law 3/2018, in force 7 December 2018) implements the GDPR and adds digital-rights provisions (Arts. 87&ndash;91), including a right to digital disconnection at work (Art. 88). It makes data-protection officers mandatory in sixteen listed sectors (Art. 34) &mdash; broader than the GDPR &mdash; while public bodies receive warnings rather than fines (Art. 77).",
+      "Spain sets the child-consent age at 14 (Art. 7). A 2025 bill to raise it to 16 lapsed and is not law. The AEPD is among Europe&rsquo;s most active data-protection authorities by complaint volume."
+    ],
+    "facts": [
+      [
+        "Law",
+        "Organic Law 3/2018"
+      ],
+      [
+        "In force",
+        "7 December 2018"
+      ],
+      [
+        "Child consent",
+        "14 (Art. 7)",
+        "A 2025 bill to raise the age to 16 lapsed and is not law."
+      ]
+    ],
+    "sources": [
+      [
+        "Spain data privacy laws — Recording Law",
+        "https://www.recordinglaw.com/world-laws/world-data-privacy-laws/spain-data-privacy-laws/"
+      ]
+    ],
+    "cardTitle": "Spain — LOPDGDD",
+    "teaser": "GDPR implementation plus a digital-rights charter and wider data-protection-officer duties than the GDPR itself requires.",
+    "voteLine": "Organic Law 3/2018",
+    "section": "national",
+    "flag": "es",
+    "ord": 6,
+    "readLabel": "Read the law &rarr;",
+    "ariaLabel": "Read more about Spain's LOPDGDD"
+  },
+  "be": {
+    "kick": "National law · Belgium",
+    "title": "Belgium — Act of 30 July 2018",
+    "lead": "Belgium took the GDPR&rsquo;s child-consent age to its floor &mdash; and added a collective-redress route the GDPR itself does not provide.",
+    "prose": [
+      "The Act of 30 July 2018, Belgium&rsquo;s GDPR implementation law, sets the age at which a child can consent to an information-society service at 13 (Art. 7) &mdash; the lowest the GDPR permits. It also extends the duty to appoint a data-protection officer beyond the GDPR&rsquo;s own cases, limits data-subject rights against certain public authorities, and introduces collective redress for GDPR infringements.",
+      "No headline case against one of the six under this Act was verified for this page; Belgium&rsquo;s appearance on the case cards is the APD/GBA&rsquo;s Teams transfers decision against two Belgian public agencies, not against Microsoft itself."
+    ],
+    "facts": [
+      [
+        "Act",
+        "Act of 30 July 2018"
+      ],
+      [
+        "Child consent",
+        "13 (Art. 7)",
+        "The GDPR floor — the lowest age Article 8 permits."
+      ],
+      [
+        "Also",
+        "Collective redress for GDPR infringements"
+      ]
+    ],
+    "sources": [
+      [
+        "Belgium GDPR implementation — IAPP",
+        "https://iapp.org/news/a/belgium-finalizes-gdpr-implementation-a-practitioners-view"
+      ]
+    ],
+    "cardTitle": "Belgium — Act of 30 July 2018",
+    "teaser": "The EU&rsquo;s lowest child-consent age, 13, and collective redress for GDPR infringements.",
+    "voteLine": "Child consent age 13",
+    "section": "national",
+    "flag": "be",
+    "ord": 7,
+    "readLabel": "Read the law &rarr;",
+    "ariaLabel": "Read more about Belgium's 2018 data protection act"
+  },
+  "at": {
+    "kick": "National law · Austria",
+    "title": "Austria — Datenschutzgesetz (DSG)",
+    "lead": "Austria&rsquo;s Datenschutzgesetz keeps a lower child-consent age and some of the EU&rsquo;s strictest rules on cameras and image recording.",
+    "prose": [
+      "The DSG, as amended with effect from 25 May 2018, sets the child-consent age at 14 (&sect;4(4)) and regulates image recording and video surveillance in detail (&sect;&sect;12&ndash;13). Public authorities cannot be fined under it (&sect;30(5)). Cookies are governed by &sect;165 of the Telecommunications Act 2021, which requires prior consent.",
+      "Austria&rsquo;s role on the case cards is as a complainant route: noyb&rsquo;s long-pending data-subject-rights complaints against Apple and LinkedIn were filed with the Austrian DSB and referred on to Ireland as lead authority."
+    ],
+    "facts": [
+      [
+        "Law",
+        "Datenschutzgesetz (DSG)"
+      ],
+      [
+        "Child consent",
+        "14 (§4(4))"
+      ],
+      [
+        "Cookies",
+        "§165 TKG 2021",
+        "Section 165 of the Telecommunications Act 2021 requires prior consent for cookies."
+      ]
+    ],
+    "sources": [
+      [
+        "Data Protected — Austria, Linklaters",
+        "https://www.linklaters.com/en/insights/data-protected/data-protected---austria"
+      ]
+    ],
+    "cardTitle": "Austria — Datenschutzgesetz",
+    "teaser": "Child consent at 14, strict video-surveillance rules, and no GDPR fines against public authorities.",
+    "voteLine": "Child consent age 14",
+    "section": "national",
+    "flag": "at",
+    "ord": 8,
+    "readLabel": "Read the law &rarr;",
+    "ariaLabel": "Read more about Austria's Datenschutzgesetz"
+  },
+  "childage": {
+    "kick": "GDPR Article 8 · across the EU-27",
+    "title": "Children&rsquo;s consent ages — the GDPR patchwork",
+    "lead": "GDPR Article 8 sets the age at which a child can consent to an online service at 16 &mdash; but lets each member state lower it, to no less than 13. The result is a patchwork the six must engineer around.",
+    "prose": [
+      "Of the countries checked for this page: 16 in Germany, Ireland and the Netherlands, where the GDPR default was kept; 15 in France (Art. 45, Loi Informatique et Libertés); 14 in Austria (DSG &sect;4(4)), Spain (LOPDGDD Art. 7) and Italy (Privacy Code Art. 2-quinquies); and 13 in Belgium (Act of 30 July 2018, Art. 7) &mdash; the GDPR floor.",
+      "The ages are compiled from two secondary trackers that agree with each other; check the national statute before relying on a single country. One limit no member state has crossed: none has raised the GDPR&rsquo;s own fine ceiling (Art. 83 &mdash; &euro;20m or 4% of worldwide turnover)."
+    ],
+    "facts": [
+      [
+        "GDPR default",
+        "16"
+      ],
+      [
+        "Floor",
+        "13",
+        "The country ages are compiled from two secondary trackers that agree with each other; check the national statute before relying on a single country."
+      ],
+      [
+        "16",
+        "Germany · Ireland · Netherlands"
+      ],
+      [
+        "15",
+        "France"
+      ],
+      [
+        "14",
+        "Austria · Spain · Italy"
+      ],
+      [
+        "13",
+        "Belgium"
+      ]
+    ],
+    "sources": [
+      [
+        "GDPR Art. 8 age guide — Sota",
+        "https://www.sota.io/blog/gdpr-art-8-childrens-consent-age-verification-parental-authorization-digital-services-developer-guide-2026"
+      ],
+      [
+        "Child digital age by country — PrivacyTerms",
+        "https://privacyterms.io/gdpr-child-digital-age-eu-country"
+      ]
+    ],
+    "cardTitle": "Children&rsquo;s consent ages — GDPR Art. 8",
+    "teaser": "The GDPR sets 16; member states may go as low as 13. The six face a different age in almost every large market.",
+    "voteLine": "16 DE/IE/NL · 15 FR · 14 AT/ES/IT · 13 BE",
+    "section": "national",
+    "ord": 9,
+    "readLabel": "Read the full picture &rarr;",
+    "ariaLabel": "Read more about children's consent ages under GDPR Article 8"
+  }
+}

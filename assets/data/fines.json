@@ -1,0 +1,404 @@
+[
+  {
+    "co": "Microsoft",
+    "year": 2008,
+    "amount": 860,
+    "type": "EC",
+    "label": "Commission — non-compliance with 2004 interoperability decision (final; orig. €899m)",
+    "status": "Final",
+    "src": "https://www.jonesday.com/en/insights/2013/03/antitrust-alert--european-commission-fines-microsoft-561-million-for-breach-of-commitments",
+    "srcLabel": "Jones Day"
+  },
+  {
+    "co": "Microsoft",
+    "year": 2013,
+    "amount": 561,
+    "type": "EC",
+    "label": "Commission — browser-choice commitments breach",
+    "status": "Final",
+    "src": "https://www.jonesday.com/en/insights/2013/03/antitrust-alert--european-commission-fines-microsoft-561-million-for-breach-of-commitments",
+    "srcLabel": "Jones Day"
+  },
+  {
+    "co": "Meta",
+    "year": 2017,
+    "amount": 110,
+    "type": "EC",
+    "label": "Commission — misleading information in WhatsApp merger review",
+    "status": "Final",
+    "src": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_17_1369/IP_17_1369_EN.pdf",
+    "srcLabel": "Commission IP/17/1369"
+  },
+  {
+    "co": "Google",
+    "year": 2017,
+    "amount": 2424.5,
+    "type": "EC",
+    "label": "Commission — Google Shopping self-preferencing (AT.39740)",
+    "status": "Final; upheld 2024",
+    "src": "https://www.pymnts.com/cpi-posts/google-adsense-for-search-fines-always-come-in-threes/",
+    "srcLabel": "CPI summary"
+  },
+  {
+    "co": "Meta",
+    "year": 2017,
+    "amount": 1.2,
+    "type": "DPA",
+    "label": "Spain AEPD — sensitive data for ads without consent (pre-GDPR)",
+    "status": "Final",
+    "src": "https://techcrunch.com/2017/09/11/facebook-fined-e1-2m-for-privacy-violations-in-spain/",
+    "srcLabel": "TechCrunch"
+  },
+  {
+    "co": "Google",
+    "year": 2018,
+    "amount": 4125,
+    "type": "EC",
+    "label": "Commission — Google Android (AT.40099) (final; orig. €4,342.87m)",
+    "status": "Final; confirmed Jul 2026",
+    "src": "https://techcrunch.com/2024/09/21/the-eus-10-biggest-antitrust-actions-on-tech/",
+    "srcLabel": "TechCrunch"
+  },
+  {
+    "co": "Google",
+    "year": 2019,
+    "amount": 50,
+    "type": "DPA",
+    "label": "France CNIL — GDPR transparency / ads personalisation",
+    "status": "Upheld on appeal",
+    "src": "https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",
+    "srcLabel": "USITC working paper"
+  },
+  {
+    "co": "Google",
+    "year": 2019,
+    "amount": 1494.46,
+    "type": "EC",
+    "annulled": true,
+    "label": "Commission — Google AdSense for Search (AT.40411)",
+    "status": "ANNULLED Sep 2024 — excluded from money total",
+    "src": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_19_1770/IP_19_1770_EN.pdf",
+    "srcLabel": "Commission IP/19/1770"
+  },
+  {
+    "co": "Meta",
+    "year": 2019,
+    "amount": 1,
+    "type": "DPA",
+    "label": "Italy Garante — Cambridge Analytica",
+    "status": "Final",
+    "src": "http://merlin.obs.coe.int/article/8662",
+    "srcLabel": "IRIS Merlin"
+  },
+  {
+    "co": "Google",
+    "year": 2020,
+    "amount": 4.7,
+    "type": "DPA",
+    "label": "Sweden IMY — right to be forgotten / delisting (final SEK 50m; € approx.)",
+    "status": "Final Dec 2022",
+    "src": "https://iapp.org/news/a/swedish-dpa-fines-google-in-rtbf-case/",
+    "srcLabel": "IAPP"
+  },
+  {
+    "co": "Google",
+    "year": 2020,
+    "amount": 100,
+    "type": "DPA",
+    "label": "France CNIL — advertising cookies without consent",
+    "status": "Confirmed by Conseil d'État",
+    "src": "https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",
+    "srcLabel": "USITC working paper"
+  },
+  {
+    "co": "Amazon",
+    "year": 2020,
+    "amount": 35,
+    "type": "DPA",
+    "label": "France CNIL — advertising cookies without consent",
+    "status": "Final",
+    "src": "https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",
+    "srcLabel": "USITC working paper"
+  },
+  {
+    "co": "Amazon",
+    "year": 2021,
+    "amount": 746,
+    "type": "DPA",
+    "annulled": true,
+    "label": "Luxembourg CNPD — targeted advertising without valid legal basis",
+    "status": "ANNULLED Mar 2026 — excluded from money total",
+    "src": "https://cms.law/en/mne/publication/gdpr-enforcement-tracker-report/luxembourg",
+    "srcLabel": "CMS Enforcement Tracker"
+  },
+  {
+    "co": "Meta",
+    "year": 2021,
+    "amount": 225,
+    "type": "DPA",
+    "label": "Ireland DPC — WhatsApp transparency",
+    "status": "Under appeal",
+    "src": "https://privacyterms.io/how-much-has-meta-paid-in-gdpr-fines",
+    "srcLabel": "PrivacyTerms compilation"
+  },
+  {
+    "co": "Google",
+    "year": 2021,
+    "amount": 150,
+    "type": "DPA",
+    "label": "France CNIL — refusing cookies harder than accepting",
+    "status": "Appeal status not verified",
+    "src": "https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",
+    "srcLabel": "USITC working paper"
+  },
+  {
+    "co": "Meta",
+    "year": 2021,
+    "amount": 60,
+    "type": "DPA",
+    "label": "France CNIL — refusing cookies harder than accepting",
+    "status": "Appeal status not verified",
+    "src": "https://www.usitc.gov/publications/332/working_papers/id-096-_taking_a_bite_out_of_cookies_final_paper-compliant_0.pdf",
+    "srcLabel": "USITC working paper"
+  },
+  {
+    "co": "Meta",
+    "year": 2022,
+    "amount": 17,
+    "type": "DPA",
+    "label": "Ireland DPC — 12 data breaches, accountability / security",
+    "status": "Collected",
+    "src": "https://privacyterms.io/how-much-has-meta-paid-in-gdpr-fines",
+    "srcLabel": "PrivacyTerms compilation"
+  },
+  {
+    "co": "Google",
+    "year": 2022,
+    "amount": 10,
+    "type": "DPA",
+    "label": "Spain AEPD — erasure requests sent to Lumen; right to erasure",
+    "status": "Under appeal at decision; later status not verified",
+    "src": "https://www.cliffordchance.com/insights/resources/blogs/talking-tech/en/articles/2022/05/spanish-data-protection-agency-imposes-10-million-euro-fine-on-g.html",
+    "srcLabel": "Clifford Chance"
+  },
+  {
+    "co": "Meta",
+    "year": 2022,
+    "amount": 405,
+    "type": "DPA",
+    "label": "Ireland DPC — Instagram children's data",
+    "status": "Under appeal",
+    "src": "https://privacyterms.io/how-much-has-meta-paid-in-gdpr-fines",
+    "srcLabel": "PrivacyTerms compilation"
+  },
+  {
+    "co": "Meta",
+    "year": 2022,
+    "amount": 265,
+    "type": "DPA",
+    "label": "Ireland DPC — Facebook data scraping (533m users)",
+    "status": "Under appeal",
+    "src": "https://privacyterms.io/how-much-has-meta-paid-in-gdpr-fines",
+    "srcLabel": "PrivacyTerms compilation"
+  },
+  {
+    "co": "Microsoft",
+    "year": 2022,
+    "amount": 60,
+    "type": "DPA",
+    "label": "France CNIL — Bing cookies without consent",
+    "status": "Appeal status not verified",
+    "src": "https://www.linklaters.com/insights/data-protected/data-protected---france",
+    "srcLabel": "Linklaters"
+  },
+  {
+    "co": "Apple",
+    "year": 2022,
+    "amount": 8,
+    "type": "DPA",
+    "label": "France CNIL — App Store advertising identifiers without consent",
+    "status": "Challenge announced; later status not verified",
+    "src": "https://www.linklaters.com/insights/data-protected/data-protected---france",
+    "srcLabel": "Linklaters"
+  },
+  {
+    "co": "Meta",
+    "year": 2023,
+    "amount": 210,
+    "type": "DPA",
+    "label": "Ireland DPC — Facebook, no valid legal basis for behavioural ads (adopted 31 Dec 2022)",
+    "status": "Under appeal",
+    "src": "https://techcrunch.com/2023/01/04/facebook-instagram-gdpr-forced-consent-final-decisions/amp/",
+    "srcLabel": "TechCrunch"
+  },
+  {
+    "co": "Meta",
+    "year": 2023,
+    "amount": 180,
+    "type": "DPA",
+    "label": "Ireland DPC — Instagram, no valid legal basis for behavioural ads (adopted 31 Dec 2022)",
+    "status": "Under appeal",
+    "src": "https://techcrunch.com/2023/01/04/facebook-instagram-gdpr-forced-consent-final-decisions/amp/",
+    "srcLabel": "TechCrunch"
+  },
+  {
+    "co": "Meta",
+    "year": 2023,
+    "amount": 5.5,
+    "type": "DPA",
+    "label": "Ireland DPC — WhatsApp legal basis / transparency",
+    "status": "Under appeal",
+    "src": "https://privacyterms.io/how-much-has-meta-paid-in-gdpr-fines",
+    "srcLabel": "PrivacyTerms compilation"
+  },
+  {
+    "co": "Meta",
+    "year": 2023,
+    "amount": 1200,
+    "type": "DPA",
+    "label": "Ireland DPC — unlawful EU–US data transfers (Schrems II)",
+    "status": "Under appeal",
+    "src": "https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",
+    "srcLabel": "Ireland DPC fines list"
+  },
+  {
+    "co": "Amazon",
+    "year": 2023,
+    "amount": 15,
+    "type": "DPA",
+    "label": "France CNIL — excessive employee monitoring (final; orig. €32m)",
+    "status": "Final",
+    "src": "https://www.cnil.fr/fr/node/164843",
+    "srcLabel": "CNIL"
+  },
+  {
+    "co": "Apple",
+    "year": 2024,
+    "amount": 1840,
+    "type": "EC",
+    "label": "Commission — music streaming anti-steering (AT.40437)",
+    "status": "Under appeal",
+    "src": "https://techcrunch.com/2024/03/04/apple-fined-1-84bn-in-eu-over-anti-steering-on-ios-music-streaming-market/?ref=blog.windscribe.com",
+    "srcLabel": "TechCrunch"
+  },
+  {
+    "co": "Meta",
+    "year": 2024,
+    "amount": 91,
+    "type": "DPA",
+    "label": "Ireland DPC — plaintext storage of user passwords",
+    "status": "Under appeal",
+    "src": "https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",
+    "srcLabel": "Ireland DPC fines list"
+  },
+  {
+    "co": "Microsoft",
+    "year": 2024,
+    "amount": 310,
+    "type": "DPA",
+    "label": "Ireland DPC — LinkedIn behavioural analysis / targeted ads",
+    "status": "Under appeal",
+    "src": "https://www.infosecurity-magazine.com/news/irish-data-watchdog-fines-linkedin/",
+    "srcLabel": "Infosecurity Magazine"
+  },
+  {
+    "co": "Meta",
+    "year": 2024,
+    "amount": 797.72,
+    "type": "EC",
+    "label": "Commission — Facebook Marketplace tying (AT.40684)",
+    "status": "Under appeal",
+    "src": "https://vbb.com/wp-content/uploads/2025/11/VBB_on_Competition_Law_Volume_2025_No._4.pdf",
+    "srcLabel": "VBB on Competition Law"
+  },
+  {
+    "co": "Meta",
+    "year": 2024,
+    "amount": 251,
+    "type": "DPA",
+    "label": "Ireland DPC — “View As” breach",
+    "status": "Under appeal",
+    "src": "https://www.dataprotection.ie/en/dpc-guidance/decisions/fines",
+    "srcLabel": "Ireland DPC fines list"
+  },
+  {
+    "co": "Apple",
+    "year": 2025,
+    "amount": 500,
+    "type": "EC",
+    "label": "Commission — DMA App Store anti-steering",
+    "status": "Under appeal",
+    "src": "https://www.reuters.com/technology/european-regulators-crack-down-big-tech-2026-02-17/",
+    "srcLabel": "Reuters factbox"
+  },
+  {
+    "co": "Meta",
+    "year": 2025,
+    "amount": 200,
+    "type": "EC",
+    "label": "Commission — DMA “consent or pay”",
+    "status": "Under appeal",
+    "src": "https://www.twobirds.com/en/insights/2025/belgium/first-ever-dma-non-compliance-fines-%E2%80%93-another-step-in-big-tech-scrutiny",
+    "srcLabel": "Bird & Bird"
+  },
+  {
+    "co": "Google",
+    "year": 2025,
+    "amount": 325,
+    "type": "DPA",
+    "label": "France CNIL — Gmail ads without consent; cookies at account creation (one decision)",
+    "status": "Appeal status not verified",
+    "src": "https://www.cnil.fr/en/cookies-and-advertisements-inserted-between-emails-google-fined-325-million-euros-cnil",
+    "srcLabel": "CNIL"
+  },
+  {
+    "co": "Google",
+    "year": 2025,
+    "amount": 2950,
+    "type": "EC",
+    "label": "Commission — adtech self-preferencing (AT.40670)",
+    "status": "Under appeal",
+    "src": "https://ec.europa.eu/commission/presscorner/detail/en/ip_25_1992",
+    "srcLabel": "Commission IP/25/1992"
+  },
+  {
+    "co": "Google",
+    "year": 2026,
+    "amount": 460,
+    "type": "EC",
+    "label": "Commission — DMA self-preferencing in Google Search",
+    "status": "Under appeal",
+    "src": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1670/IP_26_1670_EN.pdf",
+    "srcLabel": "Commission IP/26/1670"
+  },
+  {
+    "co": "Google",
+    "year": 2026,
+    "amount": 430,
+    "type": "EC",
+    "label": "Commission — DMA anti-steering on Google Play",
+    "status": "Under appeal",
+    "src": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_1670/IP_26_1670_EN.pdf",
+    "srcLabel": "Commission IP/26/1670"
+  },
+  {
+    "co": "Google",
+    "year": 2026,
+    "amount": 403,
+    "type": "DPA",
+    "label": "Ireland DPC — location data processing",
+    "status": "Challenged in Irish High Court",
+    "src": "https://www.dataprotection.ie/en/news-media/latest-news/data-protection-commission-fines-google-eu403-million-following-inquiry-googles-processing-location",
+    "srcLabel": "Ireland DPC"
+  },
+  {
+    "co": "Meta",
+    "year": 2026,
+    "amount": 805,
+    "type": "DPA",
+    "label": "Italy Garante — Facebook Android gallery access without specific consent",
+    "status": "Not final; Meta to appeal",
+    "src": "https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/10321080",
+    "srcLabel": "Garante"
+  }
+]

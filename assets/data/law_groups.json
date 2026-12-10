@@ -1,0 +1,14 @@
+{
+  "platform": {
+    "title": "Platform-era legislation",
+    "description": "Laws written for the platform economy itself — gatekeeper duties, platform content rules, AI, data sharing, the common charger and product cybersecurity."
+  },
+  "general": {
+    "title": "General framework",
+    "description": "The older framework that applies across the whole economy, platforms included: data protection, competition law, merger control, data governance, network security and copyright. Several predate the platform era entirely — Article 102 is Treaty law, with no Parliament adoption vote at all. One planned law in this group, the ePrivacy Regulation, never reached a vote."
+  },
+  "national": {
+    "title": "National laws that diverge from — or complement — the EU rules",
+    "description": "Member states are not passive recipients of the DMA, Article 102 and the GDPR. Germany built a gatekeeper regime before the DMA existed, France enforces cookies under its own article, Ireland’s establishment rules route most GDPR cases through Dublin, Ireland, and the age at which a child can consent to an online service ranges from 13 to 16 depending on the country."
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "commission": {
+    "name": "European Commission",
+    "snapshot": "The EU&rsquo;s executive &mdash; and the enforcer. From the Berlaymont in Brussels, Belgium, it designates the gatekeepers, runs the DMA and DSA proceedings against the largest platforms, and brings the antitrust, merger and state-aid cases. It also drafts the laws, but cannot pass them alone.",
+    "ariaLabel": "Open the profile: European Commission — its role in platform regulation",
+    "kick": "EU organ · Executive &amp; enforcer",
+    "title": "European Commission — the enforcer",
+    "lead": "The Commission is the EU&rsquo;s executive body, based at the Berlaymont in Brussels, Belgium. In platform regulation it wears three hats: it proposes the laws, it polices the biggest platforms directly, and it acts as the EU&rsquo;s competition authority.",
+    "prose": [
+      "<strong>Enforcing the DMA and DSA.</strong> Under the Digital Markets Act, the Commission designates the gatekeepers &mdash; the six companies above &mdash; and is their sole enforcer: it opens the non-compliance proceedings, adopts the specification decisions, and imposes the fines, up to 10% of worldwide turnover. Under the Digital Services Act it supervises the very large platforms directly, the six companies&rsquo; main services among them, with powers to request information, issue preliminary findings and fine up to 6% of worldwide turnover; smaller platforms answer to national regulators instead.",
+      "<strong>Competition, mergers and state aid.</strong> The Commission is also the EU&rsquo;s antitrust authority under Articles 101 and 102 TFEU &mdash; the Google Shopping, Android and Adtech cases &mdash; it clears or blocks mergers under the Merger Regulation, including fining Facebook &euro;110m for misleading information in the WhatsApp review, and it polices state aid, which produced the &euro;13bn Apple recovery order against Ireland. Its decisions can be challenged before the General Court and the Court of Justice, and several were annulled or reduced there.",
+      "<strong>What it does not do.</strong> The Commission does not fine anyone under the GDPR: day-to-day GDPR enforcement belongs to the national data protection authorities listed below, coordinated by the European Data Protection Board. And it does not make law on its own &mdash; it proposes legislation, but the DMA, DSA, GDPR and AI Act became law only once Parliament and the Council adopted them."
+    ],
+    "facts": [
+      [
+        "Seat",
+        "Berlaymont, Brussels, Belgium"
+      ],
+      [
+        "Role",
+        "EU executive — proposes legislation, enforces EU law"
+      ],
+      [
+        "DMA / DSA",
+        "Sole enforcer against gatekeepers; direct supervisor of very large platforms"
+      ],
+      [
+        "Competition",
+        "Antitrust (Arts. 101/102 TFEU), merger control, state aid"
+      ],
+      [
+        "Accountable to",
+        "European Parliament — which elects its President and approves the College of Commissioners"
+      ]
+    ],
+    "sources": [
+      [
+        "European Commission — role and organisation",
+        "https://commission.europa.eu/about_en"
+      ],
+      [
+        "Commission — DSA supervision: designated VLOPs and VLOSEs",
+        "https://digital-strategy.ec.europa.eu/en/policies/list-designated-vlops-and-vloses"
+      ]
+    ]
+  },
+  "parliament": {
+    "name": "European Parliament",
+    "snapshot": "The EU&rsquo;s directly elected legislature &mdash; and the lawmaker behind every regulation. Based mainly in Brussels, Belgium, with plenary sessions in both Brussels and Strasbourg, France, it co-wrote and voted through the GDPR, DMA, DSA and AI Act. It fines no one: its power is making the rules the Commission then enforces.",
+    "ariaLabel": "Open the profile: European Parliament — its role in platform regulation",
+    "kick": "EU organ · Legislature",
+    "title": "European Parliament — the lawmaker",
+    "lead": "The European Parliament is the EU&rsquo;s only directly elected institution &mdash; 720 MEPs. Its official seat is Strasbourg, France, where it holds 12 monthly plenary sessions a year, but it also holds additional plenary sessions in Brussels, Belgium, where its committees meet and most of its day-to-day work happens; its secretariat is in Luxembourg. It is not an enforcer but the author of the rules: every major law behind the 80 proceedings passed a plenary vote in Strasbourg or Brussels.",
+    "prose": [
+      "<strong>Co-legislator.</strong> Under the ordinary legislative procedure, Parliament amends and adopts legislation jointly with the Council, on proposals from the Commission. The tallies on the Laws &amp; votes page are its plenary votes &mdash; the DMA passed 588 to 11 and the DSA 539 to 54 on 5 July 2022, the GDPR was adopted on 14 April 2016, and the AI Act, Data Act, USB-C common charger and Cyber Resilience Act went through the same route. Its committees &mdash; IMCO for the DMA and DSA, LIBE for the GDPR &mdash; negotiate the text with the Council in trilogues before the final vote.",
+      "<strong>Scrutiny, not enforcement.</strong> Parliament cannot open a case, designate a gatekeeper or impose a fine. Its levers over enforcement are political: it elects the Commission President and approves the College of Commissioners, it questions Commissioners in committee and in plenary &mdash; several entries rest on the Commission&rsquo;s written answers to MEPs&rsquo; questions &mdash; it holds hearings with platform executives, and it decides the EU budget jointly with the Council. It can press the Commission with resolutions, and it can ultimately censure the Commission, though it has never done so.",
+      "<strong>Why it matters here.</strong> The shape of platform regulation &mdash; which companies count as gatekeepers, how high the fines run, what the DSA requires of recommender systems &mdash; was set in Parliament&rsquo;s amendments as much as in the Commission&rsquo;s proposals. When a law bites, the bite was voted on in plenary &mdash; in Strasbourg, France, or Brussels, Belgium."
+    ],
+    "facts": [
+      [
+        "Seats",
+        "Strasbourg, France — official seat, monthly plenaries · Brussels, Belgium — additional plenaries and committees · Luxembourg — secretariat"
+      ],
+      [
+        "Members",
+        "720 MEPs, directly elected"
+      ],
+      [
+        "Role",
+        "Co-legislator with the Council; co-decides the EU budget"
+      ],
+      [
+        "Enforcement powers",
+        "None — no cases, no designations, no fines"
+      ],
+      [
+        "Scrutiny",
+        "Elects the Commission President, approves the College, questions Commissioners"
+      ]
+    ],
+    "sources": [
+      [
+        "European Parliament — powers and organisation",
+        "https://www.europarl.europa.eu/about-parliament/en"
+      ],
+      [
+        "Parliament — DMA and DSA final votes, 5 July 2022",
+        "https://www.europarl.europa.eu/pdfs/news/expert/2022/7/press_release/20220701IPR34364/20220701IPR34364_en.pdf"
+      ]
+    ]
+  },
+  "edpb": {
+    "name": "European Data Protection Board",
+    "snapshot": "The board of the national DPAs themselves. The heads of the authorities sit on it together with the European Data Protection Supervisor. It keeps the GDPR applied consistently across the EU and, when authorities disagree on a cross-border case, settles the dispute with a binding decision.",
+    "ariaLabel": "Open the profile: European Data Protection Board — its role in platform regulation",
+    "kick": "EU organ · GDPR coordination",
+    "title": "European Data Protection Board — the DPAs&rsquo; own board",
+    "lead": "The European Data Protection Board (EDPB) is an independent EU body with legal personality, established by Article 68 of the GDPR and at work since 25 May 2018. It takes no cases from the public and fines no company itself: its members are the enforcers &mdash; the head of one data protection authority from each member state, plus the European Data Protection Supervisor &mdash; with the Commission attending without a vote. Its secretariat is in Brussels, Belgium, provided by the EDPS, and its chair is Anu Talus.",
+    "prose": [
+      "<strong>Consistency.</strong> Under the GDPR&rsquo;s one-stop-shop, a cross-border case is led by a single authority &mdash; for most of the six companies, DPC (Ireland) &mdash; but the outcome has to hold for the whole EU. The Board issues the guidelines, recommendations and opinions that keep 27 authorities reading the same regulation the same way, runs the GDPR&rsquo;s consistency mechanism, and advises the Commission on data-protection legislation.",
+      "<strong>Binding decisions.</strong> When a concerned authority objects to a lead authority&rsquo;s draft decision and the lead authority will not follow the objection, the dispute goes to the Board under Article 65 GDPR, and its ruling binds the final decision. That is how several fines on this tracker reached their final form &mdash; the Board&rsquo;s binding decisions underlie the WhatsApp transparency fine and the &euro;1.2bn Meta data-transfers fine imposed by DPC (Ireland) in May 2023.",
+      "<strong>What it does not do.</strong> The EDPB investigates no company, hears no individual complaint and imposes no fine in its own name. Enforcement stays with the national authorities below, and DMA and DSA enforcement with the Commission; the Board&rsquo;s power runs between authorities, not over platforms."
+    ],
+    "facts": [
+      [
+        "Seat",
+        "Brussels, Belgium — secretariat provided by the EDPS"
+      ],
+      [
+        "Established",
+        "25 May 2018 — Article 68 GDPR; replaced the Article 29 Working Party"
+      ],
+      [
+        "Members",
+        "Heads of the 27 national DPAs + the European Data Protection Supervisor"
+      ],
+      [
+        "Chair",
+        "Anu Talus"
+      ],
+      [
+        "Role",
+        "Consistent GDPR application — guidelines, opinions, binding dispute decisions (Art. 65)"
+      ],
+      [
+        "On this tracker",
+        "Its binding decisions set the final terms of several DPC (Ireland) fines"
+      ]
+    ],
+    "sources": [
+      [
+        "EDPB — EU institutions and bodies profile",
+        "https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies/search-all-eu-institutions-and-bodies/european-data-protection-board-edpb_en?prefLang=uk"
+      ],
+      [
+        "European Commission — what the EDPB is",
+        "https://commission.europa.eu/law/law-topic/data-protection/rules-business-and-organisations/enforcement-and-sanctions/enforcement/what-european-data-protection-board-edpb_en"
+      ]
+    ]
+  }
+}
