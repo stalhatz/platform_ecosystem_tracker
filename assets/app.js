@@ -243,7 +243,7 @@ function card(c){
   const firstYear=years.length?years[0]:'';
   const logo=CO_LOGO[c.co]||'google';
   const fineYear = c.fineYear || '';
-  return `<article class="card" style="--logo:url('assets/logo-${logo}.png')" data-card-idx="${idx}" tabindex="0" role="button" aria-label="Open the full story: ${c.co} — ${c.title}" data-co="${c.co}" data-basis="${c.basis}" data-enforcer="${c.enforcer||''}" data-country="${country}" data-tags="${tags.join('|')}" data-years="${years.join(',')}" data-fineyear="${fineYear}" data-search="${search}">
+  return `<article class="card" style="--logo:url('logo-${logo}.png')" data-card-idx="${idx}" tabindex="0" role="button" aria-label="Open the full story: ${c.co} — ${c.title}" data-co="${c.co}" data-basis="${c.basis}" data-enforcer="${c.enforcer||''}" data-country="${country}" data-tags="${tags.join('|')}" data-years="${years.join(',')}" data-fineyear="${fineYear}" data-search="${search}">
     <div class="card-top"><div class="card-id"><span class="co-badge"><img src="assets/logo-${logo}.png" alt=""></span><div class="company">${c.co}</div></div>${statusPillsHTML(c.status,c.cls)}</div>
     <h3>${c.title}</h3>
     <p class="card-teaser">${c.desc}</p>
@@ -323,7 +323,7 @@ function openCardModal(idx,opts){
   const key=BASIS_KEY[c.basis]||"other";
   const detailText=c.detail||'';
   const lawProse=detailText?enrichHTML(detailText):'';
-  var _modalEl=document.querySelector('.modal'); if(_modalEl) _modalEl.style.setProperty('--modal-logo',"url('assets/logo-"+(CO_LOGO[c.co]||'google')+".png')");
+  var _modalEl=document.querySelector('.modal'); if(_modalEl) _modalEl.style.setProperty('--modal-logo',"url('logo-"+(CO_LOGO[c.co]||'google')+".png')");
   setModalFlag(null);
   document.getElementById('modalBody').innerHTML=
     '<div class="company" style="display:flex;align-items:center;gap:10px"><span class="co-badge"><img src="assets/logo-'+(CO_LOGO[c.co]||'google')+'.png" alt=""></span><span>'+c.co+(c.sub?' &middot; '+c.sub:'')+'</span></div>'+
@@ -731,7 +731,7 @@ function openCompanyModal(key,opts){
   const d=COMPANY_DETAILS[key]; if(!d) return;
   const logo=key;
   const fr=renderFactsWithRefs(d.facts);
-  var _modalEl=document.querySelector('.modal'); if(_modalEl) _modalEl.style.setProperty('--modal-logo',"url('assets/logo-"+logo+".png')");
+  var _modalEl=document.querySelector('.modal'); if(_modalEl) _modalEl.style.setProperty('--modal-logo',"url('logo-"+logo+".png')");
   setModalFlag(null);
   document.getElementById('modalBody').innerHTML=
     '<div class="company" style="display:flex;align-items:center;gap:10px"><span class="co-badge"><img src="assets/logo-'+logo+'.png" alt=""></span><span>'+fmtDatesHTML(d.kick)+'</span></div>'+
@@ -1172,7 +1172,7 @@ function renderCompanies(){
     const d=COMPANY_DETAILS[key]; if(!d||!d.snapshot) return;
     const art=document.createElement('article');
     art.className='snap'; art.setAttribute('data-company',key); art.tabIndex=0; art.setAttribute('role','button'); art.setAttribute('aria-label',d.ariaLabel||'');
-    art.style.setProperty('--logo',"url('assets/logo-"+key+".png')");
+    art.style.setProperty('--logo',"url('logo-"+key+".png')");
     if(d.dashed) art.style.borderStyle='dashed';
     art.innerHTML='<span class="co-badge co-badge-lg"><img src="assets/logo-'+key+'.png" alt=""></span><div class="snap-body"><h3>'+d.name+'</h3><p>'+d.snapshot+'</p><p class="snap-foot"><span class="read-more">Company profile &rarr;</span></p></div>';
     grid.appendChild(art);
