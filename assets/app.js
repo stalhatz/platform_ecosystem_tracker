@@ -72,7 +72,10 @@ function fillDerivedStats(){
    country and detail (the case-specific modal prose).
    ========================================================================== */
 let CASES;
-const STATUS_TAG={"s-live":"ongoing","s-decided":"decided","s-closed":"closed / final","s-monitor":"monitoring","s-none":"no formal proceedings"};
+/* Stage -> status colour class. The Stage value on each case (c.stage) is
+   the source of truth for its first pill and its status tag; Investigating
+   and Preliminary share the live colour, the other stages map one-to-one. */
+const STATUS_TAG={"Investigating":"s-live","Preliminary":"s-live","Decided":"s-decided","Monitoring":"s-monitor","Closed":"s-closed","No proceeding":"s-none"};
 /* ---------- Dates (A) & law references (C) ---------- */
 const MONTH_NUM={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
 const MONTH_RE="(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)";
@@ -140,7 +143,7 @@ function enrichHTML(s){ return linkifyLawHTML(fmtDatesHTML(s)); }
    parsed the dates and authority strings on the fly. That guessing is now
    a one-off migration, already run: its output is baked below as data.
 
-   TAGS      — the 37 normalised tags (the old TAG_CANON merge of
+   TAGS      — the 42 normalised tags (the old TAG_CANON merge of
                'Merger' / 'merger' into the single tag 'merger' is baked
                in: there is one 'merger' row, kind 'basis / topic').
    CASE_TAGS — case_tags join table: 'Company|Title' -> the case's tags,
@@ -169,11 +172,16 @@ const TAGS=[
  {name:"Meta",kind:"company"},
  {name:"Microsoft",kind:"company"},
  {name:"NVIDIA",kind:"company"},
- {name:"closed / final",kind:"status"},
- {name:"decided",kind:"status"},
- {name:"monitoring",kind:"status"},
- {name:"no formal proceedings",kind:"status"},
- {name:"ongoing",kind:"status"},
+ {name:"Investigating",kind:"status"},
+ {name:"Preliminary",kind:"status"},
+ {name:"Decided",kind:"status"},
+ {name:"Monitoring",kind:"status"},
+ {name:"Closed",kind:"status"},
+ {name:"No proceeding",kind:"status"},
+ {name:"Under appeal",kind:"status"},
+ {name:"Upheld",kind:"status"},
+ {name:"Annulled",kind:"status"},
+ {name:"Final",kind:"status"},
  {name:"advertising",kind:"topic"},
  {name:"AI",kind:"topic"},
  {name:"cloud",kind:"topic"},
@@ -218,18 +226,26 @@ function yearsFor(c){
   return c.year?[c.year]:[];
 }
 const CO_LOGO={Google:"google",Apple:"apple",Meta:"meta",Amazon:"amazon",Microsoft:"microsoft",NVIDIA:"nvidia"};
-/* Split a compound status ("Ongoing — investigatory steps only") into two
-   pills: the main state in the status colour, the qualifier as a quieter
-   second pill. The full status text is kept as the group's accessible name,
-   and the modal's prose / facts rows still use the full unsplit string. */
-function statusPillsHTML(status,cls){
-  const s=String(status||'');
-  const m=s.match(/^(.*?)\s*(?:—|;)\s*(.+)$/);
-  if(m && m[1] && m[2]){
-    const subLong=m[2].length>28?' status-long':'';
-    return '<span class="status-group" role="img" aria-label="'+s.replace(/"/g,'&quot;')+'"><span class="status '+(cls||'')+'" aria-hidden="true">'+m[1]+'</span><span class="status status-sub'+subLong+'" aria-hidden="true">'+m[2]+'</span></span>';
+/* Two pills at most, in hierarchy: the case's Stage (c.stage, always
+   present) in the status colour, then — only when the case has one — its
+   Outcome (c.outcome) as a quieter second pill. No price, fine amount or
+   court name ever appears in a pill: those stay in the modal's facts and
+   prose. The full status text (c.status) is kept as the group's accessible
+   name, and the modal's Status facts row still uses the full unsplit
+   string. */
+function statusPillsHTML(c){
+  if(!c || typeof c!=='object'){
+    /* Legacy string call: render it as a single pill, never split it. */
+    const s=String(c||'');
+    return '<span class="status-group"><span class="status'+(s.length>28?' status-long':'')+'">'+s+'</span></span>';
   }
-  return '<span class="status-group"><span class="status '+(cls||'')+(s.length>28?' status-long':'')+'">'+s+'</span></span>';
+  const full=String(c.status||'');
+  const stage=String(c.stage||'');
+  const outcome=c.outcome?String(c.outcome):'';
+  const cls=c.cls||'';
+  let h='<span class="status-group" role="img" aria-label="'+full.replace(/"/g,'&quot;')+'"><span class="status '+cls+'" aria-hidden="true">'+stage+'</span>';
+  if(outcome) h+='<span class="status status-sub" aria-hidden="true">'+outcome+'</span>';
+  return h+'</span>';
 }
 const CARD_REGISTRY=[];
 function countryFor(c){
@@ -244,7 +260,7 @@ function card(c){
   const logo=CO_LOGO[c.co]||'google';
   const fineYear = c.fineYear || '';
   return `<article class="card" style="--logo:url('logo-${logo}.png')" data-card-idx="${idx}" tabindex="0" role="button" aria-label="Open the full story: ${c.co} — ${c.title}" data-co="${c.co}" data-basis="${c.basis}" data-enforcer="${c.enforcer||''}" data-country="${country}" data-tags="${tags.join('|')}" data-years="${years.join(',')}" data-fineyear="${fineYear}" data-search="${search}">
-    <div class="card-top"><div class="card-id"><span class="co-badge"><img src="assets/logo-${logo}.png" alt=""></span><div class="company">${c.co}</div></div>${statusPillsHTML(c.status,c.cls)}</div>
+    <div class="card-top"><div class="card-id"><span class="co-badge"><img src="assets/logo-${logo}.png" alt=""></span><div class="company">${c.co}</div></div>${statusPillsHTML(c)}</div>
     <h3>${c.title}</h3>
     <p class="card-teaser">${c.desc}</p>
     <div class="card-foot"><span class="basis-line">${c.basis}${firstYear?' &middot; '+firstYear:''}</span><span class="read-more">Read the case &rarr;</span></div>
@@ -327,7 +343,7 @@ function openCardModal(idx,opts){
   setModalFlag(null);
   document.getElementById('modalBody').innerHTML=
     '<div class="company" style="display:flex;align-items:center;gap:10px"><span class="co-badge"><img src="assets/logo-'+(CO_LOGO[c.co]||'google')+'.png" alt=""></span><span>'+c.co+(c.sub?' &middot; '+c.sub:'')+'</span></div>'+
-    '<div style="margin-top:8px">'+statusPillsHTML(c.status,c.cls)+'</div>'+
+    '<div style="margin-top:8px">'+statusPillsHTML(c)+'</div>'+
     '<h3 id="modalTitle">'+enrichHTML(c.title)+'</h3>'+
     '<p class="modal-lead">'+enrichHTML(ensurePeriod(c.desc))+'<sup class="ref-mark">1</sup></p>'+
     (lawProse?'<p class="modal-prose">'+lawProse+'</p>':'')+

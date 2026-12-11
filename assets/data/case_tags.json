@@ -2,26 +2,30 @@
   "Google|Search self-preferencing": [
     "DMA",
     "Google",
-    "decided",
+    "Decided",
+    "Under appeal",
     "self-preferencing"
   ],
   "Google|Google Play steering": [
     "DMA",
     "Google",
-    "decided",
+    "Decided",
+    "Under appeal",
     "steering"
   ],
   "Google|Android AI assistants — specification": [
     "DMA",
     "Google",
-    "monitoring",
+    "Decided",
+    "Under appeal",
     "specification",
     "AI"
   ],
   "Google|Search-data sharing — specification": [
     "DMA",
     "Google",
-    "monitoring",
+    "Decided",
+    "Under appeal",
     "specification",
     "AI",
     "data sharing"
@@ -29,98 +33,107 @@
   "Google|Publishers — site reputation abuse / FRAND": [
     "DMA",
     "Google",
-    "ongoing"
+    "Investigating"
   ],
   "Google|Adtech self-preferencing": [
     "Antitrust",
     "Google",
-    "monitoring",
+    "Decided",
     "self-preferencing",
     "advertising"
   ],
   "Google|Use of publishers' + YouTube content for AI": [
     "Antitrust",
     "Google",
-    "ongoing",
+    "Investigating",
     "AI"
   ],
   "Google|Android": [
     "Antitrust",
     "Google",
-    "closed / final"
+    "Closed",
+    "Final"
   ],
   "Google|Google Shopping self-preferencing": [
     "Antitrust",
     "Google",
-    "closed / final",
+    "Closed",
+    "Final",
     "self-preferencing"
   ],
   "Google|AdSense for Search": [
     "Antitrust",
     "Google",
-    "closed / final",
+    "Closed",
+    "Annulled",
     "advertising"
   ],
   "Google|DSA — nudification apps": [
     "DSA",
     "Google",
-    "no formal proceedings",
+    "No proceeding",
     "minors",
     "AI"
   ],
   "Apple|App Store steering": [
     "DMA",
     "Apple",
-    "decided",
+    "Decided",
+    "Under appeal",
     "steering"
   ],
   "Apple|Alternative app distribution": [
     "DMA",
     "Apple",
-    "ongoing"
+    "Preliminary"
   ],
   "Apple|iOS / iPadOS interoperability — specifications": [
     "DMA",
     "Apple",
-    "decided",
+    "Decided",
+    "Under appeal",
     "interoperability",
     "specification"
   ],
   "Apple|Music streaming anti-steering": [
     "Antitrust",
     "Apple",
-    "decided",
+    "Decided",
+    "Under appeal",
     "steering"
   ],
   "Apple|User-choice obligations": [
     "DMA",
     "Apple",
-    "closed / final"
+    "Closed",
+    "Final"
   ],
   "Apple|Gatekeeper designation (App Store, iOS)": [
     "DMA",
     "Apple",
-    "closed / final",
+    "Closed",
+    "Upheld",
     "gatekeeper designation"
   ],
   "Apple|DSA — nudification apps": [
     "DSA",
     "Apple",
-    "no formal proceedings",
+    "No proceeding",
     "minors",
     "AI"
   ],
   "Meta|“Consent or pay”": [
     "DMA",
     "Meta",
-    "decided",
+    "Decided",
+    "Under appeal",
     "advertising",
     "consent"
   ],
   "Meta|DSA — elections, advertising & data access": [
     "DSA",
     "Meta",
-    "ongoing",
+    "Investigating",
     "advertising",
     "data access",
     "elections / scams"
@@ -128,85 +141,88 @@
   "Meta|DSA — protection of minors": [
     "DSA",
     "Meta",
-    "ongoing",
+    "Preliminary",
     "minors"
   ],
   "Meta|DSA — nudification apps": [
     "DSA",
     "Meta",
-    "no formal proceedings",
+    "No proceeding",
     "minors",
     "AI"
   ],
   "Meta|WhatsApp — rival AI assistants": [
     "Antitrust",
     "Meta",
-    "ongoing",
+    "Investigating",
     "AI"
   ],
   "Meta|Marketplace tying / unfair terms": [
     "Antitrust",
     "Meta",
-    "decided",
+    "Decided",
+    "Under appeal",
     "advertising",
     "tying / bundling"
   ],
   "Meta|WhatsApp merger — misleading information": [
     "merger",
     "Meta",
-    "closed / final"
+    "Closed",
+    "Final"
   ],
   "Amazon|Marketplace self-preferencing / ranking": [
     "DMA",
     "Amazon",
-    "ongoing",
+    "Investigating",
     "self-preferencing"
   ],
   "Amazon|Pricing practices": [
     "DMA",
     "Amazon",
-    "ongoing"
+    "Investigating"
   ],
   "Amazon|AWS — cloud gatekeeper designation": [
     "DMA",
     "Amazon",
-    "ongoing",
+    "Preliminary",
     "gatekeeper designation",
     "cloud"
   ],
   "Amazon|Marketplace / Buy Box — seller data, Prime": [
     "Antitrust",
     "Amazon",
-    "monitoring"
+    "Monitoring"
   ],
   "Amazon|DSA — Amazon Store (VLOP)": [
     "DSA",
     "Amazon",
-    "no formal proceedings"
+    "No proceeding"
   ],
   "Microsoft|Azure — cloud gatekeeper designation": [
     "DMA",
     "Microsoft",
-    "ongoing",
+    "Preliminary",
     "gatekeeper designation",
     "cloud"
   ],
   "Microsoft|Teams tying": [
     "Antitrust",
     "Microsoft",
-    "closed / final",
+    "Closed",
+    "Final",
     "interoperability",
     "tying / bundling"
   ],
   "Microsoft|DSA — Bing (VLOSE), LinkedIn (VLOP)": [
     "DSA",
     "Microsoft",
-    "no formal proceedings"
+    "No proceeding"
   ],
   "Microsoft|DMA — gatekeeper services": [
     "DMA",
     "Microsoft",
-    "no formal proceedings",
+    "No proceeding",
     "gatekeeper designation",
     "dark patterns",
     "consent"
@@ -214,106 +230,116 @@
   "Microsoft|Interoperability — non-compliance penalty": [
     "Antitrust",
     "Microsoft",
-    "closed / final",
+    "Closed",
+    "Final",
     "interoperability"
   ],
   "Microsoft|Browser-choice commitments breach": [
     "Antitrust",
     "Microsoft",
-    "closed / final"
+    "Closed",
+    "Final"
   ],
   "NVIDIA|Run:ai merger — referral challenge": [
     "merger",
     "NVIDIA",
-    "ongoing",
+    "Decided",
+    "Under appeal",
     "AI"
   ],
   "NVIDIA|Hugging Face acquisition": [
     "merger",
     "NVIDIA",
-    "no formal proceedings",
+    "No proceeding",
     "steering",
     "AI"
   ],
   "NVIDIA|GPUs / CUDA — alleged dominance": [
     "Antitrust",
     "NVIDIA",
-    "no formal proceedings",
+    "No proceeding",
     "location data",
     "tying / bundling"
   ],
   "NVIDIA|France: GPU / CUDA probe": [
     "Antitrust",
     "NVIDIA",
-    "ongoing",
+    "Investigating",
     "AI",
     "cloud"
   ],
   "Google|Location data (Web & App Activity, Location History)": [
     "GDPR",
     "Google",
-    "decided",
+    "Decided",
+    "Under appeal",
     "location data"
   ],
   "Google|PaLM 2 — DPIA inquiry": [
     "GDPR",
     "Google",
-    "ongoing",
+    "Investigating",
     "AI"
   ],
   "Google|Real-time bidding / adtech": [
     "GDPR",
     "Google",
-    "ongoing",
+    "Investigating",
     "advertising"
   ],
   "Meta|Right of access — “hive” warehouse": [
     "GDPR",
     "Meta",
-    "ongoing",
+    "Investigating",
     "data access",
     "employee monitoring"
   ],
   "Meta|AI training on public posts + Meta AI": [
     "GDPR",
     "Meta",
-    "monitoring",
+    "Monitoring",
     "AI"
   ],
   "Microsoft|LinkedIn — behavioural advertising": [
     "GDPR",
     "Microsoft",
-    "decided",
+    "Decided",
+    "Under appeal",
     "advertising"
   ],
   "Meta|Sensitive data for advertising without consent": [
     "Other",
     "Meta",
-    "closed / final",
+    "Closed",
+    "Final",
     "advertising",
     "consent"
   ],
   "Google|Transparency / personalised ads — first big GDPR fine": [
     "GDPR",
     "Google",
-    "closed / final",
+    "Closed",
+    "Upheld",
     "advertising",
     "consent"
   ],
   "Meta|Cambridge Analytica": [
     "GDPR",
     "Meta",
-    "closed / final"
+    "Closed",
+    "Final"
   ],
   "Google|Right to be forgotten — delisting notices": [
     "GDPR",
     "Google",
-    "closed / final"
+    "Closed",
+    "Final"
   ],
   "Google|Advertising cookies without consent": [
     "ePrivacy",
     "Google",
-    "closed / final",
+    "Closed",
+    "Upheld",
     "advertising",
     "cookies",
     "consent"
@@ -321,7 +347,8 @@
   "Amazon|Advertising cookies without consent": [
     "ePrivacy",
     "Amazon",
-    "closed / final",
+    "Closed",
+    "Final",
     "advertising",
     "cookies",
     "consent"
@@ -329,45 +356,50 @@
   "Meta|WhatsApp — transparency": [
     "GDPR",
     "Meta",
-    "decided"
+    "Decided",
+    "Under appeal"
   ],
   "Google|Refusing cookies harder than accepting": [
     "ePrivacy",
     "Google",
-    "decided",
+    "Decided",
     "cookies"
   ],
   "Meta|Refusing cookies harder than accepting": [
     "ePrivacy",
     "Meta",
-    "decided",
+    "Decided",
     "cookies"
   ],
   "Meta|Twelve data breaches — security & accountability": [
     "GDPR",
     "Meta",
-    "closed / final"
+    "Closed",
+    "Final"
   ],
   "Meta|Instagram — children's data public by default": [
     "GDPR",
     "Meta",
-    "decided",
+    "Decided",
+    "Under appeal",
     "minors"
   ],
   "Meta|Facebook — data scraping": [
     "GDPR",
     "Meta",
-    "decided"
+    "Decided",
+    "Under appeal"
   ],
   "Google|Erasure requests forwarded to Lumen": [
     "GDPR",
     "Google",
-    "decided"
+    "Decided",
+    "Under appeal"
   ],
   "Microsoft|Bing — cookies without consent": [
     "ePrivacy",
     "Microsoft",
-    "decided",
+    "Decided",
     "advertising",
     "cookies",
     "consent"
@@ -375,53 +407,61 @@
   "Apple|App Store — ad identifiers without consent": [
     "ePrivacy",
     "Apple",
-    "decided",
+    "Decided",
+    "Under appeal",
     "advertising",
     "consent"
   ],
   "Meta|Facebook — no valid legal basis for behavioural ads": [
     "GDPR",
     "Meta",
-    "decided",
+    "Decided",
+    "Under appeal",
     "advertising"
   ],
   "Meta|Instagram — no valid legal basis for behavioural ads": [
     "GDPR",
     "Meta",
-    "decided",
+    "Decided",
+    "Under appeal",
     "advertising"
   ],
   "Meta|WhatsApp — legal basis / transparency": [
     "GDPR",
     "Meta",
-    "decided"
+    "Decided",
+    "Under appeal"
   ],
   "Meta|EU–US data transfers (Schrems II)": [
     "GDPR",
     "Meta",
-    "decided",
+    "Decided",
+    "Under appeal",
     "data transfers"
   ],
   "Amazon|Excessive employee monitoring — Amazon France Logistique": [
     "GDPR",
     "Amazon",
-    "closed / final",
+    "Closed",
+    "Final",
     "employee monitoring"
   ],
   "Meta|Plaintext storage of user passwords": [
     "GDPR",
     "Meta",
-    "decided"
+    "Decided",
+    "Under appeal"
   ],
   "Meta|“View As” breach": [
     "GDPR",
     "Meta",
-    "decided"
+    "Decided",
+    "Under appeal"
   ],
   "Google|Gmail ads as emails + cookies / dark patterns": [
     "ePrivacy",
     "Google",
-    "monitoring",
+    "Decided",
     "advertising",
     "cookies",
     "dark patterns",
@@ -430,65 +470,69 @@
   "Apple|Siri recordings — criminal investigation": [
     "Other",
     "Apple",
-    "ongoing"
+    "Investigating"
   ],
   "Meta|Facebook “Get camera roll suggestions” — gallery access": [
     "ePrivacy",
     "Meta",
-    "decided",
+    "Decided",
+    "Under appeal",
     "AI",
     "consent"
   ],
   "Amazon|Warehouse employee monitoring (Passo Corese)": [
     "GDPR",
     "Amazon",
-    "decided",
+    "Decided",
     "employee monitoring"
   ],
   "Amazon|Behavioural advertising": [
     "GDPR",
     "Amazon",
-    "monitoring",
+    "Decided",
+    "Annulled",
     "advertising",
     "consent"
   ],
   "Microsoft|Teams job interviews — US transfers (SCCs / TIA)": [
     "GDPR",
     "Microsoft",
-    "monitoring",
+    "Decided",
     "data transfers"
   ],
   "Meta|Ray-Ban Meta smart glasses": [
     "Other",
     "Meta",
-    "no formal proceedings",
+    "No proceeding",
     "AI"
   ],
   "Amazon|Amazon Flex — criminal-record certificates": [
     "GDPR",
     "Amazon",
-    "closed / final"
+    "Decided",
+    "Annulled"
   ],
   "Meta|Behavioural ads — publishers' claim": [
     "Other",
     "Meta",
-    "decided",
+    "Decided",
     "advertising",
     "consent"
   ],
   "Apple|Data-subject rights complaint (noyb C017)": [
     "GDPR",
     "Apple",
-    "ongoing"
+    "Investigating"
   ],
   "Microsoft|Data-subject rights complaint (noyb C104)": [
     "GDPR",
     "Microsoft",
-    "ongoing"
+    "Investigating"
   ],
   "Amazon|Price-control mechanisms — competition, not DPA": [
     "Other",
     "Amazon",
-    "decided"
+    "Decided",
+    "Under appeal"
   ]
 }
