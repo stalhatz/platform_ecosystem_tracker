@@ -551,6 +551,55 @@ window.__tracker={
   setCompany(co){ this.jumpCompany(co); },
   setCountry(country){ coverageCountry=(coverageCountry===country?null:country); apply(); if(coverageCountry) scrollToCards(); }
 };
+/* Scroll behaviour for a view change: smooth normally, instant when the
+   reader prefers reduced motion. Every route into a view — navbar links,
+   the brand, footer Explore / About links, the chart "About" links, and
+   Back / Forward (popstate) — goes through showView(), so the scroll and
+   focus handling lives there alone (callers that do their own scrolling,
+   like scrollToCards() and goToLaw(), pass noScroll and reuse the same
+   helpers).
+
+   The view-change auto-scroll applies only at viewport widths of 1024px
+   or narrower, where the hero can fill the screen and hide the fact that
+   the view changed underneath it. Above 1024px a view change leaves the
+   scroll position exactly where it is — Overview included. The width
+   breakpoint is the whole rule; there is deliberately no check of whether
+   the new view's heading is already on screen. Chart jumps to Cases are
+   not view-change auto-scrolls: scrollToCards() passes noScroll and does
+   its own scrolling at every width. */
+function viewScrollBehavior(){
+  return (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth';
+}
+function viewChangeAutoScrollApplies(){
+  return !!(window.matchMedia && window.matchMedia('(max-width: 1024px)').matches);
+}
+/* Move the viewport to the start of a view. Overview is the landing view:
+   the very top of the page, hero visible. Every other view scrolls to the
+   top of its panel: the panel carries scroll-margin-top in styles.css
+   (92px, sized to clear the fixed navbar), so scrollIntoView lands the
+   panel's heading just below the navbar — never the hero, which sits
+   above every panel and used to be all a phone screen showed after a
+   view change, because the old code scrolled to the window top. */
+function scrollToViewStart(name){
+  const behavior=viewScrollBehavior();
+  if(name==='overview'){ window.scrollTo({top:0,behavior:behavior}); return; }
+  const panel=document.getElementById('view-'+name);
+  if(panel) panel.scrollIntoView({behavior:behavior,block:'start'});
+  else window.scrollTo({top:0,behavior:behavior});
+}
+/* Move keyboard focus to the view's heading, so keyboard and screen-reader
+   users land on the new view too. preventScroll is essential: focusing
+   must not start a second scroll that fights the one above. The heading
+   is a programmatic focus target only (tabindex -1, set here on first
+   use); styles.css suppresses its focus outline. */
+function focusViewHeading(name){
+  const panel=document.getElementById('view-'+name);
+  if(!panel) return;
+  const heading=panel.querySelector('h2');
+  if(!heading) return;
+  if(!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex','-1');
+  heading.focus({preventScroll:true});
+}
 function showView(name,opts){
   opts=opts||{};
   const changed=name!==currentView;
@@ -570,7 +619,15 @@ function showView(name,opts){
     if(opts.replace) _replaceState({view:name});
     else if(changed) _pushState({view:name});
   }
-  if(!opts.noScroll) window.scrollTo({top:0,behavior:'smooth'});
+  if(!opts.noScroll){
+    /* Auto-scroll only at or below the 1024px breakpoint (see
+       viewChangeAutoScrollApplies above); wider viewports keep their
+       scroll position. Focus moves to the new view's heading at every
+       width — preventScroll in focusViewHeading() means it never causes
+       a scroll by itself. */
+    if(viewChangeAutoScrollApplies()) scrollToViewStart(name);
+    focusViewHeading(name);
+  }
 }
 window.__showView=showView;
 window.addEventListener('popstate',function(e){
@@ -674,15 +731,22 @@ document.addEventListener('keydown',function(e){
   document.querySelectorAll('[data-about-link]').forEach(function(b){ b.addEventListener('click',function(){ showView('about'); }); });
 })();
 function scrollToCards(){
-  /* noScroll:true is essential: showView() otherwise starts its own smooth
-     scroll to the top, and the scrollIntoView below then starts a second
-     smooth scroll back down 60ms later — the two compete and the page
-     visibly scrolls up then down (back-and-forth). With noScroll there is
-     exactly one motion: straight to the results bar. */
+  /* noScroll:true is essential: showView() otherwise starts its own scroll
+     to the Cases panel, and the scrollIntoView below then starts a second
+     scroll — the two compete and the page visibly scrolls up then down
+     (back-and-forth). With noScroll there is exactly one motion: straight
+     to the results bar, which sits at the top of the Cases panel under
+     its heading and the filters, so a chart jump lands on the Cases view
+     with the applied filter's result count in view. The motion follows
+     the same reduced-motion rule as every other view change, and focus
+     still moves to the Cases heading (preventScroll, so it does not
+     disturb the scroll). */
   showView('cases',{noScroll:true});
+  focusViewHeading('cases');
+  const behavior=viewScrollBehavior();
   const target=document.getElementById('resultsBar');
-  if(target) requestAnimationFrame(()=>requestAnimationFrame(()=>target.scrollIntoView({behavior:'smooth',block:'start'})));
-  else window.scrollTo({top:0,behavior:'smooth'});
+  if(target) requestAnimationFrame(()=>requestAnimationFrame(()=>target.scrollIntoView({behavior:behavior,block:'start'})));
+  else scrollToViewStart('cases');
 }
 /* Move the (non-sticky) filter bar into the Cases page */
 (function(){ const slot=document.getElementById('controlsSlot'); const ctl=document.querySelector('.controls'); if(slot&&ctl) slot.appendChild(ctl); })();

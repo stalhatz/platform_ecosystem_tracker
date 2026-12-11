@@ -453,6 +453,11 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 }
 .view-panel{padding-bottom:8px}
 .view-panel[hidden]{display:none!important}
+/* View headings are programmatic focus targets on a view change (app.js
+   sets tabindex="-1" and focuses with preventScroll): the focus moves
+   the keyboard / screen-reader position to the new view, it is not an
+   interactive control, so it carries no visible outline. */
+.view-panel h2[tabindex="-1"]:focus{outline:none}
 /* The bottom margin was 4px, which squeezed the heading against the content
    below it (the mode switch / intro text) and made the strip look cut off;
    18px gives the heading clear air underneath on every view. */
