@@ -7,13 +7,15 @@
    IN THE NEWS — EDIT THIS LIST TO ADD OR REPLACE A CARD
    --------------------------------------------------------------------------
    The "In the news" section on the Overview page (above "At a glance") is
-   rendered from this one list — nothing else needs to change. Each entry
-   is one card, with exactly six fields:
+   rendered from this one list — nothing else needs to change. Keep every
+   item ever added in the list; renderNews() shows only the three most
+   recent, newest first. Each entry is one card, with exactly seven fields:
 
      title   — the article headline, as published
      summary — two sentences under the title, in plain language
      source  — the publisher's name (reputable, English-language only)
      date    — publication date, written out, e.g. "8 December 2026"
+     dateISO — the same date as "2026-12-08", for sorting newest first
      url     — the full article URL (copied verbatim, never shortened)
      image   — a LOCAL file in assets/, e.g. "assets/news-example.jpg"
 
@@ -1313,7 +1315,18 @@ function renderNews(){
   const grid=document.getElementById('newsGrid');
   if(!grid) return;
   grid.textContent='';
-  NEWS_ITEMS.forEach(function(item){
+  /* Only the three most recent items are shown, newest first; older items
+     stay in news.json unrendered. Ties on date go to the item added later
+     in the list, so a newly appended item leads its day. */
+  const recent=NEWS_ITEMS
+    .map(function(item,index){ return {item:item,index:index}; })
+    .sort(function(a,b){
+      if(a.item.dateISO!==b.item.dateISO) return a.item.dateISO<b.item.dateISO?1:-1;
+      return b.index-a.index;
+    })
+    .slice(0,3)
+    .map(function(entry){ return entry.item; });
+  recent.forEach(function(item){
     const a=document.createElement('a');
     a.className='news-card';
     a.href=item.url;

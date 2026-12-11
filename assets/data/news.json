@@ -4,6 +4,7 @@
     "summary": "The Commission is changing how it reviews mergers and acquisitions involving large companies. The aim is to let European firms grow into global champions, while still checking deals that could entrench dominance.",
     "source": "Le Monde in English",
     "date": "8 December 2026",
+    "dateISO": "2026-12-08",
     "url": "https://www.lemonde.fr/en/economy/article/2026/12/08/european-commission-changes-merger-and-acquisition-rules-to-foster-global-champions_6798081_19.html",
     "image": "assets/news-lemonde-merger.jpg"
   },
@@ -12,6 +13,7 @@
     "summary": "The EU ban on AI apps that create non-consensual intimate images has started to apply. Platforms and app stores are being asked how such apps are made available and what measures stop them being downloaded.",
     "source": "European Commission",
     "date": "2 December 2026",
+    "dateISO": "2026-12-02",
     "url": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
     "image": "assets/news-ec-nudification.jpg"
   },
@@ -20,7 +22,17 @@
     "summary": "The Commission has preliminarily found that Meta did not do enough to protect Facebook and Instagram users from scam advertisements under the Digital Services Act. Meta can now reply before the Commission takes a final decision.",
     "source": "European Commission",
     "date": "3 December 2026",
+    "dateISO": "2026-12-03",
     "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2670",
     "image": "assets/news-ec-meta-scam-ads.jpg"
+  },
+  {
+    "title": "EU names AWS and Azure as DMA cloud gatekeepers in six-month push",
+    "summary": "The Commission has designated AWS and Azure as the first cloud gatekeepers under the Digital Markets Act, giving both six months to comply. Amazon says it will appeal, while Microsoft criticises the omission of Google Cloud.",
+    "source": "Computer Weekly",
+    "date": "8 December 2026",
+    "dateISO": "2026-12-08",
+    "url": "https://www.computerweekly.com/news/366655687/EU-names-AWS-and-Azure-as-DMA-cloud-gatekeepers-in-six-month-push",
+    "image": "assets/news-computerweekly-cloud-gatekeepers.jpg"
   }
 ]
