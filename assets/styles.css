@@ -287,9 +287,9 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .active-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
 .filter-chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--inv-bg);color:var(--inv-fg)}
 .filter-chip button{border:0;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0;line-height:1}
-.laws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:860px){.laws-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.laws-grid{grid-template-columns:1fr}}
+.laws-grid,.practices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.laws-grid,.practices-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.laws-grid,.practices-grid{grid-template-columns:1fr}}
 .law-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
 .law-card h3{margin:0 0 4px;font-size:16px}
 .law-card p{margin:0 0 8px;font-size:13.5px;color:var(--muted);line-height:1.55}
@@ -377,6 +377,21 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .law-card>.law-flag{position:absolute;z-index:0;top:0;right:0;width:64%;height:100%;opacity:.13;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 58%);mask-image:linear-gradient(90deg,transparent 0%,#000 58%)}
 .law-flag svg{display:block;width:100%;height:100%}
 @media(prefers-color-scheme:dark){.law-card>.law-flag{opacity:.16}}
+/* Practice cards use the lean entity/law-card form without a badge column:
+   title and teaser first, the family / DMA line pinned above the foot, and
+   the full account in the modal. The body stretches to the equal-height
+   grid row so the meta line and foot align across a row. */
+.practice-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
+.practice-card-body{flex:1 1 auto;min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:8px}
+.practice-card h3{margin:0;font-size:16px;line-height:1.3}
+.practice-card .practice-teaser{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
+.practice-card .practice-meta{margin:auto 0 0;font-size:13px;font-weight:700;color:var(--ink);line-height:1.45}
+.practice-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
+.practice-filter{white-space:nowrap}
+.practice-card:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
+.practice-card:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
+.practice-card:hover .read-more{text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.practice-card{transition:none}}
 .laws-subhead{font-family:"Newsreader",serif;font-size:25px;line-height:1.1;margin:32px 0 4px;letter-spacing:-.01em}
 .laws-subhead+p{color:var(--muted);margin:0 0 14px;max-width:74ch;font-size:14.5px;line-height:1.6}
 @media(prefers-reduced-motion:reduce){.law-card{transition:none}}
@@ -549,6 +564,16 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
 .note-frame h3{margin:0 0 8px;font-size:16px}
 .note-frame p{margin:0;font-size:14px;color:var(--muted);line-height:1.65}
 .note-frame p strong{color:var(--ink)}
+.about-prose ul{margin:0 0 16px;padding-left:22px;color:var(--muted);font-size:15px;line-height:1.7}
+.about-prose li+li{margin-top:8px}
+.about-prose li strong{color:var(--ink)}
+/* Practice modal: family kicker, and under the facts the tracker cases as
+   the same "Show N cases" filter button the practice card carries — it
+   sets the practice tag filter and switches to the Cases view, rather
+   than linking into individual case modals. */
+.practice-kick{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.practice-cases{margin-top:18px}
+.practice-cases h4{margin:0 0 8px;font-size:15px;line-height:1.35}
 select#tagSelect{min-width:220px;max-width:100%}
 /* modal */
 .modal-overlay{position:fixed;inset:0;background:rgba(10,15,22,.62);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}

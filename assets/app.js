@@ -31,8 +31,9 @@ let NEWS_ITEMS;
    applySiteMeta() (called at the end of this file) writes these values
    into the live document, so this table is the one to edit — a rebuild
    copies it into the <head> markup. Per-record metadata does NOT live
-   here: cases, laws and companies each carry their own metadata in
-   their own tables (CASES / CASE_TAGS, LAW_DETAILS, COMPANY_DETAILS).
+   here: cases, laws, practices and companies each carry their own
+   metadata in their own tables (CASES / CASE_TAGS, LAW_DETAILS,
+   PRACTICE_DETAILS, COMPANY_DETAILS).
    ========================================================================== */
 let SITE_META;
 function applySiteMeta(){
@@ -145,12 +146,20 @@ function enrichHTML(s){ return linkifyLawHTML(fmtDatesHTML(s)); }
    parsed the dates and authority strings on the fly. That guessing is now
    a one-off migration, already run: its output is baked below as data.
 
-   TAGS      — the 42 normalised tags (the old TAG_CANON merge of
+   TAGS      — the 49 normalised tags (the old TAG_CANON merge of
                'Merger' / 'merger' into the single tag 'merger' is baked
-               in: there is one 'merger' row, kind 'basis / topic').
-   CASE_TAGS — case_tags join table: 'Company|Title' -> the case's tags,
-               exactly as the old derivation produced them for all 80
-               cases. To change a case's tags, edit its row here.
+               in: there is one 'merger' row, kind 'basis / topic'). The
+               twelve conduct practices are tags too, kind 'practice':
+               a practice's cases are exactly the CASE_TAGS rows carrying
+               its tag, and practices.json carries only the tag's name
+               (its 'tag' column) — never a duplicated list of cases.
+               The old near-synonym topic tags 'steering' and
+               'interoperability' are normalised into the practice tags
+               'anti-steering' and 'refusal of interoperability /
+               access'; no case carries the old names.
+   CASE_TAGS — case_tags join table: 'Company|Title' -> the case's tags
+               for all 80 cases. To change a case's tags — including
+               which practices it belongs to — edit its row here.
    The per-case metadata that was likewise parsed at runtime — year
                (the single chart year), country (from the authority
                field) and fineYear (the year of the fine decision this
@@ -186,23 +195,30 @@ const TAGS=[
  {name:"Final",kind:"status"},
  {name:"advertising",kind:"topic"},
  {name:"AI",kind:"topic"},
+ {name:"anti-steering",kind:"practice"},
+ {name:"business-user data use",kind:"practice"},
  {name:"cloud",kind:"topic"},
  {name:"consent",kind:"topic"},
+ {name:"consent-or-pay",kind:"practice"},
  {name:"cookies",kind:"topic"},
- {name:"dark patterns",kind:"topic"},
+ {name:"dark patterns",kind:"practice"},
  {name:"data access",kind:"topic"},
  {name:"data sharing",kind:"topic"},
  {name:"data transfers",kind:"topic"},
  {name:"elections / scams",kind:"topic"},
  {name:"employee monitoring",kind:"topic"},
+ {name:"exclusive dealing / defaults",kind:"practice"},
  {name:"gatekeeper designation",kind:"topic"},
- {name:"interoperability",kind:"topic"},
  {name:"location data",kind:"topic"},
  {name:"minors",kind:"topic"},
- {name:"self-preferencing",kind:"topic"},
+ {name:"nascent-rival acquisitions",kind:"practice"},
+ {name:"parity / price control",kind:"practice"},
+ {name:"refusal of interoperability / access",kind:"practice"},
+ {name:"self-preferencing",kind:"practice"},
  {name:"specification",kind:"topic"},
- {name:"steering",kind:"topic"},
- {name:"tying / bundling",kind:"topic"},
+ {name:"switching / multi-homing restrictions",kind:"practice"},
+ {name:"tying / bundling",kind:"practice"},
+ {name:"unfair / FRAND terms",kind:"practice"},
 ];
 let CASE_TAGS;
 
@@ -309,7 +325,7 @@ function modalRefsHTML(notes,sources,checked){
    same entry. Switching views also pushes an entry, so Back steps back
    through views and then out of any modal in the right order. */
 let currentView='overview';
-let modalOpenState=null; /* {type:'case',idx} | {type:'law',key} | null */
+let modalOpenState=null; /* {type:'case',idx} | {type:'law'|'practice'|'company'|'organ',key} | null */
 let suppressPop=false;
 function _pushState(state){ try{ history.pushState(state,''); }catch(e){} }
 function _replaceState(state){ try{ history.replaceState(state,''); }catch(e){} }
@@ -500,6 +516,15 @@ document.addEventListener('click',e=>{
   if(tb && tb.dataset.tag){ const inModal=!!tb.closest('#modalOverlay'); toggleTag(tb.dataset.tag); if(inModal){ hideModalDOM(); showView('cases',{replace:true}); } return; }
   const lf=e.target.closest('.law-filter');
   if(lf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); basisSel.value=lf.dataset.lawBasis; apply(); showView('cases',{replace:wasModal}); return; }
+  /* Practice "Show N cases" buttons (on the practice card and in its
+     modal) use the same filter-and-switch scheme as the law buttons:
+     set the filter, switch to Cases. The practice tag becomes the one
+     selected tag — set, never toggled, so the button cannot switch its
+     own filter off — and from the modal the Cases view replaces the
+     modal's history entry, exactly as a tag button inside a case modal
+     does, so Back returns to the Practices view. */
+  const pf=e.target.closest('.practice-filter');
+  if(pf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); selectedTags.clear(); selectedTags.add(pf.dataset.practiceTag); apply(); showView('cases',{replace:wasModal}); return; }
   const cb=e.target.closest('[data-clear-kind]');
   if(cb){
     const k=cb.dataset.clearKind;
@@ -639,6 +664,7 @@ window.addEventListener('popstate',function(e){
     if(st.view && st.view!==currentView) showView(st.view,{fromPop:true});
     if(st.modal.type==='case') openCardModal(st.modal.idx,{fromPop:true});
     else if(st.modal.type==='law' && typeof openLawModal==='function') openLawModal(st.modal.key,{fromPop:true});
+    else if(st.modal.type==='practice' && typeof openPracticeModal==='function') openPracticeModal(st.modal.key,{fromPop:true});
     else if(st.modal.type==='company' && typeof openCompanyModal==='function') openCompanyModal(st.modal.key,{fromPop:true});
     else if(st.modal.type==='organ' && typeof openOrganModal==='function') openOrganModal(st.modal.key,{fromPop:true});
     return;
@@ -871,6 +897,78 @@ document.addEventListener('keydown',function(e){
     e.preventDefault(); openOrganModal(document.activeElement.dataset.organ);
   }
 });
+
+/* ==========================================================================
+   PRACTICES — the twelve conduct practices that correspond to tracker
+   cases. Each record in assets/data/practices.json carries its own card
+   text, modal prose, facts, sources and tag name (its 'tag' column).
+   Which cases belong to a practice lives only in the case_tags join
+   table: the practice's cases are the rows carrying its tag, so the
+   count on the card and in the modal is derived from CASE_TAGS at
+   render time, and showing them is the established filter-and-switch
+   scheme — the "Show N cases" button sets that tag filter and switches
+   to the Cases view (see the .practice-filter handler above), exactly
+   as a law card's basis button does. There are no direct links from a
+   practice into individual case modals.
+   ========================================================================== */
+let PRACTICE_DETAILS;
+function practiceByKey(key){
+  return (PRACTICE_DETAILS||[]).find(function(d){ return d.key===key; })||null;
+}
+function practiceCaseCount(d){
+  return Object.values(CASE_TAGS||{}).filter(function(tags){ return tags.includes(d.tag); }).length;
+}
+function practiceFilterButtonHTML(d){
+  const caseCount=practiceCaseCount(d);
+  return '<button class="btn practice-filter" type="button" data-practice-tag="'+d.tag+'" aria-label="Show the '+caseCount+' tracker cases for '+d.name+'">Show '+caseCount+' case'+(caseCount===1?'':'s')+'</button>';
+}
+function practiceTrackerCasesHTML(d){
+  return '<section class="practice-cases" aria-labelledby="practiceCasesTitle"><h4 id="practiceCasesTitle">Tracker cases</h4>'+practiceFilterButtonHTML(d)+'</section>';
+}
+function openPracticeModal(key,opts){
+  opts=opts||{};
+  const d=practiceByKey(key); if(!d) return;
+  const facts=[
+    ['Family',d.facts.family],
+    ['DMA article',d.facts.dmaArticle],
+    ['Article 102 treatment',d.facts.article102],
+    ['Term origin',d.facts.termOrigin]
+  ];
+  const fr=renderFactsWithRefs(facts);
+  var _modalEl=document.querySelector('.modal'); if(_modalEl) _modalEl.style.removeProperty('--modal-logo');
+  setModalFlag(null);
+  document.getElementById('modalBody').innerHTML=
+    '<div class="practice-kick">Practice · '+fmtDatesHTML(d.facts.family)+'</div>'+
+    '<h3 id="modalTitle">'+fmtDatesHTML(d.name)+'</h3>'+
+    '<p class="modal-lead">'+enrichHTML(d.lead)+'</p>'+
+    d.prose.map(p=>'<p class="modal-prose">'+enrichHTML(p)+'</p>').join('')+
+    fr.html+
+    practiceTrackerCasesHTML(d)+
+    modalRefsHTML(fr.notes,d.sources,null);
+  modalOpenState={type:'practice',key:key};
+  showModalDOM();
+  if(_modalEl) _modalEl.scrollTop=0;
+  if(!opts.fromPop) _pushState({view:currentView,modal:{type:'practice',key:key}});
+}
+document.addEventListener('click',function(e){
+  const pc=e.target.closest('[data-practice]');
+  if(pc && !e.target.closest('a,button')) openPracticeModal(pc.dataset.practice);
+});
+document.addEventListener('keydown',function(e){
+  if((e.key==='Enter'||e.key===' ') && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.practice){
+    e.preventDefault(); openPracticeModal(document.activeElement.dataset.practice);
+  }
+});
+function renderPractices(){
+  const grid=document.getElementById('practicesGrid'); if(!grid) return;
+  (PRACTICE_DETAILS||[]).slice().sort(function(a,b){ return (a.ord||99)-(b.ord||99); }).forEach(function(d){
+    const art=document.createElement('article');
+    art.className='practice-card'; art.setAttribute('data-practice',d.key); art.tabIndex=0; art.setAttribute('role','button');
+    art.setAttribute('aria-label','Open the practice: '+d.name);
+    art.innerHTML='<div class="practice-card-body"><h3>'+fmtDatesHTML(d.cardTitle||d.name)+'</h3><p class="practice-teaser">'+fmtDatesHTML(d.teaser)+'</p><p class="practice-meta">'+fmtDatesHTML(d.cardMeta)+'</p><div class="practice-card-foot"><span class="read-more">How it works &rarr;</span>'+practiceFilterButtonHTML(d)+'</div></div>';
+    grid.appendChild(art);
+  });
+}
 
 /* Single source for both charts: every major fine decision by the European
    Commission (type "EC") and by EU-27 data protection authorities (type "DPA")
@@ -1184,11 +1282,12 @@ document.querySelectorAll('.legend-btn[data-enforcer]').forEach(b=>{
 let COUNTRIES;
 
 /* ==========================================================================
-   RENDERING THE TABLE-IZED MARKUP — the law cards, company snapshot cards
-   and EU-27 coverage chips are built here, from the tables above, and
-   inserted into the (now empty) containers in index.html. There are no
-   handwritten copies of these records left in the HTML: what a card says
-   comes from LAW_DETAILS / COMPANY_DETAILS / COUNTRIES + CASES.
+   RENDERING THE TABLE-IZED MARKUP — the law cards, practice cards, company
+   snapshot cards and EU-27 coverage chips are built here, from the tables
+   above, and inserted into the (now empty) containers in index.html. There
+   are no handwritten copies of these records left in the HTML: what a card
+   says comes from LAW_DETAILS / PRACTICE_DETAILS / COMPANY_DETAILS /
+   COUNTRIES + CASES.
    ========================================================================== */
 /* Ballot box shown beside every counted Parliament tally on a law card:
    the for / against numbers that follow it are coloured green / red,
@@ -1396,7 +1495,7 @@ function renderUnverified(){
     container.appendChild(details);
   });
 }
-/* --- Data tables: the eleven record tables live in assets/data/, one
+/* --- Data tables: the twelve record tables live in assets/data/, one
    JSON file per table, and are loaded here before anything renders.
    Each table is declared with let where its inline const definition
    used to be; the fetches run in parallel and the startup calls below
@@ -1420,6 +1519,7 @@ Promise.all([
   loadDataTable("assets/data/laws.json"),
   loadDataTable("assets/data/companies.json"),
   loadDataTable("assets/data/organs.json"),
+  loadDataTable("assets/data/practices.json"),
   loadDataTable("assets/data/fines.json"),
   loadDataTable("assets/data/countries.json"),
   loadDataTable("assets/data/unverified.json")
@@ -1432,9 +1532,10 @@ Promise.all([
   LAW_DETAILS=tables[5];
   COMPANY_DETAILS=tables[6];
   ORGAN_DETAILS=tables[7];
-  FINES=tables[8];
-  COUNTRIES=tables[9];
-  UNVERIFIED=tables[10];
+  PRACTICE_DETAILS=tables[8];
+  FINES=tables[9];
+  COUNTRIES=tables[10];
+  UNVERIFIED=tables[11];
   document.getElementById('commissionGrid').innerHTML = CASES.filter(c=>c.enforcer==='EC').map(c=>card(c)).join('');
   document.getElementById('dpaGrid').innerHTML = CASES.filter(c=>c.enforcer==='DPA').map(c=>card(c)).join('');
   fillFilterDropdowns();
@@ -1449,6 +1550,7 @@ Promise.all([
   fillLawGroups();
   renderUnverified();
   renderLaws();
+  renderPractices();
   renderCompanies();
   renderOrgans();
   renderCoverage();

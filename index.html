@@ -68,6 +68,7 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
     <button type="button" class="nav-link active" data-view="overview">Overview</button>
     <button type="button" class="nav-link" data-view="cases">Cases<span class="nav-count">80</span></button>
     <button type="button" class="nav-link" data-view="laws">Laws &amp; votes</button>
+    <button type="button" class="nav-link" data-view="practices">Practices</button>
     <button type="button" class="nav-link" data-view="companies">Entities</button>
     <button type="button" class="nav-link" data-view="about">About</button>
   </div>
@@ -184,6 +185,14 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
 
   <div class="empty-state hidden" id="emptyState">No cards match the current filters. <button type="button" class="btn" id="emptyReset">Clear all filters</button></div>
   </section>
+  <section class="view-panel" id="view-practices" hidden>
+  <div class="focus-strip focus-strip-with-sub"><div class="focus-heading"><h2>Practices</h2><p class="section-sub">The conduct behind the cases: what each practice is, where its name came from, and which tracker cases it maps to. Click a card for the full account.</p></div></div>
+  <!-- Practice cards are rendered by assets/app.js from the practices table
+       (assets/data/practices.json): one record per practice, carrying its
+       card text, modal prose, facts, sources and tag name. Which cases
+       belong to a practice is in the case_tags join table, not here. -->
+  <div class="practices-grid" id="practicesGrid"></div>
+  </section>
   <section class="view-panel" id="view-companies" hidden>
   <h2>The six companies</h2>
   <p>Together, the six are worth about $19.6 trillion in market capitalisation (7 December 2026), have put about $1.4 trillion into capital investment worldwide over the last ten years, and make about $604 billion a year in net profit (latest full fiscal years). Click any card for its full profile — EU base and tax, EU jobs, investment, and how anchored it is locally.</p>
@@ -244,6 +253,21 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
     </table>
   </details>
 
+  <h2>How the practices are classified</h2>
+  <div class="about-prose">
+    <p>There is no single standard taxonomy of platform conduct. The stable core is the European Commission&rsquo;s <a href="https://competition-policy.ec.europa.eu/about/news/commission-adopts-eu-guidelines-exclusionary-abuses-dominance-2026-09-03_en" target="_blank" rel="noopener">2026 Article 102 Guidelines</a>, adopted on 3 September 2026. They give conduct-specific frameworks for exclusionary abuses including exclusive dealing, tying and bundling, access restrictions and self-preferencing. Anti-steering, parity clauses, use of business users&rsquo; data and restrictions on switching have no standalone framework there, and exploitative abuses are left outside the Guidelines altogether.</p>
+    <p>Other taxonomies file the same conduct differently. The <a href="https://one.oecd.org/document/DAF/COMP/GF(2020)7/en/pdf" target="_blank" rel="noopener">OECD&rsquo;s 2020 report</a> organises abuse by business model: vertical integration, conglomerate or ecosystem models, and cross-subsidisation. <a href="https://www.jftc.go.jp/cprc/koukai/sympo/2019/191212sympo2.pdf" target="_blank" rel="noopener">Cr&eacute;mer, de Montjoye and Schweitzer (2019)</a> organise it by policy problem: competition <em>for</em> the market, competition <em>in</em> the market, data, and mergers. DMA Articles 5&ndash;7 are not a taxonomy of abuse at all, but a list of ex-ante obligations for designated gatekeepers, distilled from earlier cases. Academic writers diverge further: some resist conduct lists because standard tests can misfire in two-sided markets, while others argue for ex-ante regulation alongside competition law.</p>
+    <p>The disagreements matter because the label affects the legal test:</p>
+    <ul>
+      <li><strong>Self-preferencing</strong> is a standalone abuse in the Commission and Court of Justice approach after <em>Google Shopping</em>, but Motta and Ib&aacute;&ntilde;ez Colomo treat it as a form of leveraging or vertical foreclosure. Without limiting principles, the standalone label risks becoming a general duty of equal treatment.</li>
+      <li><strong>Anti-steering</strong> protects a tied payment or distribution channel by suppressing information about alternatives. The Commission pleaded it as unfair trading conditions, the DMA makes it a standalone prohibition, and United States law treated Apple&rsquo;s rules under California unfair-competition law rather than federal antitrust.</li>
+      <li><strong>Exploitative abuses</strong> — unfair terms and consent-or-pay among them — were in the Treaty text from the start, were marginal in enforcement for decades, and returned in the Commission&rsquo;s 2024 decisions. The 2026 Guidelines exclude them, and United States federal antitrust largely does not recognise them.</li>
+      <li><strong>Acquisitions of nascent rivals</strong> belong mainly to merger control and potential-competition theory, not ordinary abuse-of-dominance conduct, apart from the ex-post Article 102 route recognised in principle in <em>Towercast</em>.</li>
+      <li><strong>Dark patterns and consent-or-pay</strong> sit mainly in consumer, data-protection and platform regulation — the DSA, GDPR and DMA — with Article 102 as a secondary route where dominance conditions the choice.</li>
+    </ul>
+    <p>The Practices page therefore uses family labels as filing aids, not as rigid legal boxes: the same conduct can be exclusionary and exploitative at once. It includes only practices that correspond to cases on this tracker. Predatory pricing, margin squeeze, conditional or loyalty rebates, standalone excessive pricing and standalone algorithmic discrimination are excluded for that reason: they are real categories in the literature, but no tracker case turns on them as a standalone practice. Ranking demotion is treated within self-preferencing, and app-store commissions within anti-steering and unfair terms.</p>
+  </div>
+
   <h2>What could not be verified</h2>
   <div id="unverifiedList"></div>
   </section>
@@ -266,6 +290,7 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
           <li><button type="button" data-footer-view="overview">Overview</button></li>
           <li><button type="button" data-footer-view="cases">Cases</button></li>
           <li><button type="button" data-footer-view="laws">Laws &amp; votes</button></li>
+          <li><button type="button" data-footer-view="practices">Practices</button></li>
           <li><button type="button" data-footer-view="companies">Entities</button></li>
           <li><button type="button" data-footer-view="about">About</button></li>
         </ul>

@@ -11,7 +11,7 @@
     "Google",
     "Decided",
     "Under appeal",
-    "steering"
+    "anti-steering"
   ],
   "Google|Android AI assistants — specification": [
     "DMA",
@@ -19,7 +19,8 @@
     "Decided",
     "Under appeal",
     "specification",
-    "AI"
+    "AI",
+    "refusal of interoperability / access"
   ],
   "Google|Search-data sharing — specification": [
     "DMA",
@@ -28,12 +29,15 @@
     "Under appeal",
     "specification",
     "AI",
-    "data sharing"
+    "data sharing",
+    "refusal of interoperability / access",
+    "unfair / FRAND terms"
   ],
   "Google|Publishers — site reputation abuse / FRAND": [
     "DMA",
     "Google",
-    "Investigating"
+    "Investigating",
+    "unfair / FRAND terms"
   ],
   "Google|Adtech self-preferencing": [
     "Antitrust",
@@ -46,13 +50,17 @@
     "Antitrust",
     "Google",
     "Investigating",
-    "AI"
+    "AI",
+    "business-user data use"
   ],
   "Google|Android": [
     "Antitrust",
     "Google",
     "Closed",
-    "Final"
+    "Final",
+    "tying / bundling",
+    "exclusive dealing / defaults",
+    "switching / multi-homing restrictions"
   ],
   "Google|Google Shopping self-preferencing": [
     "Antitrust",
@@ -66,7 +74,8 @@
     "Google",
     "Closed",
     "Annulled",
-    "advertising"
+    "advertising",
+    "exclusive dealing / defaults"
   ],
   "Google|DSA — nudification apps": [
     "DSA",
@@ -80,19 +89,22 @@
     "Apple",
     "Decided",
     "Under appeal",
-    "steering"
+    "anti-steering"
   ],
   "Apple|Alternative app distribution": [
     "DMA",
     "Apple",
-    "Preliminary"
+    "Preliminary",
+    "switching / multi-homing restrictions",
+    "unfair / FRAND terms",
+    "dark patterns"
   ],
   "Apple|iOS / iPadOS interoperability — specifications": [
     "DMA",
     "Apple",
     "Decided",
     "Under appeal",
-    "interoperability",
+    "refusal of interoperability / access",
     "specification"
   ],
   "Apple|Music streaming anti-steering": [
@@ -100,13 +112,16 @@
     "Apple",
     "Decided",
     "Under appeal",
-    "steering"
+    "anti-steering",
+    "unfair / FRAND terms"
   ],
   "Apple|User-choice obligations": [
     "DMA",
     "Apple",
     "Closed",
-    "Final"
+    "Final",
+    "exclusive dealing / defaults",
+    "switching / multi-homing restrictions"
   ],
   "Apple|Gatekeeper designation (App Store, iOS)": [
     "DMA",
@@ -128,7 +143,8 @@
     "Decided",
     "Under appeal",
     "advertising",
-    "consent"
+    "consent",
+    "consent-or-pay"
   ],
   "Meta|DSA — elections, advertising & data access": [
     "DSA",
@@ -155,7 +171,8 @@
     "Antitrust",
     "Meta",
     "Investigating",
-    "AI"
+    "AI",
+    "refusal of interoperability / access"
   ],
   "Meta|Marketplace tying / unfair terms": [
     "Antitrust",
@@ -163,13 +180,16 @@
     "Decided",
     "Under appeal",
     "advertising",
-    "tying / bundling"
+    "tying / bundling",
+    "business-user data use",
+    "unfair / FRAND terms"
   ],
   "Meta|WhatsApp merger — misleading information": [
     "merger",
     "Meta",
     "Closed",
-    "Final"
+    "Final",
+    "nascent-rival acquisitions"
   ],
   "Amazon|Marketplace self-preferencing / ranking": [
     "DMA",
@@ -180,7 +200,8 @@
   "Amazon|Pricing practices": [
     "DMA",
     "Amazon",
-    "Investigating"
+    "Investigating",
+    "parity / price control"
   ],
   "Amazon|AWS — cloud gatekeeper designation": [
     "DMA",
@@ -192,7 +213,9 @@
   "Amazon|Marketplace / Buy Box — seller data, Prime": [
     "Antitrust",
     "Amazon",
-    "Monitoring"
+    "Monitoring",
+    "self-preferencing",
+    "business-user data use"
   ],
   "Amazon|DSA — Amazon Store (VLOP)": [
     "DSA",
@@ -211,7 +234,6 @@
     "Microsoft",
     "Closed",
     "Final",
-    "interoperability",
     "tying / bundling"
   ],
   "Microsoft|DSA — Bing (VLOSE), LinkedIn (VLOP)": [
@@ -232,27 +254,30 @@
     "Microsoft",
     "Closed",
     "Final",
-    "interoperability"
+    "refusal of interoperability / access"
   ],
   "Microsoft|Browser-choice commitments breach": [
     "Antitrust",
     "Microsoft",
     "Closed",
-    "Final"
+    "Final",
+    "exclusive dealing / defaults",
+    "switching / multi-homing restrictions"
   ],
   "NVIDIA|Run:ai merger — referral challenge": [
     "merger",
     "NVIDIA",
     "Decided",
     "Under appeal",
-    "AI"
+    "AI",
+    "nascent-rival acquisitions"
   ],
   "NVIDIA|Hugging Face acquisition": [
     "merger",
     "NVIDIA",
     "No proceeding",
-    "steering",
-    "AI"
+    "AI",
+    "nascent-rival acquisitions"
   ],
   "NVIDIA|GPUs / CUDA — alleged dominance": [
     "Antitrust",
@@ -363,13 +388,15 @@
     "ePrivacy",
     "Google",
     "Decided",
-    "cookies"
+    "cookies",
+    "dark patterns"
   ],
   "Meta|Refusing cookies harder than accepting": [
     "ePrivacy",
     "Meta",
     "Decided",
-    "cookies"
+    "cookies",
+    "dark patterns"
   ],
   "Meta|Twelve data breaches — security & accountability": [
     "GDPR",
@@ -402,7 +429,8 @@
     "Decided",
     "advertising",
     "cookies",
-    "consent"
+    "consent",
+    "dark patterns"
   ],
   "Apple|App Store — ad identifiers without consent": [
     "ePrivacy",
@@ -417,7 +445,8 @@
     "Meta",
     "Decided",
     "Under appeal",
-    "advertising"
+    "advertising",
+    "consent-or-pay"
   ],
   "Meta|Instagram — no valid legal basis for behavioural ads": [
     "GDPR",
@@ -533,6 +562,7 @@
     "Other",
     "Amazon",
     "Decided",
-    "Under appeal"
+    "Under appeal",
+    "parity / price control"
   ]
 }
