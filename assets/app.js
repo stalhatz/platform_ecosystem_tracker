@@ -55,7 +55,6 @@ function applySiteMeta(){
   setText("heroLastUpdated",SITE_META.lastUpdated);
   setText("aboutLastUpdated",SITE_META.lastUpdated);
   setText("footerLastUpdated",SITE_META.lastUpdated);
-  setText("aboutCheckedDate",SITE_META.checked);
 }
 function fillDerivedStats(){
   var setText=function(id,val){ var el=document.getElementById(id); if(el) el.textContent=val; };

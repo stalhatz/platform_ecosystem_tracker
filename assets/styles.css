@@ -491,6 +491,14 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    18px gives the heading clear air underneath on every view. */
 .focus-strip{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;justify-content:space-between;margin:36px 0 20px}
 .focus-strip h2{margin:0}
+/* The About view's title is an h2 like every other view title, with
+   its sections as h3 and card titles as h4 (the two intro cards,
+   directly under the title, are h3). The sizes keep the old visual
+   steps: title a step above the 37px section headings, sections at
+   the size h2 carries elsewhere. */
+#view-about .focus-strip h2{margin:0;font-size:44px;line-height:1.05}
+#view-about>h3{font-family:"Newsreader",serif;font-size:37px;line-height:1.05;margin:48px 0 8px;letter-spacing:-.02em}
+#view-about>h3+p{color:var(--muted);margin:0 0 16px;max-width:72ch}
 .focus-strip-with-sub{align-items:flex-start}
 .focus-heading{min-width:0}
 .section-sub{margin:7px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted);max-width:65ch}
@@ -552,21 +560,26 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    modal's lead, for its source): small, raised, in the link colour so
    it reads as an annotation marker, never as part of the value. */
 sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;color:var(--link);margin-left:2px;white-space:nowrap}
-/* about page */
-.about-prose{max-width:72ch}
-.about-prose p{color:var(--muted);font-size:15px;line-height:1.7}
-.about-prose p strong{color:var(--ink)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+/* About page: an h2 title with its intro, then headed h3 sections,
+   each broken into lean cards in the law/entity card grammar (same
+   surface, border, radius and padding) rather than flowing prose.
+   Two columns by default, three where a section has three or six
+   chunks; both stack to one column on phones. The status-pill tables
+   sit side by side inside a plain card like the rest, directly above
+   "What could not be verified". */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about-grid-3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.about-grid-3{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.about-grid{grid-template-columns:1fr}}
+.about-grid .box{padding:16px}
+.about-grid .box h3,.about-grid .box h4{margin:0 0 8px;font-size:16px;line-height:1.3}
 .about-grid .box p{font-size:14px;color:var(--muted);line-height:1.65;margin:0}
 .about-grid .box p+p{margin-top:8px}
-.note-frame{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:18px;margin-top:14px}
-.note-frame h3{margin:0 0 8px;font-size:16px}
-.note-frame p{margin:0;font-size:14px;color:var(--muted);line-height:1.65}
-.note-frame p strong{color:var(--ink)}
-.about-prose ul{margin:0 0 16px;padding-left:22px;color:var(--muted);font-size:15px;line-height:1.7}
-.about-prose li+li{margin-top:8px}
-.about-prose li strong{color:var(--ink)}
+.about-grid .box p strong{color:var(--ink)}
+.about-pill-card{padding:16px}
+.about-pill-card>p{font-size:14px;color:var(--muted);line-height:1.65;margin:0}
+.about-pill-tables{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+@media(max-width:760px){.about-pill-tables{grid-template-columns:1fr}}
 /* Practice modal: family kicker, and under the facts the tracker cases as
    the same "Show N cases" filter button the practice card carries — it
    sets the practice tag filter and switches to the Cases view, rather

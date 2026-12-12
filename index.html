@@ -215,21 +215,54 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
 
   </section>
   <section class="view-panel" id="view-about" hidden>
-  <div class="focus-strip"><h2>About this page</h2></div>
+  <div class="focus-strip focus-strip-with-sub"><div class="focus-heading"><h2>About this page</h2><p class="section-sub">On this page we explain some of the methodological choices and bibliographical ambiguities behind the tracker, and name the grey areas, to make the work as transparent as possible.</p></div></div>
   <div class="about-grid">
-    <div class="box"><h3>How the fines are counted</h3><p>Each fine decision counts once, even when it imposed several fines or covered several infringements. Amounts are the final, court-adjusted figures where a court has reduced them, and annulled fines are shown at &euro;0 in the money totals while still counting as a condemnation imposed. Totals are fines <strong>imposed</strong>, not money collected &mdash; many are still under appeal.</p><p>Outside the totals: Apple&rsquo;s &euro;13bn Irish state-aid order is a recovery of unpaid tax, not a fine; national <em>competition</em>-authority fines are a different class of enforcer; and DPA fines below &euro;1m are excluded by a &ldquo;major&rdquo; threshold.</p></div>
-    <div class="box"><h3>Sources &amp; checking</h3><p>Information checked <strong><span id="aboutCheckedDate"></span></strong>. The Commission&rsquo;s DSA supervision page was verified live that day; other entries rest on official Commission, DPC, CNIL and EDPB releases where available, otherwise on reputable secondary reporting. Every case card links to its source &mdash; open the card and follow the link before relying on a status, an appeal, or a deadline.</p><p>Cases where something could not be verified are not smoothed over: they are listed under &ldquo;What could not be verified&rdquo; below, on this page.</p></div>
-    <div class="box"><h3>Why Ireland appears so often</h3><p>Under the GDPR&rsquo;s one-stop-shop, cross-border cases against companies with their EU base in Ireland &mdash; Google, Meta, LinkedIn &mdash; are led by Ireland&rsquo;s Data Protection Commission, and Amazon&rsquo;s by Luxembourg. Other authorities act mainly on cookies and ePrivacy, on local establishments, or as complainants, which is why a country such as Italy could still fine Meta directly under its ePrivacy rules.</p></div>
-    <div class="box"><h3>Last updated, not a live feed</h3><p>This page was last updated on <span id="aboutLastUpdated"></span> and reflects the position on that date. It does not update itself: statuses, appeals and deadlines will move after that date. Figures and case summaries are provided for orientation and are not legal advice.</p></div>
-  </div>
-  <div class="note-frame" role="note" aria-labelledby="anchoringNoteTitle">
-    <h3 id="anchoringNoteTitle">A note on &ldquo;anchoring&rdquo;</h3>
-    <p>There is no standard metric for how anchored a company is in the EU, and none of the six publishes what share of the value it creates in Europe stays in Europe. Company-commissioned footprint studies model indirect jobs and GDP contribution, but they are the companies&rsquo; own reporting: their methods and multipliers differ so widely they cannot be compared like-for-like. Independent academic research is more cautious. <a href="https://ideas.repec.org/p/iza/izadps/dp944.html" target="_blank" rel="noopener">G&ouml;rg &amp; Greenaway&rsquo;s review</a> of the empirical literature (<em>World Bank Research Observer</em>, 2004) found robust support for positive spillovers from foreign investment to domestic firms &ldquo;at best mixed&rdquo;, and <a href="http://aei.pitt.edu/101953" target="_blank" rel="noopener">Di Ubaldo, Lawless &amp; Siedschlag (ESRI / OECD, 2018)</a>, using Irish firm-level data rather than company figures, found limited evidence that multinational presence raises domestic firms&rsquo; productivity &mdash; positive effects appeared mainly through supply chains, for domestic firms that themselves invest in R&amp;D. The company profiles therefore use directly observable figures &mdash; <strong>EU employees, EU investment, EU income tax from country-by-country reporting, data-centre footprint, and market valuation</strong> &mdash; and do not combine them into a single anchoring score.</p>
+    <div class="box"><h3>Last updated, not a live feed</h3><p>This page was last updated on <span id="aboutLastUpdated"></span> and reflects the position on that date. It does not update itself: statuses, appeals and deadlines will move after that date.</p></div>
+    <div class="box"><h3>Not legal advice</h3><p>Figures and case summaries are provided for orientation and are not legal advice.</p></div>
   </div>
 
-  <details style="margin-top:14px">
-    <summary>What the status pills mean</summary>
-    <h3 style="margin:14px 0 8px;font-size:15px">Stage</h3>
+  <h3>How fines are counted</h3>
+  <div class="about-grid about-grid-3">
+    <div class="box"><h4>One decision, one count</h4><p>Each fine decision counts once, even when it imposed several fines or covered several infringements.</p></div>
+    <div class="box"><h4>Imposed, not collected</h4><p>Amounts are the final, court-adjusted figures where a court has reduced them, and annulled fines are shown at &euro;0 in the money totals while still counting as a condemnation imposed. Totals are fines <strong>imposed</strong>, not money collected &mdash; many are still under appeal.</p></div>
+    <div class="box"><h4>Outside the totals</h4><p>Apple&rsquo;s &euro;13bn Irish state-aid order is a recovery of unpaid tax, not a fine; national <em>competition</em>-authority fines are a different class of enforcer; and DPA fines below &euro;1m are excluded by a &ldquo;major&rdquo; threshold.</p></div>
+  </div>
+
+  <h3>Sources and checking</h3>
+  <div class="about-grid about-grid-3">
+    <div class="box"><h4>Checked against official sources</h4><p>The Commission&rsquo;s DSA supervision page was verified live; other entries rest on official Commission, DPC, CNIL and EDPB releases where available, otherwise on reputable secondary reporting.</p></div>
+    <div class="box"><h4>Follow the source link</h4><p>Every case card links to its source &mdash; open the card and follow the link before relying on a status, an appeal, or a deadline.</p></div>
+    <div class="box"><h4>Naming the grey areas</h4><p>Cases where something could not be verified are listed under &ldquo;What could not be verified&rdquo; below, on this page.</p></div>
+  </div>
+
+  <h3>Entities</h3>
+  <div class="about-grid">
+    <div class="box"><h4>Why Ireland appears so often</h4><p>Under the GDPR&rsquo;s one-stop-shop, cross-border cases against companies with their EU base in Ireland &mdash; Google, Meta, LinkedIn &mdash; are led by Ireland&rsquo;s Data Protection Commission, and Amazon&rsquo;s by Luxembourg.</p></div>
+    <div class="box"><h4>Other authorities still act</h4><p>Other authorities act mainly on cookies and ePrivacy, on local establishments, or as complainants, which is why a country such as Italy could still fine Meta directly under its ePrivacy rules.</p></div>
+    <div class="box"><h4>What <em>anchoring</em> encompasses</h4><p>Anchoring is an umbrella question, not a standard economic metric: of the value these companies create in Europe, how much stays in Europe &mdash; in wages, suppliers, tax, skills and locally owned firms &mdash; and how much is captured elsewhere? There is no standard metric for it, and none of the six publishes a local-content share that would answer the question directly.</p></div>
+    <div class="box"><h4>Where platform value is captured</h4><p><a href="https://ideas.repec.org/a/oup/cjrecs/v13y2020i1p55-76..html" target="_blank" rel="noopener">Kenney &amp; Zysman (2020)</a>, in the <em>Cambridge Journal of Regions, Economy and Society</em>, argue that leading platform firms &mdash; Amazon, Facebook and Google in their account &mdash; are reorganising the geography of value creation and capture, locally and globally: the platform giants are concentrated on the US West Coast, and platforms act at once as intermediaries, two-sided markets, data aggregators and leading users of AI.</p></div>
+    <div class="box"><h4>Spillovers to Irish firms</h4><p><a href="http://ideas.repec.org/p/oec/ecoaac/16-en.html" target="_blank" rel="noopener">Di Ubaldo, Lawless &amp; Siedschlag (ESRI / OECD, 2018)</a>, using Irish firm-level data on manufacturing and services firms, found limited evidence or a negative link between the presence of foreign-owned firms and the productivity of domestic firms in the same industry or the same region. The positive spillovers came through supply-chain linkages, to domestic firms that themselves invest in R&amp;D.</p></div>
+    <div class="box"><h4>Intangible assets and Irish GDP</h4><p><a href="https://ideas.repec.org/a/eee/ecolet/v226y2023ics0165176523001027.html" target="_blank" rel="noopener">Economides &amp; Nikolaishvili (2023)</a>, in <em>Economics Letters</em>, statistically isolate the IP-related multinational activity that followed the relocation of intangible assets to Ireland. Their corrected measure puts Irish GDP in 2020 some 21% below the official figure, and they find no spillover effects between domestic and IP-related activity.</p></div>
+    <div class="box"><h4>How concentrated the IP is</h4><p><a href="https://www.ucd.ie/newsandopinion/news/2025/may/7/ucdresearchexposesriskofirelandstaxmirage/" target="_blank" rel="noopener">UCD (2025)</a> reports research led by Aidan Regan, with Linus Zechlin and Lakshmi Menon, based on Moody&rsquo;s Orbis data: intangible assets held in Ireland rose from $386 billion in 2014 to almost $1 trillion by 2021, with 90% of them concentrated in just 80 Irish subsidiaries, almost all owned by US-based multinationals.</p></div>
+  </div>
+
+  <h3>How the practices are classified</h3>
+  <p>There is no single standard taxonomy of platform conduct. The sources below have equal authoritative footing, yet label the same conduct differently.</p>
+  <div class="about-grid about-grid-3">
+    <div class="box"><h4>The stable core: 2026 Article 102 Guidelines</h4><p>The European Commission&rsquo;s <a href="https://competition-policy.ec.europa.eu/about/news/commission-adopts-eu-guidelines-exclusionary-abuses-dominance-2026-09-03_en" target="_blank" rel="noopener">2026 Article 102 Guidelines</a>, adopted on 3 September 2026, give conduct-specific frameworks for exclusionary abuses including exclusive dealing, tying and bundling, access restrictions and self-preferencing. Anti-steering, parity clauses, use of business users&rsquo; data and restrictions on switching have no standalone framework there, and exploitative abuses are left outside the Guidelines altogether.</p></div>
+    <div class="box"><h4>OECD (2020): by business model</h4><p>The <a href="https://one.oecd.org/document/DAF/COMP/GF(2020)7/en/pdf" target="_blank" rel="noopener">OECD&rsquo;s 2020 report</a> organises abuse by business model: vertical integration, conglomerate or ecosystem models, and cross-subsidisation.</p></div>
+    <div class="box"><h4>Cr&eacute;mer et al. (2019): by policy problem</h4><p><a href="https://www.jftc.go.jp/cprc/koukai/sympo/2019/191212sympo2.pdf" target="_blank" rel="noopener">Cr&eacute;mer, de Montjoye and Schweitzer (2019)</a> organise it by policy problem: competition <em>for</em> the market, competition <em>in</em> the market, data, and mergers.</p></div>
+    <div class="box"><h4>DMA Articles 5&ndash;7: obligations, not abuses</h4><p>DMA Articles 5&ndash;7 are not a taxonomy of abuse at all, but a list of ex-ante obligations for designated gatekeepers, distilled from earlier cases.</p></div>
+    <div class="box"><h4>Academic writers: no agreed list</h4><p>Academic writers diverge further: some resist conduct lists because standard tests can misfire in two-sided markets, while others argue for ex-ante regulation alongside competition law.</p></div>
+    <div class="box"><h4>Only practices with tracker cases</h4><p>Family labels are filing aids, not rigid legal boxes: the same conduct can be exclusionary and exploitative at once. Only practices corresponding to tracker cases are included &mdash; predatory pricing, margin squeeze, conditional or loyalty rebates, standalone excessive pricing and standalone algorithmic discrimination are excluded, as no tracker case turns on them standalone. Ranking demotion sits within self-preferencing; app-store commissions within anti-steering and unfair terms.</p></div>
+  </div>
+
+  <h3>What the status pills mean</h3>
+  <div class="box about-pill-card">
+    <p>Each case card carries a Stage pill, and an Outcome pill where one applies.</p>
+    <div class="about-pill-tables">
+    <div>
+    <h4 style="margin:14px 0 8px;font-size:15px">Stage</h4>
     <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55">
       <thead><tr><th scope="col" style="text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:6px 12px 6px 0">Value</th><th scope="col" style="text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:6px 0">Meaning</th></tr></thead>
       <tbody>
@@ -241,7 +274,9 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
         <tr><td style="font-weight:600;white-space:nowrap;vertical-align:top;padding:8px 12px 8px 0;border-top:1px solid var(--line)">No proceeding</td><td style="color:var(--muted);vertical-align:top;padding:8px 0;border-top:1px solid var(--line)">no formal case opened yet</td></tr>
       </tbody>
     </table>
-    <h3 style="margin:18px 0 8px;font-size:15px">Outcome</h3>
+    </div>
+    <div>
+    <h4 style="margin:14px 0 8px;font-size:15px">Outcome</h4>
     <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.55">
       <thead><tr><th scope="col" style="text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:6px 12px 6px 0">Value</th><th scope="col" style="text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:6px 0">Meaning</th></tr></thead>
       <tbody>
@@ -251,24 +286,11 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
         <tr><td style="font-weight:600;white-space:nowrap;vertical-align:top;padding:8px 12px 8px 0;border-top:1px solid var(--line)">Final</td><td style="color:var(--muted);vertical-align:top;padding:8px 0;border-top:1px solid var(--line)">No appeal, or appeals exhausted, decision stands</td></tr>
       </tbody>
     </table>
-  </details>
-
-  <h2>How the practices are classified</h2>
-  <div class="about-prose">
-    <p>There is no single standard taxonomy of platform conduct. The stable core is the European Commission&rsquo;s <a href="https://competition-policy.ec.europa.eu/about/news/commission-adopts-eu-guidelines-exclusionary-abuses-dominance-2026-09-03_en" target="_blank" rel="noopener">2026 Article 102 Guidelines</a>, adopted on 3 September 2026. They give conduct-specific frameworks for exclusionary abuses including exclusive dealing, tying and bundling, access restrictions and self-preferencing. Anti-steering, parity clauses, use of business users&rsquo; data and restrictions on switching have no standalone framework there, and exploitative abuses are left outside the Guidelines altogether.</p>
-    <p>Other taxonomies file the same conduct differently. The <a href="https://one.oecd.org/document/DAF/COMP/GF(2020)7/en/pdf" target="_blank" rel="noopener">OECD&rsquo;s 2020 report</a> organises abuse by business model: vertical integration, conglomerate or ecosystem models, and cross-subsidisation. <a href="https://www.jftc.go.jp/cprc/koukai/sympo/2019/191212sympo2.pdf" target="_blank" rel="noopener">Cr&eacute;mer, de Montjoye and Schweitzer (2019)</a> organise it by policy problem: competition <em>for</em> the market, competition <em>in</em> the market, data, and mergers. DMA Articles 5&ndash;7 are not a taxonomy of abuse at all, but a list of ex-ante obligations for designated gatekeepers, distilled from earlier cases. Academic writers diverge further: some resist conduct lists because standard tests can misfire in two-sided markets, while others argue for ex-ante regulation alongside competition law.</p>
-    <p>The disagreements matter because the label affects the legal test:</p>
-    <ul>
-      <li><strong>Self-preferencing</strong> is a standalone abuse in the Commission and Court of Justice approach after <em>Google Shopping</em>, but Motta and Ib&aacute;&ntilde;ez Colomo treat it as a form of leveraging or vertical foreclosure. Without limiting principles, the standalone label risks becoming a general duty of equal treatment.</li>
-      <li><strong>Anti-steering</strong> protects a tied payment or distribution channel by suppressing information about alternatives. The Commission pleaded it as unfair trading conditions, the DMA makes it a standalone prohibition, and United States law treated Apple&rsquo;s rules under California unfair-competition law rather than federal antitrust.</li>
-      <li><strong>Exploitative abuses</strong> — unfair terms and consent-or-pay among them — were in the Treaty text from the start, were marginal in enforcement for decades, and returned in the Commission&rsquo;s 2024 decisions. The 2026 Guidelines exclude them, and United States federal antitrust largely does not recognise them.</li>
-      <li><strong>Acquisitions of nascent rivals</strong> belong mainly to merger control and potential-competition theory, not ordinary abuse-of-dominance conduct, apart from the ex-post Article 102 route recognised in principle in <em>Towercast</em>.</li>
-      <li><strong>Dark patterns and consent-or-pay</strong> sit mainly in consumer, data-protection and platform regulation — the DSA, GDPR and DMA — with Article 102 as a secondary route where dominance conditions the choice.</li>
-    </ul>
-    <p>The Practices page therefore uses family labels as filing aids, not as rigid legal boxes: the same conduct can be exclusionary and exploitative at once. It includes only practices that correspond to cases on this tracker. Predatory pricing, margin squeeze, conditional or loyalty rebates, standalone excessive pricing and standalone algorithmic discrimination are excluded for that reason: they are real categories in the literature, but no tracker case turns on them as a standalone practice. Ranking demotion is treated within self-preferencing, and app-store commissions within anti-steering and unfair terms.</p>
+    </div>
+    </div>
   </div>
 
-  <h2>What could not be verified</h2>
+  <h3>What could not be verified</h3>
   <div id="unverifiedList"></div>
   </section>
 </main>
