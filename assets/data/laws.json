@@ -798,13 +798,13 @@
     "readLabel": "Read the law &amp; cases &rarr;",
     "ariaLabel": "Read more about Germany's section 19a GWB"
   },
-  "fr": {
+  "fr-loi-78-17": {
     "kick": "National law · France",
-    "title": "France — Loi Informatique et Libertés &amp; the SREN law",
-    "lead": "France complements the GDPR in two ways that have produced real fines: its own cookie article, and a national digital law that layers French rules onto the EU&rsquo;s.",
+    "title": "France — Loi Informatique et Libertés (Law 78-17)",
+    "lead": "France&rsquo;s data-protection act complements the GDPR with its own cookie article &mdash; the provision behind the CNIL&rsquo;s cookie fines against Google and Meta.",
     "prose": [
       "Cookie enforcement in France runs under Article 82 of the Loi Informatique et Libertés (Law 78-17 of 1978, as amended to implement the GDPR), which transposes the ePrivacy cookie rule &mdash; not under the GDPR itself. That is why the CNIL could fine Google &euro;150m and Facebook/Meta &euro;60m on 31 December 2021 for making it harder to refuse cookies than to accept them, even though both companies&rsquo; GDPR lead supervisor is Ireland. Earlier cookie fines hit Google (&euro;100m) and Amazon (&euro;35m) in December 2020.",
-      "The SREN law (Law 2024-449 of 21 May 2024) adapts French law to the DSA, the Data Act and the DMA, in places going beyond them &mdash; it pre-enacted the Data Act&rsquo;s cloud-switching provisions before they applied at EU level. Separately, the Autorité de la concurrence applies French and EU abuse-of-dominance law in parallel with the Commission: it fined Google &euro;500m in July 2021 and &euro;250m in March 2024 over press publishers&rsquo; neighbouring rights, and &euro;220m in June 2021 for adtech self-preferencing."
+      "The Act also sets the age at which a child can consent to an online service at 15 (Art. 45) &mdash; below the GDPR&rsquo;s default of 16."
     ],
     "facts": [
       [
@@ -818,16 +818,54 @@
         "Fines of 31 December 2021, for making it harder to refuse cookies than to accept them."
       ],
       [
-        "SREN",
-        "Law 2024-449",
-        "Law 2024-449 of 21 May 2024, adapting French law to the DSA, the Data Act and the DMA."
+        "Earlier CNIL fines",
+        "Google €100m · Amazon €35m",
+        "Cookie fines of December 2020."
+      ],
+      [
+        "Child consent",
+        "15 (Art. 45)"
       ]
     ],
     "sources": [
       [
         "CNIL cookie fines — Hunton Andrews Kurth",
         "https://www.hunton.com/privacy-and-cybersecurity-law-blog/cnil-fines-big-tech-companies-210-million-euros-for-cookie-violations"
+      ]
+    ],
+    "cardTitle": "France — Loi Informatique et Libertés",
+    "teaser": "Cookie enforcement under national Article 82 &mdash; the route for the CNIL&rsquo;s Google and Meta fines.",
+    "voteLine": "Art. 82 cookie fines 2021",
+    "section": "national",
+    "flag": "fr",
+    "ord": 2,
+    "readLabel": "Read the law &amp; cases &rarr;",
+    "ariaLabel": "Read more about France's Loi Informatique et Libertés"
+  },
+  "fr-sren": {
+    "kick": "National law · France",
+    "title": "France — SREN law (Law 2024-449)",
+    "lead": "The SREN law layers French rules onto the EU&rsquo;s digital legislation, adapting French law to the DSA, the Data Act and the DMA.",
+    "prose": [
+      "The SREN law (Law 2024-449 of 21 May 2024) adapts French law to the DSA, the Data Act and the DMA, in places going beyond them &mdash; it pre-enacted the Data Act&rsquo;s cloud-switching provisions before they applied at EU level.",
+      "Separately, the Autorité de la concurrence applies French and EU abuse-of-dominance law in parallel with the Commission: it fined Google &euro;500m in July 2021 and &euro;250m in March 2024 over press publishers&rsquo; neighbouring rights, and &euro;220m in June 2021 for adtech self-preferencing."
+    ],
+    "facts": [
+      [
+        "Law",
+        "Law 2024-449 of 21 May 2024"
       ],
+      [
+        "Adapts French law to",
+        "DSA · Data Act · DMA"
+      ],
+      [
+        "Cloud switching",
+        "Pre-enacted",
+        "The SREN law pre-enacted the Data Act’s cloud-switching provisions before they applied at EU level."
+      ]
+    ],
+    "sources": [
       [
         "SREN law — Orrick",
         "https://www.Orrick.com/en/Insights/2024/06/The-SREN-Law-5-Things-to-Know-About-New-French-Legislation-to-Supplement-the-EU-Data-Act"
@@ -837,14 +875,14 @@
         "https://www.autoritedelaconcurrence.fr/en/print/pdf/node/10180"
       ]
     ],
-    "cardTitle": "France — Loi 78-17 &amp; SREN",
-    "teaser": "Cookie enforcement under national Article 82 &mdash; the route for the CNIL&rsquo;s Google and Meta fines &mdash; plus the SREN law layering French rules onto the DSA and Data Act.",
-    "voteLine": "Art. 82 cookie fines 2021 · SREN Law 2024-449",
+    "cardTitle": "France — SREN law",
+    "teaser": "French rules layered onto the DSA, Data Act and DMA &mdash; including cloud-switching provisions enacted ahead of the Data Act itself.",
+    "voteLine": "Law 2024-449 of 21 May 2024",
     "section": "national",
     "flag": "fr",
-    "ord": 2,
-    "readLabel": "Read the laws &amp; cases &rarr;",
-    "ariaLabel": "Read more about French data and digital law"
+    "ord": 3,
+    "readLabel": "Read the law &amp; cases &rarr;",
+    "ariaLabel": "Read more about France's SREN law"
   },
   "ie": {
     "kick": "National law · Ireland",
@@ -880,17 +918,17 @@
     "voteLine": "Lead supervisor under the GDPR one-stop-shop",
     "section": "national",
     "flag": "ie",
-    "ord": 3,
+    "ord": 4,
     "readLabel": "Read the law &rarr;",
     "ariaLabel": "Read more about Ireland's Data Protection Act 2018"
   },
-  "nl": {
+  "nl-competition-act": {
     "kick": "National law · Netherlands",
-    "title": "Netherlands — Competition Act &amp; the ACM",
+    "title": "Netherlands — Competition Act (Mededingingswet)",
     "lead": "The Netherlands has no DMA-equivalent statute of its own; its divergence is enforcement &mdash; using national competition law early, against Apple.",
     "prose": [
       "Under Article 24 of the Dutch Competition Act, the national equivalent of Article 102, the ACM ordered Apple to let dating-app providers use alternative payment methods in the App Store. The Rotterdam, Netherlands, District Court ruled in 2025 that the ACM had rightly ordered the change; the ACM is to decide on compliance &mdash; and on periodic penalty payments &mdash; by April 2026, taking DMA compliance into account, while Apple&rsquo;s appeal continues to the highest administrative court.",
-      "On data protection, the Dutch GDPR Implementation Act (UAVG) keeps the child-consent age at the GDPR default of 16. The ACM now works alongside the Commission &mdash; including on whether Microsoft&rsquo;s and Amazon&rsquo;s cloud services should face DMA obligations."
+      "The ACM now works alongside the Commission &mdash; including on whether Microsoft&rsquo;s and Amazon&rsquo;s cloud services should face DMA obligations."
     ],
     "facts": [
       [
@@ -898,13 +936,13 @@
         "Mededingingswet Art. 24"
       ],
       [
+        "Enforcer",
+        "ACM"
+      ],
+      [
         "Case",
         "ACM v Apple — dating apps",
         "The Rotterdam District Court upheld the ACM’s order in 2025; the ACM is to decide on compliance by April 2026."
-      ],
-      [
-        "Child consent",
-        "16 (UAVG)"
       ]
     ],
     "sources": [
@@ -913,37 +951,63 @@
         "https://www.acm.nl/system/files/documents/focus-on-the-digital-economy-2026.pdf"
       ]
     ],
-    "cardTitle": "Netherlands — Competition Act &amp; ACM",
+    "cardTitle": "Netherlands — Competition Act",
     "teaser": "The ACM used national abuse-of-dominance law against Apple&rsquo;s App Store before DMA duties applied.",
     "voteLine": "ACM v Apple — dating apps",
     "section": "national",
     "flag": "nl",
-    "ord": 4,
+    "ord": 5,
     "readLabel": "Read the law &amp; case &rarr;",
-    "ariaLabel": "Read more about Dutch competition law and the ACM"
+    "ariaLabel": "Read more about the Dutch Competition Act"
   },
-  "it": {
-    "kick": "National law · Italy",
-    "title": "Italy — Law 287/1990 &amp; the AGCM",
-    "lead": "Italy complements EU law mainly through enforcement: its competition authority applies abuse-of-dominance law to the six aggressively, and in parallel with the Commission.",
+  "nl-uavg": {
+    "kick": "National law · Netherlands",
+    "title": "Netherlands — UAVG (GDPR Implementation Act)",
+    "lead": "The UAVG is the Netherlands&rsquo; GDPR implementation act. On the point where member states may diverge most visibly &mdash; the age at which a child can consent to an online service &mdash; it keeps the GDPR&rsquo;s own figure.",
     "prose": [
-      "Under Law 287/1990, the AGCM fined Amazon &euro;1.128bn in December 2021 for tying Prime visibility and the Buy Box advantage to its Fulfilment by Amazon logistics service &mdash; a fine later reduced to &euro;752.4m on appeal. It fined Google &euro;102m over Android Auto&rsquo;s exclusion of Enel X&rsquo;s app, and Apple and Amazon a combined &euro;200m+ in November 2021 over a deal restricting Apple and Beats resellers.",
-      "On the data side, Italy&rsquo;s Privacy Code sets the child-consent age at 14 (Art. 2-quinquies) &mdash; and, as the case cards show, its ePrivacy article (Art. 122) is what allowed the Garante to fine Meta &euro;805m in November 2026 despite Meta&rsquo;s Irish establishment."
+      "GDPR Article 8 sets the child-consent age at 16 and lets each member state lower it, to no less than 13. The UAVG keeps the age at the GDPR default of 16."
     ],
     "facts": [
       [
         "Law",
-        "Law 287/1990 (AGCM)"
+        "UAVG (GDPR Implementation Act)"
+      ],
+      [
+        "Child consent",
+        "16",
+        "The GDPR default, kept rather than lowered."
+      ]
+    ],
+    "sources": [],
+    "cardTitle": "Netherlands — UAVG",
+    "teaser": "The Dutch GDPR implementation act, which keeps the child-consent age at the GDPR default of 16.",
+    "voteLine": "Child consent age 16",
+    "section": "national",
+    "flag": "nl",
+    "ord": 6,
+    "readLabel": "Read the law &rarr;",
+    "ariaLabel": "Read more about the Netherlands' UAVG"
+  },
+  "it-law-287-1990": {
+    "kick": "National law · Italy",
+    "title": "Italy — Law 287/1990",
+    "lead": "Italy complements EU law mainly through enforcement: its competition authority applies abuse-of-dominance law to the six aggressively, and in parallel with the Commission.",
+    "prose": [
+      "Under Law 287/1990, the AGCM fined Amazon &euro;1.128bn in December 2021 for tying Prime visibility and the Buy Box advantage to its Fulfilment by Amazon logistics service &mdash; a fine later reduced to &euro;752.4m on appeal. It fined Google &euro;102m over Android Auto&rsquo;s exclusion of Enel X&rsquo;s app, and Apple and Amazon a combined &euro;200m+ in November 2021 over a deal restricting Apple and Beats resellers."
+    ],
+    "facts": [
+      [
+        "Law",
+        "Law 287/1990"
+      ],
+      [
+        "Enforcer",
+        "AGCM"
       ],
       [
         "Headline case",
         "Amazon €1.128bn",
         "AGCM decision of December 2021, for tying Prime visibility and the Buy Box advantage to Fulfilment by Amazon; the fine was later reduced to €752.4m on appeal."
-      ],
-      [
-        "Child consent",
-        "14 (Privacy Code)",
-        "Article 2-quinquies of the Privacy Code."
       ]
     ],
     "sources": [
@@ -952,14 +1016,46 @@
         "https://www.reuters.com/technology/european-regulators-crack-down-big-tech-2026-02-06/"
       ]
     ],
-    "cardTitle": "Italy — Law 287/1990 &amp; AGCM",
+    "cardTitle": "Italy — Law 287/1990",
     "teaser": "Aggressive national application of abuse-of-dominance law, including the &euro;1.128bn Amazon logistics decision.",
     "voteLine": "AGCM — Amazon, Google and Apple decisions",
     "section": "national",
     "flag": "it",
-    "ord": 5,
+    "ord": 7,
     "readLabel": "Read the law &amp; cases &rarr;",
-    "ariaLabel": "Read more about Italian competition law and the AGCM"
+    "ariaLabel": "Read more about Italy's Law 287/1990"
+  },
+  "it-privacy-code": {
+    "kick": "National law · Italy",
+    "title": "Italy — Privacy Code",
+    "lead": "Italy&rsquo;s Privacy Code sets the child-consent age at 14 &mdash; and its ePrivacy article is what allowed the Garante to fine Meta despite Meta&rsquo;s Irish establishment.",
+    "prose": [
+      "The Privacy Code sets the child-consent age at 14 (Art. 2-quinquies). Its ePrivacy article (Art. 122) is, as the case cards show, what allowed the Garante to fine Meta &euro;805m in November 2026 despite Meta&rsquo;s Irish establishment."
+    ],
+    "facts": [
+      [
+        "Child consent",
+        "14 (Art. 2-quinquies)"
+      ],
+      [
+        "ePrivacy basis",
+        "Art. 122"
+      ],
+      [
+        "Garante fine",
+        "Meta €805m",
+        "November 2026, under Article 122, despite Meta’s Irish establishment."
+      ]
+    ],
+    "sources": [],
+    "cardTitle": "Italy — Privacy Code",
+    "teaser": "Child consent at 14, and the Article 122 ePrivacy basis for the Garante&rsquo;s &euro;805m Meta fine.",
+    "voteLine": "Art. 122 — Garante €805m Meta fine",
+    "section": "national",
+    "flag": "it",
+    "ord": 8,
+    "readLabel": "Read the law &amp; case &rarr;",
+    "ariaLabel": "Read more about Italy's Privacy Code"
   },
   "es": {
     "kick": "National law · Spain",
@@ -995,7 +1091,7 @@
     "voteLine": "Organic Law 3/2018",
     "section": "national",
     "flag": "es",
-    "ord": 6,
+    "ord": 9,
     "readLabel": "Read the law &rarr;",
     "ariaLabel": "Read more about Spain's LOPDGDD"
   },
@@ -1033,16 +1129,16 @@
     "voteLine": "Child consent age 13",
     "section": "national",
     "flag": "be",
-    "ord": 7,
+    "ord": 10,
     "readLabel": "Read the law &rarr;",
     "ariaLabel": "Read more about Belgium's 2018 data protection act"
   },
-  "at": {
+  "at-dsg": {
     "kick": "National law · Austria",
     "title": "Austria — Datenschutzgesetz (DSG)",
     "lead": "Austria&rsquo;s Datenschutzgesetz keeps a lower child-consent age and some of the EU&rsquo;s strictest rules on cameras and image recording.",
     "prose": [
-      "The DSG, as amended with effect from 25 May 2018, sets the child-consent age at 14 (&sect;4(4)) and regulates image recording and video surveillance in detail (&sect;&sect;12&ndash;13). Public authorities cannot be fined under it (&sect;30(5)). Cookies are governed by &sect;165 of the Telecommunications Act 2021, which requires prior consent.",
+      "The DSG, as amended with effect from 25 May 2018, sets the child-consent age at 14 (&sect;4(4)) and regulates image recording and video surveillance in detail (&sect;&sect;12&ndash;13). Public authorities cannot be fined under it (&sect;30(5)).",
       "Austria&rsquo;s role on the case cards is as a complainant route: noyb&rsquo;s long-pending data-subject-rights complaints against Apple and LinkedIn were filed with the Austrian DSB and referred on to Ireland as lead authority."
     ],
     "facts": [
@@ -1055,9 +1151,12 @@
         "14 (§4(4))"
       ],
       [
-        "Cookies",
-        "§165 TKG 2021",
-        "Section 165 of the Telecommunications Act 2021 requires prior consent for cookies."
+        "Image recording",
+        "§§12–13"
+      ],
+      [
+        "Public authorities",
+        "Cannot be fined (§30(5))"
       ]
     ],
     "sources": [
@@ -1071,9 +1170,42 @@
     "voteLine": "Child consent age 14",
     "section": "national",
     "flag": "at",
-    "ord": 8,
+    "ord": 11,
     "readLabel": "Read the law &rarr;",
     "ariaLabel": "Read more about Austria's Datenschutzgesetz"
+  },
+  "at-tkg-2021": {
+    "kick": "National law · Austria",
+    "title": "Austria — Telecommunications Act 2021 (TKG)",
+    "lead": "Austria&rsquo;s cookie rule sits in telecommunications law, not in the Datenschutzgesetz: &sect;165 of the Telecommunications Act 2021 requires prior consent for cookies.",
+    "prose": [
+      "Cookies in Austria are governed by &sect;165 of the Telecommunications Act 2021 (TKG), which requires prior consent."
+    ],
+    "facts": [
+      [
+        "Law",
+        "Telecommunications Act 2021 (TKG)"
+      ],
+      [
+        "Cookies",
+        "§165 — prior consent",
+        "Section 165 of the Telecommunications Act 2021 requires prior consent for cookies."
+      ]
+    ],
+    "sources": [
+      [
+        "Data Protected — Austria, Linklaters",
+        "https://www.linklaters.com/en/insights/data-protected/data-protected---austria"
+      ]
+    ],
+    "cardTitle": "Austria — Telecommunications Act 2021",
+    "teaser": "Austria&rsquo;s cookie rule: &sect;165 TKG 2021 requires prior consent.",
+    "voteLine": "§165 — prior consent for cookies",
+    "section": "national",
+    "flag": "at",
+    "ord": 12,
+    "readLabel": "Read the law &rarr;",
+    "ariaLabel": "Read more about Austria's Telecommunications Act 2021"
   },
   "childage": {
     "kick": "GDPR Article 8 · across the EU-27",
@@ -1124,7 +1256,7 @@
     "teaser": "The GDPR sets 16; member states may go as low as 13. The six face a different age in almost every large market.",
     "voteLine": "16 DE/IE/NL · 15 FR · 14 AT/ES/IT · 13 BE",
     "section": "national",
-    "ord": 9,
+    "ord": 13,
     "readLabel": "Read the full picture &rarr;",
     "ariaLabel": "Read more about children's consent ages under GDPR Article 8"
   }

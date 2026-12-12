@@ -1241,10 +1241,18 @@ function renderLaws(){
     const grid=grids[d.section]; if(!grid) return;
     const btn=d.basis?'<button class="btn law-filter" type="button" data-law-basis="'+d.basis+'">'+d.basisLabel+'</button>':'';
     const flag=(d.flag&&NATIONAL_FLAGS[d.flag])?'<span class="law-flag" aria-hidden="true">'+NATIONAL_FLAGS[d.flag]+'</span>':'';
+    /* National laws also carry their flag as a badge, at the entity
+       cards' large badge size — the same badge the modal header uses,
+       with the faint .law-flag wash still behind it. The card follows
+       the entity (.snap) template: the badge sits in its own left
+       column and all text lives in the body column to its right, so
+       nothing runs underneath the badge. Cards without a badge use the
+       same body column with no badge column and no indent. */
+    const flagBadge=(d.flag&&NATIONAL_FLAGS[d.flag])?'<span class="co-badge co-badge-lg flag-badge">'+NATIONAL_FLAGS[d.flag]+'</span>':'';
     const tag=d.statusTag?'<span class="status-group"><span class="status law-status-tag">'+d.statusTag+'</span></span>':'';
     const art=document.createElement('article');
     art.className='law-card'+(d.vote?' has-tally':''); art.setAttribute('data-law',key); art.tabIndex=0; art.setAttribute('role','button'); art.setAttribute('aria-label',d.ariaLabel||'');
-    art.innerHTML=flag+'<div class="card-top law-card-top"><h3>'+fmtDatesHTML(d.cardTitle)+'</h3>'+tag+'</div><p class="law-teaser">'+fmtDatesHTML(d.teaser)+'</p><p class="vote'+(d.vote?' vote-tally':'')+'">'+voteHTML(d)+'</p><div class="law-card-foot"><span class="read-more">'+d.readLabel+'</span>'+btn+'</div>';
+    art.innerHTML=flag+flagBadge+'<div class="snap-body law-card-body"><div class="card-top law-card-top"><h3>'+fmtDatesHTML(d.cardTitle)+'</h3>'+tag+'</div><p class="law-teaser">'+fmtDatesHTML(d.teaser)+'</p><p class="vote'+(d.vote?' vote-tally':'')+'">'+voteHTML(d)+'</p><div class="law-card-foot"><span class="read-more">'+d.readLabel+'</span>'+btn+'</div></div>';
     grid.appendChild(art);
   });
 }

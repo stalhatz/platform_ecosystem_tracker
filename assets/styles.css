@@ -314,8 +314,18 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .chart-selection{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14px;font-weight:600}
 .chart-selection[hidden]{display:none!important}
 .chart-selection-actions{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
-/* lean law cards — teaser + vote line only; the full story opens in the modal */
-.law-card{display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
+/* lean law cards — teaser + vote line only; the full story opens in the modal.
+   Same form as the entity (.snap) cards: a flex row with the badge in its
+   own left column (54px badge, 14px gap, top-aligned — .co-badge is
+   flex:none) and all text in the body column to its right, so no text
+   runs underneath the badge. Cards without a badge keep the body column
+   alone, starting at the padding edge. The body stretches to the card's
+   full height and stacks its rows with the old 8px gap, so the vote
+   line's auto top margin still pins vote + foot to the bottom of
+   equal-height grid rows. */
+.law-card{display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
+.law-card-body{flex:1 1 auto;align-self:stretch;display:flex;flex-direction:column;gap:8px}
+.law-card .law-card-body h3{margin:0}
 .law-card:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
 .law-card:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 .law-card h3{margin:0}
@@ -353,6 +363,9 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    the pill aligns with the title's first line itself. */
 .law-card-top h3{flex:1 1 auto;min-width:0}
 .law-card .card-top .status-group{margin-top:0}
+/* National-law cards carry the flag badge in the card's left column,
+   top-aligned like the entity cards' logo badge; the badge keeps its
+   dark-slate .flag-badge chrome. */
 .law-status-tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:6px 9px;border-radius:999px;line-height:1.3;background:#fee4e2;color:#7a271a}
 @media(prefers-color-scheme:dark){.law-status-tag{background:#3f1d1d;color:#fecaca}}
 /* National-law cards: the member state's flag as a faint wash across the
