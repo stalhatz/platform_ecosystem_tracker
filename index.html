@@ -69,7 +69,7 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
     <button type="button" class="nav-link" data-view="cases">Cases<span class="nav-count">80</span></button>
     <button type="button" class="nav-link" data-view="laws">Laws &amp; votes</button>
     <button type="button" class="nav-link" data-view="practices">Practices</button>
-    <button type="button" class="nav-link" data-view="companies">Entities</button>
+    <button type="button" class="nav-link" data-view="companies">Companies</button>
     <button type="button" class="nav-link" data-view="about">About</button>
   </div>
 </div></nav>
@@ -132,6 +132,7 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
        url, image); download the article's preview/share image into assets/
        and point the entry's image field at the local file. -->
   <div class="focus-strip focus-strip-with-sub"><div class="focus-heading"><h2>In the news</h2><p class="section-sub">Current major stories from reputable sources.</p></div></div>
+  <div class="about-link-row"><a href="#sources-and-checking" class="about-info-link" data-about-link="sources-and-checking"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.95" fill="currentColor"/></svg><span>Sources and checking</span></a></div>
   <div class="news-grid" id="newsGrid"></div>
 
   <div class="focus-strip focus-strip-with-sub"><div class="focus-heading"><h2>At a glance</h2><p class="section-sub">Navigate the historic record of platform regulation.</p></div><span class="count chart-hint"><span class="hint-desktop">Click on a bar to see its cases. Ctrl+Click selects/deselects</span><span class="hint-mobile">Tap on a bar to see its cases. Long-press selects/deselects</span></span></div>
@@ -147,16 +148,15 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
       <button type="button" class="pill legend-btn" data-enforcer="DPA" aria-pressed="false" title="Show only Data Protection Authorities fines — click again to show all enforcers"><span class="dot" style="background:#b54708" aria-hidden="true"></span>Data Protection Authorities (DPA)<span class="legend-state" aria-hidden="true"></span></button>
     </div>
   </div>
+  <div class="about-link-row"><a href="#how-fines-are-counted" class="about-info-link" data-about-link="how-fines-are-counted"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.95" fill="currentColor"/></svg><span>How fines are counted</span></a></div>
   <div class="charts">
     <div class="chart-box">
       <h3 id="yearChartTitle">Fines per year</h3>
       <div id="chartYear" role="img" aria-label="Stacked bar chart per year from 2007 to 2026, split between European Commission and Data Protection Authorities fines. Click a year bar — anywhere on it — to go to all proceedings whose main date falls in that year, both enforcers together; use the Enforcer buttons above the charts to show only one enforcer. Ctrl+Click — or a long-press on a touch screen — instead selects or deselects a bar without leaving this page. Full figures are in the data table below the charts."></div>
-      <div class="chart-foot"><button type="button" class="chart-about-link" data-about-link>About — how the fines are counted &rarr;</button></div>
     </div>
     <div class="chart-box">
       <h3 id="companyChartTitle">Fines per company</h3>
       <div id="chartCompany" role="img" aria-label="Stacked bar chart per company, split between European Commission and Data Protection Authorities fines. Click a company bar to go to that company's case cards; Ctrl+Click — or a long-press on a touch screen — instead selects or deselects it without leaving this page. Google is highest, then Meta, Apple, Microsoft and Amazon. NVIDIA has none. Full figures are in the data table below the charts."></div>
-      <div class="chart-foot"><button type="button" class="chart-about-link" data-about-link>About — how the fines are counted &rarr;</button></div>
     </div>
   </div>
   <div class="chart-selection" id="chartSelection" hidden>
@@ -178,6 +178,7 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
   <div class="results-bar" id="resultsBar" aria-live="polite"></div>
   <div class="legend" style="margin:0 0 14px"><span class="pill"><span class="dot" style="background:#d97706"></span>Ongoing</span><span class="pill"><span class="dot" style="background:#dc2626"></span>Decided &mdash; under appeal</span><span class="pill"><span class="dot" style="background:#2563eb"></span>Decided &mdash; monitoring</span><span class="pill"><span class="dot" style="background:#059669"></span>Closed / final</span></div>
   <h2 id="commissionHeading">European Commission</h2>
+  <div class="about-link-row"><a href="#what-the-status-pills-mean" class="about-info-link" data-about-link="what-the-status-pills-mean"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.95" fill="currentColor"/></svg><span>What the status pills mean</span></a></div>
   <div class="grid" id="commissionGrid"></div>
 
   <h2 id="dpaHeading">National data protection authorities (EU-27)</h2>
@@ -186,11 +187,12 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
   <div class="empty-state hidden" id="emptyState">No cards match the current filters. <button type="button" class="btn" id="emptyReset">Clear all filters</button></div>
   </section>
   <section class="view-panel" id="view-practices" hidden>
-  <div class="focus-strip focus-strip-with-sub"><div class="focus-heading"><h2>Practices</h2><p class="section-sub">The conduct behind the cases: what each practice is, where its name came from, and which tracker cases it maps to. Click a card for the full account.</p></div></div>
+  <div class="focus-strip focus-strip-with-sub"><div class="focus-heading"><h2>Practices</h2><p class="section-sub">A classification of the company conduct and strategies behind EU proceedings against platforms.</p></div></div>
   <!-- Practice cards are rendered by assets/app.js from the practices table
        (assets/data/practices.json): one record per practice, carrying its
        card text, modal prose, facts, sources and tag name. Which cases
        belong to a practice is in the case_tags join table, not here. -->
+  <div class="about-link-row"><a href="#how-practices-are-classified" class="about-info-link" data-about-link="how-practices-are-classified"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.95" fill="currentColor"/></svg><span>How practices are classified</span></a></div>
   <div class="practices-grid" id="practicesGrid"></div>
   </section>
   <section class="view-panel" id="view-companies" hidden>
@@ -198,6 +200,7 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
   <p>Together, the six are worth about $19.6 trillion in market capitalisation (7 December 2026), have put about $1.4 trillion into capital investment worldwide over the last ten years, and make about $604 billion a year in net profit (latest full fiscal years). Click any card for its full profile — EU base and tax, EU jobs, investment, and how anchored it is locally.</p>
   <!-- Company snapshot cards are rendered by assets/app.js from COMPANY_DETAILS
        + COMPANY_CARD_META (each company's own table: name, snapshot, aria label). -->
+  <div class="about-link-row"><a href="#about-entities" class="about-info-link" data-about-link="about-entities"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.95" fill="currentColor"/></svg><span>How company reports are drafted</span></a></div>
   <div class="company-snap" id="companySnapGrid"></div>
 
   <h2>EU organs</h2>
@@ -221,24 +224,23 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
     <div class="box"><h3>Not legal advice</h3><p>Figures and case summaries are provided for orientation and are not legal advice.</p></div>
   </div>
 
-  <h3>How fines are counted</h3>
+  <h3 id="how-fines-are-counted">How fines are counted</h3>
   <div class="about-grid about-grid-3">
     <div class="box"><h4>One decision, one count</h4><p>Each fine decision counts once, even when it imposed several fines or covered several infringements.</p></div>
     <div class="box"><h4>Imposed, not collected</h4><p>Amounts are the final, court-adjusted figures where a court has reduced them, and annulled fines are shown at &euro;0 in the money totals while still counting as a condemnation imposed. Totals are fines <strong>imposed</strong>, not money collected &mdash; many are still under appeal.</p></div>
     <div class="box"><h4>Outside the totals</h4><p>Apple&rsquo;s &euro;13bn Irish state-aid order is a recovery of unpaid tax, not a fine; national <em>competition</em>-authority fines are a different class of enforcer; and DPA fines below &euro;1m are excluded by a &ldquo;major&rdquo; threshold.</p></div>
   </div>
 
-  <h3>Sources and checking</h3>
+  <h3 id="sources-and-checking">Sources and checking</h3>
   <div class="about-grid about-grid-3">
     <div class="box"><h4>Checked against official sources</h4><p>The Commission&rsquo;s DSA supervision page was verified live; other entries rest on official Commission, DPC, CNIL and EDPB releases where available, otherwise on reputable secondary reporting.</p></div>
     <div class="box"><h4>Follow the source link</h4><p>Every case card links to its source &mdash; open the card and follow the link before relying on a status, an appeal, or a deadline.</p></div>
     <div class="box"><h4>Naming the grey areas</h4><p>Cases where something could not be verified are listed under &ldquo;What could not be verified&rdquo; below, on this page.</p></div>
   </div>
 
-  <h3>Entities</h3>
+  <h3 id="about-entities">Companies</h3>
   <div class="about-grid">
     <div class="box"><h4>Why Ireland appears so often</h4><p>Under the GDPR&rsquo;s one-stop-shop, cross-border cases against companies with their EU base in Ireland &mdash; Google, Meta, LinkedIn &mdash; are led by Ireland&rsquo;s Data Protection Commission, and Amazon&rsquo;s by Luxembourg.</p></div>
-    <div class="box"><h4>Other authorities still act</h4><p>Other authorities act mainly on cookies and ePrivacy, on local establishments, or as complainants, which is why a country such as Italy could still fine Meta directly under its ePrivacy rules.</p></div>
     <div class="box"><h4>What <em>anchoring</em> encompasses</h4><p>Anchoring is an umbrella question, not a standard economic metric: of the value these companies create in Europe, how much stays in Europe &mdash; in wages, suppliers, tax, skills and locally owned firms &mdash; and how much is captured elsewhere? There is no standard metric for it, and none of the six publishes a local-content share that would answer the question directly.</p></div>
     <div class="box"><h4>Where platform value is captured</h4><p><a href="https://ideas.repec.org/a/oup/cjrecs/v13y2020i1p55-76..html" target="_blank" rel="noopener">Kenney &amp; Zysman (2020)</a>, in the <em>Cambridge Journal of Regions, Economy and Society</em>, argue that leading platform firms &mdash; Amazon, Facebook and Google in their account &mdash; are reorganising the geography of value creation and capture, locally and globally: the platform giants are concentrated on the US West Coast, and platforms act at once as intermediaries, two-sided markets, data aggregators and leading users of AI.</p></div>
     <div class="box"><h4>Spillovers to Irish firms</h4><p><a href="http://ideas.repec.org/p/oec/ecoaac/16-en.html" target="_blank" rel="noopener">Di Ubaldo, Lawless &amp; Siedschlag (ESRI / OECD, 2018)</a>, using Irish firm-level data on manufacturing and services firms, found limited evidence or a negative link between the presence of foreign-owned firms and the productivity of domestic firms in the same industry or the same region. The positive spillovers came through supply-chain linkages, to domestic firms that themselves invest in R&amp;D.</p></div>
@@ -246,18 +248,18 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
     <div class="box"><h4>How concentrated the IP is</h4><p><a href="https://www.ucd.ie/newsandopinion/news/2025/may/7/ucdresearchexposesriskofirelandstaxmirage/" target="_blank" rel="noopener">UCD (2025)</a> reports research led by Aidan Regan, with Linus Zechlin and Lakshmi Menon, based on Moody&rsquo;s Orbis data: intangible assets held in Ireland rose from $386 billion in 2014 to almost $1 trillion by 2021, with 90% of them concentrated in just 80 Irish subsidiaries, almost all owned by US-based multinationals.</p></div>
   </div>
 
-  <h3>How the practices are classified</h3>
+  <h3 id="how-practices-are-classified">How practices are classified</h3>
   <p>There is no single standard taxonomy of platform conduct. The sources below have equal authoritative footing, yet label the same conduct differently.</p>
   <div class="about-grid about-grid-3">
-    <div class="box"><h4>The stable core: 2026 Article 102 Guidelines</h4><p>The European Commission&rsquo;s <a href="https://competition-policy.ec.europa.eu/about/news/commission-adopts-eu-guidelines-exclusionary-abuses-dominance-2026-09-03_en" target="_blank" rel="noopener">2026 Article 102 Guidelines</a>, adopted on 3 September 2026, give conduct-specific frameworks for exclusionary abuses including exclusive dealing, tying and bundling, access restrictions and self-preferencing. Anti-steering, parity clauses, use of business users&rsquo; data and restrictions on switching have no standalone framework there, and exploitative abuses are left outside the Guidelines altogether.</p></div>
-    <div class="box"><h4>OECD (2020): by business model</h4><p>The <a href="https://one.oecd.org/document/DAF/COMP/GF(2020)7/en/pdf" target="_blank" rel="noopener">OECD&rsquo;s 2020 report</a> organises abuse by business model: vertical integration, conglomerate or ecosystem models, and cross-subsidisation.</p></div>
-    <div class="box"><h4>Cr&eacute;mer et al. (2019): by policy problem</h4><p><a href="https://www.jftc.go.jp/cprc/koukai/sympo/2019/191212sympo2.pdf" target="_blank" rel="noopener">Cr&eacute;mer, de Montjoye and Schweitzer (2019)</a> organise it by policy problem: competition <em>for</em> the market, competition <em>in</em> the market, data, and mergers.</p></div>
-    <div class="box"><h4>DMA Articles 5&ndash;7: obligations, not abuses</h4><p>DMA Articles 5&ndash;7 are not a taxonomy of abuse at all, but a list of ex-ante obligations for designated gatekeepers, distilled from earlier cases.</p></div>
-    <div class="box"><h4>Academic writers: no agreed list</h4><p>Academic writers diverge further: some resist conduct lists because standard tests can misfire in two-sided markets, while others argue for ex-ante regulation alongside competition law.</p></div>
-    <div class="box"><h4>Only practices with tracker cases</h4><p>Family labels are filing aids, not rigid legal boxes: the same conduct can be exclusionary and exploitative at once. Only practices corresponding to tracker cases are included &mdash; predatory pricing, margin squeeze, conditional or loyalty rebates, standalone excessive pricing and standalone algorithmic discrimination are excluded, as no tracker case turns on them standalone. Ranking demotion sits within self-preferencing; app-store commissions within anti-steering and unfair terms.</p></div>
+    <div class="box"><h4>2026 Article 102 Guidelines</h4><p>The European Commission&rsquo;s <a href="https://competition-policy.ec.europa.eu/about/news/commission-adopts-eu-guidelines-exclusionary-abuses-dominance-2026-09-03_en" target="_blank" rel="noopener">2026 Article 102 Guidelines</a>, adopted on 3 September 2026, give conduct-specific frameworks for exclusionary abuses including exclusive dealing, tying and bundling, access restrictions and self-preferencing. Anti-steering, parity clauses, use of business users&rsquo; data and restrictions on switching have no standalone framework there, and exploitative abuses are left outside the Guidelines altogether.</p></div>
+    <div class="box"><h4>OECD (2020)</h4><p>The <a href="https://one.oecd.org/document/DAF/COMP/GF(2020)7/en/pdf" target="_blank" rel="noopener">OECD&rsquo;s 2020 report</a> organises abuse by business model: vertical integration, conglomerate or ecosystem models, and cross-subsidisation.</p></div>
+    <div class="box"><h4>Cr&eacute;mer et al. (2019)</h4><p><a href="https://www.jftc.go.jp/cprc/koukai/sympo/2019/191212sympo2.pdf" target="_blank" rel="noopener">Cr&eacute;mer, de Montjoye and Schweitzer (2019)</a> organise it by policy problem: competition <em>for</em> the market, competition <em>in</em> the market, data, and mergers.</p></div>
+    <div class="box"><h4>DMA Articles 5&ndash;7</h4><p>DMA Articles 5&ndash;7 are a list of ex-ante obligations for designated gatekeepers, distilled from earlier cases.</p></div>
+    <div class="box"><h4>Academic writers</h4><p>Academic writers diverge further: some resist conduct lists because standard tests can misfire in two-sided markets, while others argue for ex-ante regulation alongside competition law.</p></div>
+    <div class="box"><h4>Only practices with tracker cases</h4><p>Only practices corresponding to tracker cases are included; predatory pricing, margin squeeze, loyalty rebates, standalone excessive pricing and standalone algorithmic discrimination are excluded, as no tracker case turns on them.</p></div>
   </div>
 
-  <h3>What the status pills mean</h3>
+  <h3 id="what-the-status-pills-mean">What the status pills mean</h3>
   <div class="box about-pill-card">
     <p>Each case card carries a Stage pill, and an Outcome pill where one applies.</p>
     <div class="about-pill-tables">
@@ -313,7 +315,7 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
           <li><button type="button" data-footer-view="cases">Cases</button></li>
           <li><button type="button" data-footer-view="laws">Laws &amp; votes</button></li>
           <li><button type="button" data-footer-view="practices">Practices</button></li>
-          <li><button type="button" data-footer-view="companies">Entities</button></li>
+          <li><button type="button" data-footer-view="companies">Companies</button></li>
           <li><button type="button" data-footer-view="about">About</button></li>
         </ul>
       </nav>

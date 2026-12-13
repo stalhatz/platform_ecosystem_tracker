@@ -579,11 +579,11 @@ window.__tracker={
 };
 /* Scroll behaviour for a view change: smooth normally, instant when the
    reader prefers reduced motion. Every route into a view — navbar links,
-   the brand, footer Explore / About links, the chart "About" links, and
-   Back / Forward (popstate) — goes through showView(), so the scroll and
-   focus handling lives there alone (callers that do their own scrolling,
-   like scrollToCards() and goToLaw(), pass noScroll and reuse the same
-   helpers).
+   the brand, footer Explore / About links, the section-header "About"
+   links, and Back / Forward (popstate) — goes through showView(), so the
+   scroll and focus handling lives there alone (callers that do their own
+   scrolling, like scrollToCards() and goToLaw(), pass noScroll and reuse
+   the same helpers).
 
    The view-change auto-scroll applies only at viewport widths of 1024px
    or narrower, where the hero can fill the screen and hide the fact that
@@ -755,7 +755,27 @@ document.addEventListener('keydown',function(e){
   const fb=document.getElementById('footerBrandLink');
   if(fb) fb.addEventListener('click',function(e){ e.preventDefault(); showView('overview'); });
   document.querySelectorAll('[data-footer-view]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.footerView); }); });
-  document.querySelectorAll('[data-about-link]').forEach(function(b){ b.addEventListener('click',function(){ showView('about'); }); });
+  /* Links to an About subsection (one per section, on its own line
+     above the content block it explains — "How fines are counted"
+     above the "At a glance" charts, "What the status pills mean"
+     above the case cards, etc.): switch to About and scroll to that
+     heading specifically.
+     noScroll:true keeps showView from starting its own view-start scroll
+     (the ≤1024px auto-scroll) — this subsection scroll is the single
+     destination at every width, smooth normally and instant under
+     prefers-reduced-motion via viewScrollBehavior(), like scrollToCards().
+     The heading's scroll-margin-top in styles.css clears the navbar, and
+     focus moves to it (preventScroll) for keyboard / screen-reader users. */
+  document.querySelectorAll('[data-about-link]').forEach(function(b){ b.addEventListener('click',function(e){
+    e.preventDefault();
+    showView('about',{noScroll:true});
+    const target=document.getElementById(b.dataset.aboutLink);
+    if(!target){ scrollToViewStart('about'); return; }
+    if(!target.hasAttribute('tabindex')) target.setAttribute('tabindex','-1');
+    target.focus({preventScroll:true});
+    const behavior=viewScrollBehavior();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>target.scrollIntoView({behavior:behavior,block:'start'})));
+  }); });
 })();
 function scrollToCards(){
   /* noScroll:true is essential: showView() otherwise starts its own scroll

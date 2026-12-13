@@ -224,22 +224,14 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
 @media(max-width:860px){.charts{grid-template-columns:1fr}}
 .chart-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;height:100%}
 /* Equal heights for the two chart boxes: the grid stretches both boxes in a
-   row to the taller one, and the chart area flexes to absorb the difference,
-   so the About links in the box footers line up at the same bottom edge.
-   Both SVGs also share the same 560x300 viewBox — see renderCompany. */
+   row to the taller one, and the chart area flexes to absorb the difference
+   (e.g. the longer year title wrapping), keeping the two boxes equal height
+   at every width; on the single-column mobile layout each box is simply as
+   tall as its chart. Both SVGs also share the same 560x300 viewBox — see
+   renderCompany. */
 .chart-box>div[role="img"]{flex:1 1 auto;display:flex;align-items:center}
 .chart-box h3{margin:0 0 12px;font-size:17px;line-height:1.25}
 .chart-box .chart-sub{margin:0 0 12px;font-size:13px;color:var(--muted)}
-/* Chart-box footer: pinned to the bottom of the box (margin-top:auto inside
-   the flex column), so with the grid stretching both boxes to the same
-   height the About links always sit on the same line. The chart area above
-   flexes to absorb any height difference (e.g. the longer year title
-   wrapping), keeping the two boxes equal height at every width; on the
-   single-column mobile layout each box is simply as tall as its chart. */
-.chart-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
-.chart-about-link{background:none;border:0;padding:0;font:inherit;font-size:13.5px;font-weight:700;color:var(--link);cursor:pointer;text-align:left;text-decoration:none}
-.chart-about-link:hover{text-decoration:underline;text-underline-offset:3px}
-.chart-about-link:focus-visible{outline:2px solid var(--eu);outline-offset:2px;border-radius:2px}
 .chart-box svg{width:100%;height:auto;display:block}
 .chart-box svg text{font-family:"IBM Plex Sans",system-ui,sans-serif;fill:var(--ink)}
 .chart-box svg .muted-t{fill:var(--muted)}
@@ -472,7 +464,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .site-nav.is-collapsed.menu-open .nav-link.active{background:var(--inv-bg);color:var(--inv-fg)}
 .site-nav.is-collapsed.menu-open .nav-link.active:hover{background:var(--inv-bg);color:var(--inv-fg)}
 /* Fixed bar: keep scroll targets clear of it */
-.view-panel,#resultsBar,.controls{scroll-margin-top:92px}
+.view-panel,#resultsBar,.controls,#view-about>h3[id]{scroll-margin-top:92px}
 @media(max-width:640px){
   .site-nav-inner{min-height:0;padding-top:calc(16px - var(--nav-p)*7px);padding-bottom:calc(16px - var(--nav-p)*7px);gap:6px 16px}
   .site-brand{font-size:calc(17.5px - var(--nav-p)*1px);padding:calc(9px - var(--nav-p)*2px) 0}
@@ -485,7 +477,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    sets tabindex="-1" and focuses with preventScroll): the focus moves
    the keyboard / screen-reader position to the new view, it is not an
    interactive control, so it carries no visible outline. */
-.view-panel h2[tabindex="-1"]:focus{outline:none}
+.view-panel h2[tabindex="-1"]:focus,#view-about>h3[id][tabindex="-1"]:focus{outline:none}
 /* The bottom margin was 4px, which squeezed the heading against the content
    below it (the mode switch / intro text) and made the strip look cut off;
    18px gives the heading clear air underneath on every view. */
@@ -502,6 +494,26 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .focus-strip-with-sub{align-items:flex-start}
 .focus-heading{min-width:0}
 .section-sub{margin:7px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted);max-width:65ch}
+/* Information-icon link to the About subsection that explains a
+   section's method ("How fines are counted" above the charts, "What
+   the status pills mean" above the case cards, and so on): one per
+   section, on its own line directly above the content block it
+   explains — after the section header and any controls or filters,
+   before the content itself — right-aligned to that block's right
+   edge, so it belongs to the content rather than to the header (whose
+   right side carries only monospace hints and counts). The tighter
+   8px below ties the link to the block under it. Regular-weight sans
+   because it is a footnote to the content, not a call to action;
+   extra vertical padding on narrow screens makes it a comfortable
+   touch target. The label sits in a span so the flex gap separates
+   only icon from label, never words inside the label (the Entities
+   label carries an italic word). */
+.about-link-row{display:flex;justify-content:flex-end;margin:0 0 8px}
+.about-info-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:400;color:var(--link);text-decoration:none;white-space:nowrap}
+.about-info-link svg{width:15px;height:15px;flex:0 0 auto}
+.about-info-link:hover{text-decoration:underline;text-underline-offset:3px}
+.about-info-link:focus-visible{outline:2px solid var(--eu);outline-offset:2px;border-radius:2px}
+@media(max-width:700px){.about-info-link{padding:7px 0}}
 .results-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--inv-bg);color:var(--inv-fg);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
 .results-bar strong{font-size:16px}
 .results-bar .rb-note{opacity:.85;font-size:13px}
