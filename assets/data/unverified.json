@@ -5,6 +5,13 @@
   },
   {
     "title": "Other open questions",
-    "body": "• Whether Apple appealed the 8 Jul 2026 gatekeeper-designation dismissal to the Court of Justice. • Whether Google appealed the CNIL €325m fine itself (injunction closure is confirmed). • Meta Marketplace appeal — no final merits judgment found as of Aug 2026. • NVIDIA T-15/25 — pending, no hearing/judgment found. • Any claim of a formal Commission CUDA investigation into NVIDIA is <strong>not corroborated</strong> — only informal fact-finding/RFIs are. • Garante Meta €805m: official Garante page not directly retrieved; figures are from secondary sources citing Provvedimento 815 (doc. web 10321455)."
+    "items": [
+      "Whether Apple appealed the 8 Jul 2026 gatekeeper-designation dismissal to the Court of Justice.",
+      "Whether Google appealed the CNIL €325m fine itself (injunction closure is confirmed).",
+      "Meta Marketplace appeal — no final merits judgment found as of Aug 2026.",
+      "NVIDIA T-15/25 — pending, no hearing/judgment found.",
+      "Any claim of a formal Commission CUDA investigation into NVIDIA is <strong>not corroborated</strong> — only informal fact-finding/RFIs are.",
+      "Garante Meta €805m: official Garante page not directly retrieved; figures are from secondary sources citing Provvedimento 815 (doc. web 10321455)."
+    ]
   }
 ]

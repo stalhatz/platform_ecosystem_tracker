@@ -187,6 +187,10 @@ button.chip-link:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 details+details{margin-top:8px}
 summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+/* Bullet list inside a "What could not be verified" collapsible (entries
+   with an items array): same muted 14px as the plain-body entries. */
+.unverified-items{margin:8px 0 2px;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.6}
+.unverified-items li+li{margin-top:6px}
 /* --- Site footer: a proper full-width footer replacing the old one-line
    .footer box. It sits outside <main>, on the chrome colours
    (--chrome-bg / --chrome-fg: deep navy in light mode, pale EU blue in

@@ -1497,7 +1497,8 @@ function renderNews(){
     grid.appendChild(a);
   });
 }
-/* --- What could not be verified: title + body pairs for the About page list, rendered into #unverifiedList on load --- */
+/* --- What could not be verified: title + body pairs for the About page list, rendered into #unverifiedList on load.
+   An entry may carry an items array instead of a body; its points render as a vertical bullet list. --- */
 let UNVERIFIED;
 function renderUnverified(){
   var container=document.getElementById('unverifiedList');
@@ -1507,10 +1508,21 @@ function renderUnverified(){
     var summary=document.createElement('summary');
     summary.textContent=entry.title;
     details.appendChild(summary);
-    var p=document.createElement('p');
-    p.setAttribute('style','color:var(--muted);font-size:14px');
-    p.innerHTML=entry.body;
-    details.appendChild(p);
+    if(Array.isArray(entry.items)){
+      var ul=document.createElement('ul');
+      ul.className='unverified-items';
+      entry.items.forEach(function(item){
+        var li=document.createElement('li');
+        li.innerHTML=item;
+        ul.appendChild(li);
+      });
+      details.appendChild(ul);
+    }else{
+      var p=document.createElement('p');
+      p.setAttribute('style','color:var(--muted);font-size:14px');
+      p.innerHTML=entry.body;
+      details.appendChild(p);
+    }
     container.appendChild(details);
   });
 }
