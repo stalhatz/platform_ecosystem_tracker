@@ -21,11 +21,39 @@
      as a pair (dark panel / white text in light, light panel / dark text
      in dark) so the two are never mixed across themes. */
   --highlight-bg:#ffcc00; --highlight-fg:#121a26;
+  /* ⓘ About-subsection links, theme-split: in light mode deep EU navy
+     (#003078, the --eu value) text with a thick yellow underline,
+     echoing the hero's "Updates regularly" — navy reads bluer than the
+     near-black body ink, and the yellow does its work as a line, since
+     as text on a light background it would be illegible. In dark mode
+     the treatment inverts: the icon and text themselves take the site
+     yellow (--yellow) and the underline is removed entirely (see the
+     dark override by .about-info-link span below), where the thick
+     yellow line read as exuberant against the dark background. */
+  --info-link-fg:#003078;
   --inv-bg:#121a26; --inv-fg:#ffffff;
+  /* Chrome pair: the page furniture — navbar (scrolled state), footer and
+     burger menu panel — shares one background/foreground pair per theme,
+     so the bar the reader scrolls under and the footer they land on are
+     the same material in both themes. Light mode: deep navy with white
+     text (the footer's long-standing colour, now also the navbar's).
+     Dark mode: pale EU blue — a desaturated tint, deliberately not the
+     near-white the inverted footer used to flip to, which glowed against
+     dark content — with dark navy text. The supporting tokens (muted
+     foreground, hover wash, hairline, accent, active-pill pair, Muse
+     mark) are all chosen against --chrome-bg, never against the page
+     background. This is separate from --inv-*: inverted content elements
+     such as the hero meta-box keep flipping as before. */
+  --chrome-bg:#121a26; --chrome-fg:#ffffff; --chrome-fg-muted:#ced3d9;
+  --chrome-hover:#243144; --chrome-line:#2c3a4d; --chrome-accent:#ffcc00;
+  --chrome-pill-bg:#ffcc00; --chrome-pill-fg:#121a26; --chrome-muse:#5aa9ff;
   --radius:14px;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0e1319; --surface:#161e28; --surface2:#1c2633; --ink:#eef2f7; --muted:#9aa8b8; --line:#2a3646; --chip:#223044; --eu:#7fb0ff; --link:#8ab6ff; --inv-bg:#eef2f7; --inv-fg:#121a26; }
+  :root{ --bg:#0e1319; --surface:#161e28; --surface2:#1c2633; --ink:#eef2f7; --muted:#9aa8b8; --line:#2a3646; --chip:#223044; --eu:#7fb0ff; --link:#8ab6ff; --inv-bg:#eef2f7; --inv-fg:#121a26; --info-link-fg:#ffcc00;
+    --chrome-bg:#b7c9e2; --chrome-fg:#121a26; --chrome-fg-muted:#333d4c;
+    --chrome-hover:#a2b8d5; --chrome-line:#8fa8c8; --chrome-accent:#004494;
+    --chrome-pill-bg:#121a26; --chrome-pill-fg:#ffffff; --chrome-muse:#0057b8; }
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55}
@@ -160,54 +188,55 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:12p
 details+details{margin-top:8px}
 summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
 /* --- Site footer: a proper full-width footer replacing the old one-line
-   .footer box. It sits outside <main>, on the inverted panel colours
-   (--inv-bg / --inv-fg flip as a pair, so it is dark navy in light mode
-   and light in dark mode, like the .meta-box). Structure: brand column
+   .footer box. It sits outside <main>, on the chrome colours
+   (--chrome-bg / --chrome-fg: deep navy in light mode, pale EU blue in
+   dark mode — the same pair the scrolled navbar and burger panel use,
+   so the page's top and bottom furniture match). Structure: brand column
    with the logo mark, an Explore column whose buttons switch views
    (wired in app.js via data-footer-view), and a "This snapshot" column
    carrying the old footer's info — last-updated date, the will-move
    warning and the About link — laid out as a small facts list. The
    closing credit line sits under a hairline at the very end. --- */
-.site-footer{margin-top:48px;background:var(--inv-bg);color:var(--inv-fg);padding:40px 0 max(30px,env(safe-area-inset-bottom,0px))}
+.site-footer{margin-top:48px;background:var(--chrome-bg);color:var(--chrome-fg);padding:40px 0 max(30px,env(safe-area-inset-bottom,0px))}
 .footer-main{display:grid;grid-template-columns:1.35fr .55fr 1fr;gap:36px}
 @media(max-width:860px){.footer-main{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.footer-main{grid-template-columns:1fr;gap:28px}}
-.footer-logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--inv-fg)}
+.footer-logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--chrome-fg)}
 .footer-logo:hover{text-decoration:underline;text-underline-offset:3px}
-.footer-logo:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:10px}
-.footer-logo-mark{flex:none;display:inline-flex;border-radius:9px;box-shadow:0 0 0 1px color-mix(in srgb,var(--inv-fg) 22%,transparent)}
+.footer-logo:focus-visible{outline:2px solid var(--chrome-accent);outline-offset:3px;border-radius:10px}
+.footer-logo-mark{flex:none;display:inline-flex;border-radius:9px;box-shadow:0 0 0 1px color-mix(in srgb,var(--chrome-fg) 22%,transparent)}
 .footer-logo-mark svg{display:block}
 .footer-logo-text{font-family:"Newsreader",serif;font-weight:800;font-size:21px;letter-spacing:-.01em;line-height:1.2}
-.footer-logo-text span{color:var(--yellow)}
-@media(prefers-color-scheme:dark){.footer-logo-text span{color:#004494}.footer-logo:focus-visible,.footer-nav button:focus-visible,.footer-muse:focus-visible{outline-color:#004494}}
-.footer-tagline{margin:14px 0 0;font-size:14px;line-height:1.6;color:color-mix(in srgb,var(--inv-fg) 78%,transparent);max-width:36ch}
-.footer-companies{margin:10px 0 0;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.04em;color:color-mix(in srgb,var(--inv-fg) 60%,transparent)}
-.site-footer h3{margin:2px 0 12px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--inv-fg) 62%,transparent)}
+.footer-logo-text span{color:var(--chrome-accent)}
+.footer-tagline{margin:14px 0 0;font-size:14px;line-height:1.6;color:color-mix(in srgb,var(--chrome-fg) 82%,transparent);max-width:36ch}
+.footer-companies{margin:10px 0 0;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.04em;color:color-mix(in srgb,var(--chrome-fg) 68%,transparent)}
+.site-footer h3{margin:2px 0 12px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--chrome-fg) 70%,transparent)}
 .footer-nav{list-style:none;margin:0;padding:0;display:grid;gap:2px;justify-items:start}
-.footer-nav button{background:none;border:0;padding:5px 0;font:inherit;font-size:14px;font-weight:600;color:var(--inv-fg);cursor:pointer;text-align:left}
+.footer-nav button{background:none;border:0;padding:5px 0;font:inherit;font-size:14px;font-weight:600;color:var(--chrome-fg);cursor:pointer;text-align:left}
 .footer-nav button:hover{text-decoration:underline;text-underline-offset:3px}
-.footer-nav button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-radius:3px}
+.footer-nav button:focus-visible{outline:2px solid var(--chrome-accent);outline-offset:2px;border-radius:3px}
 .footer-facts{margin:0 0 12px;display:grid;gap:8px}
 .footer-facts div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:baseline}
-.footer-facts dt{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:color-mix(in srgb,var(--inv-fg) 62%,transparent)}
+.footer-facts dt{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:color-mix(in srgb,var(--chrome-fg) 70%,transparent)}
 .footer-facts dd{margin:0;font-size:13.5px;font-weight:600}
-.footer-snapshot p{margin:0;font-size:13.5px;line-height:1.6;color:color-mix(in srgb,var(--inv-fg) 78%,transparent)}
+.footer-snapshot p{margin:0;font-size:13.5px;line-height:1.6;color:color-mix(in srgb,var(--chrome-fg) 82%,transparent)}
 .footer-snapshot p+p{margin-top:8px}
-.footer-snapshot a{color:var(--inv-fg);font-weight:600}
-.footer-credit{margin-top:36px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--inv-fg) 20%,transparent)}
-.footer-credit p{margin:0;font-size:13.5px;line-height:1.6;color:color-mix(in srgb,var(--inv-fg) 78%,transparent)}
-.footer-muse{display:inline-flex;align-items:center;gap:5px;color:var(--inv-fg);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.footer-snapshot a{color:var(--chrome-fg);font-weight:600}
+.footer-credit{margin-top:36px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--chrome-fg) 20%,transparent)}
+.footer-credit p{margin:0;font-size:13.5px;line-height:1.6;color:color-mix(in srgb,var(--chrome-fg) 82%,transparent)}
+.footer-muse{display:inline-flex;align-items:center;gap:5px;color:var(--chrome-fg);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .footer-muse:hover{text-decoration-thickness:2px}
-.footer-muse:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-radius:3px}
+.footer-muse:focus-visible{outline:2px solid var(--chrome-accent);outline-offset:2px;border-radius:3px}
 /* Muse logo in the credit line: the M-spark itself, with no disc or
    background behind it — it sits directly against the footer background.
    The viewBox in the markup is cropped tight to the spark, so at
    34×22px it reads clearly larger than the old 20px badge. It is stroked
-   in currentColor, coloured here against the footer: a lightened blue
-   (#5aa9ff) that stands out on the dark footer in light mode, and the
-   mark's original blue (#0082ff) on the light footer in dark mode. */
-.muse-icon{width:34px;height:22px;flex:none;display:block;color:#5aa9ff}
-@media(prefers-color-scheme:dark){.muse-icon{color:#0082ff}}
+   in currentColor, coloured here against the footer via --chrome-muse:
+   a lightened blue (#5aa9ff) that stands out on the navy footer in light
+   mode, and a deepened blue (#0057b8) on the pale-blue footer in dark
+   mode, where the mark's original #0082ff would sit too close in value
+   to the background. */
+.muse-icon{width:34px;height:22px;flex:none;display:block;color:var(--chrome-muse)}
 .hidden{display:none!important}
 .count{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
 /* Chart hint above the charts: two wordings, one per input type.
@@ -418,18 +447,26 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    110px of scroll (a deliberately short range: the bar settles into
    its opaque state almost immediately, instead of fading in over the
    whole hero height as before) — and every visual property is a direct
-   function of it: the surface background fades in, the scrim, text
-   shadows and white text fade out / over to the ink colours, the
-   hairline and shadow fade in, all in exact proportion to how far the
-   page has scrolled within that short range, never a jump. The bar also starts taller and more spacious — taller inner
+   function of it: the chrome background (--chrome-bg, the footer's
+   colour) fades in, the scrim and text shadows fade out, the white
+   hero text cross-fades to --chrome-fg (in light mode that is white
+   too, so the text simply stays white; in dark mode it crosses to dark
+   navy as the pale blue arrives, and the GAFAMN span from yellow to EU
+   blue), the hairline and shadow fade in, all in exact proportion to
+   how far the page has scrolled within that short range, never a jump. The bar also starts taller and more spacious — taller inner
    height, more vertical padding, slightly larger brand and links —
    and tightens to its compact height over the same scroll range.
-   In the fully scrolled state the bar is exactly the previous classical
-   bar: opaque surface background, 1px neutral hairline underneath, and
-   the current page shown by a filled pill sitting in the middle of the
-   bar with clear space above and below it. The hero carries extra top
+   In the fully scrolled state the bar is the footer's twin: opaque
+   chrome background, 1px chrome hairline underneath, and the current
+   page shown by a filled pill (--chrome-pill-bg / --chrome-pill-fg:
+   yellow with dark text on the navy bar, navy with white text on the
+   pale-blue bar) sitting in the middle of the bar with clear space
+   above and below it. The pill starts as the old white pill over the
+   hero; its text flips late in the range (the clamp below) rather than
+   cross-fading through the background's mid-tone, where neither dark
+   nor white text would read. The hero carries extra top
    padding (see .hero-compact) so its content starts below the fixed bar. */
-.site-nav{--nav-p:0;position:fixed;top:0;left:0;right:0;z-index:40;background-color:color-mix(in srgb,var(--surface) calc(var(--nav-p)*100%),transparent);border-bottom:1px solid color-mix(in srgb,var(--line) calc(var(--nav-p)*100%),transparent);box-shadow:0 6px 20px rgba(10,18,32,calc(var(--nav-p)*.13))}
+.site-nav{--nav-p:0;position:fixed;top:0;left:0;right:0;z-index:40;background-color:color-mix(in srgb,var(--chrome-bg) calc(var(--nav-p)*100%),transparent);border-bottom:1px solid color-mix(in srgb,var(--chrome-line) calc(var(--nav-p)*100%),transparent);box-shadow:0 6px 20px rgba(10,18,32,calc(var(--nav-p)*.13))}
 .site-nav::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,24,.45) 0%,rgba(7,13,24,0) 100%);opacity:calc(1 - var(--nav-p));pointer-events:none}
 .site-nav-inner{position:relative;z-index:1;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px 28px;min-height:calc(88px - var(--nav-p)*28px);padding-top:calc(18px - var(--nav-p)*10px);padding-bottom:calc(18px - var(--nav-p)*10px)}
 /* The brand must NOT be a flex box: as a flex container its text runs
@@ -437,32 +474,33 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    the spaces at their edges are stripped, rendering "EU vsGAFAMNTracker"
    — most noticeable at mobile sizes. Plain inline-block keeps normal
    inline text layout, so the spaces around GAFAMN survive. */
-.site-brand{display:inline-block;font-family:"Newsreader",serif;font-weight:800;font-size:calc(18.5px - var(--nav-p)*1px);letter-spacing:-.01em;color:color-mix(in srgb,var(--ink) calc(var(--nav-p)*100%),#ffffff);text-decoration:none;line-height:1.25;padding:calc(10px - var(--nav-p)*2px) 0;white-space:nowrap;transform:translateY(calc(var(--nav-p)*2px));text-shadow:0 1px 10px rgba(7,13,24,calc((1 - var(--nav-p))*.55))}
-.site-brand span{color:color-mix(in srgb,var(--eu) calc(var(--nav-p)*100%),var(--yellow))}
+.site-brand{display:inline-block;font-family:"Newsreader",serif;font-weight:800;font-size:calc(18.5px - var(--nav-p)*1px);letter-spacing:-.01em;color:color-mix(in srgb,var(--chrome-fg) calc(var(--nav-p)*100%),#ffffff);text-decoration:none;line-height:1.25;padding:calc(10px - var(--nav-p)*2px) 0;white-space:nowrap;transform:translateY(calc(var(--nav-p)*2px));text-shadow:0 1px 10px rgba(7,13,24,calc((1 - var(--nav-p))*.55))}
+.site-brand span{color:color-mix(in srgb,var(--chrome-accent) calc(var(--nav-p)*100%),var(--yellow))}
 .site-brand:hover{text-decoration:underline;text-underline-offset:3px}
 .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
-.nav-link{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;border-radius:999px;color:color-mix(in srgb,var(--muted) calc(var(--nav-p)*100%),#eef2f7);font:inherit;font-size:14.5px;font-weight:600;padding:calc(10px - var(--nav-p)*2px) calc(14px - var(--nav-p)*1px);cursor:pointer;text-decoration:none;line-height:1.25;text-shadow:0 1px 8px rgba(7,13,24,calc((1 - var(--nav-p))*.5))}
-.nav-link:hover{color:color-mix(in srgb,var(--ink) calc(var(--nav-p)*100%),#ffffff);background:color-mix(in srgb,var(--surface2) calc(var(--nav-p)*100%),rgba(255,255,255,.16))}
-.nav-link.active{background:color-mix(in srgb,var(--inv-bg) calc(var(--nav-p)*100%),#ffffff);color:color-mix(in srgb,var(--inv-fg) calc(var(--nav-p)*100%),#121a26);text-shadow:none}
-.nav-link.active:hover{background:color-mix(in srgb,var(--inv-bg) calc(var(--nav-p)*100%),#ffffff);color:color-mix(in srgb,var(--inv-fg) calc(var(--nav-p)*100%),#121a26)}
-.nav-link:focus-visible,.site-brand:focus-visible{outline:2px solid color-mix(in srgb,var(--eu) calc(var(--nav-p)*100%),var(--yellow));outline-offset:2px}
+.nav-link{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;border-radius:999px;color:color-mix(in srgb,var(--chrome-fg-muted) calc(var(--nav-p)*100%),#eef2f7);font:inherit;font-size:14.5px;font-weight:600;padding:calc(10px - var(--nav-p)*2px) calc(14px - var(--nav-p)*1px);cursor:pointer;text-decoration:none;line-height:1.25;text-shadow:0 1px 8px rgba(7,13,24,calc((1 - var(--nav-p))*.5))}
+.nav-link:hover{color:color-mix(in srgb,var(--chrome-fg) calc(var(--nav-p)*100%),#ffffff);background:color-mix(in srgb,var(--chrome-hover) calc(var(--nav-p)*100%),rgba(255,255,255,.16))}
+.nav-link.active{background:color-mix(in srgb,var(--chrome-pill-bg) calc(var(--nav-p)*100%),#ffffff);color:color-mix(in srgb,var(--chrome-pill-fg) calc(clamp(0,(var(--nav-p) - .55)*20,1)*100%),#121a26);text-shadow:none}
+.nav-link.active:hover{background:color-mix(in srgb,var(--chrome-pill-bg) calc(var(--nav-p)*100%),#ffffff);color:color-mix(in srgb,var(--chrome-pill-fg) calc(clamp(0,(var(--nav-p) - .55)*20,1)*100%),#121a26)}
+.nav-link:focus-visible,.site-brand:focus-visible{outline:2px solid color-mix(in srgb,var(--chrome-accent) calc(var(--nav-p)*100%),var(--yellow));outline-offset:2px}
 .nav-link .nav-count{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;color:inherit;opacity:.65;margin-left:5px}
 /* Burger collapse — when the brand and the link row no longer fit on
    one line with clear space between them, the script adds .is-collapsed
    (it measures the real rendered widths, so the switch happens exactly
    when the links would touch the title, at any viewport or font size):
    the row is replaced by a burger button, and the links open in a
-   solid panel under the bar — always in the opaque ink colours, so the
-   panel reads the same over the hero as it does over page content. */
-.nav-burger{display:none;flex:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;border:1px solid color-mix(in srgb,var(--line) calc(var(--nav-p)*100%),rgba(255,255,255,.38));background:color-mix(in srgb,var(--surface2) calc(var(--nav-p)*100%),rgba(255,255,255,.12));color:color-mix(in srgb,var(--ink) calc(var(--nav-p)*100%),#ffffff);cursor:pointer;padding:0}
-.nav-burger:focus-visible{outline:2px solid color-mix(in srgb,var(--eu) calc(var(--nav-p)*100%),var(--yellow));outline-offset:2px}
+   solid panel under the bar — always in the opaque chrome colours, so
+   the panel matches the footer and reads the same over the hero as it
+   does over page content. */
+.nav-burger{display:none;flex:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;border:1px solid color-mix(in srgb,var(--chrome-line) calc(var(--nav-p)*100%),rgba(255,255,255,.38));background:color-mix(in srgb,var(--chrome-hover) calc(var(--nav-p)*100%),rgba(255,255,255,.12));color:color-mix(in srgb,var(--chrome-fg) calc(var(--nav-p)*100%),#ffffff);cursor:pointer;padding:0}
+.nav-burger:focus-visible{outline:2px solid color-mix(in srgb,var(--chrome-accent) calc(var(--nav-p)*100%),var(--yellow));outline-offset:2px}
 .site-nav.is-collapsed .nav-burger{display:inline-flex}
 .site-nav.is-collapsed .nav-links{display:none}
-.site-nav.is-collapsed.menu-open .nav-links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(10,18,32,.18);padding:10px 20px 14px}
-.site-nav.is-collapsed.menu-open .nav-link{color:var(--muted);text-shadow:none;text-align:left;justify-content:flex-start;padding:11px 13px;font-size:15px}
-.site-nav.is-collapsed.menu-open .nav-link:hover{color:var(--ink);background:var(--surface2)}
-.site-nav.is-collapsed.menu-open .nav-link.active{background:var(--inv-bg);color:var(--inv-fg)}
-.site-nav.is-collapsed.menu-open .nav-link.active:hover{background:var(--inv-bg);color:var(--inv-fg)}
+.site-nav.is-collapsed.menu-open .nav-links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:var(--chrome-bg);border-bottom:1px solid var(--chrome-line);box-shadow:0 18px 30px rgba(10,18,32,.18);padding:10px 20px 14px}
+.site-nav.is-collapsed.menu-open .nav-link{color:var(--chrome-fg-muted);text-shadow:none;text-align:left;justify-content:flex-start;padding:11px 13px;font-size:15px}
+.site-nav.is-collapsed.menu-open .nav-link:hover{color:var(--chrome-fg);background:var(--chrome-hover)}
+.site-nav.is-collapsed.menu-open .nav-link.active{background:var(--chrome-pill-bg);color:var(--chrome-pill-fg)}
+.site-nav.is-collapsed.menu-open .nav-link.active:hover{background:var(--chrome-pill-bg);color:var(--chrome-pill-fg)}
 /* Fixed bar: keep scroll targets clear of it */
 .view-panel,#resultsBar,.controls,#view-about>h3[id]{scroll-margin-top:92px}
 @media(max-width:640px){
@@ -509,10 +547,23 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    only icon from label, never words inside the label (the Entities
    label carries an italic word). */
 .about-link-row{display:flex;justify-content:flex-end;margin:0 0 8px}
-.about-info-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:400;color:var(--link);text-decoration:none;white-space:nowrap}
+.about-info-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:400;color:var(--info-link-fg);text-decoration:none;white-space:nowrap}
 .about-info-link svg{width:15px;height:15px;flex:0 0 auto}
-.about-info-link:hover{text-decoration:underline;text-underline-offset:3px}
-.about-info-link:focus-visible{outline:2px solid var(--eu);outline-offset:2px;border-radius:2px}
+/* Light mode: thick yellow underline under the label only, not the
+   icon — the same 3px / 4px offset as the hero's .lede .u-yellow,
+   skip-ink off so the line stays solid under descenders. Hover
+   thickens it to 5px — a text-decoration change, so nothing shifts. */
+.about-info-link span{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.about-info-link:hover span{text-decoration-thickness:5px}
+/* Dark mode: no underline at rest — the yellow icon/text
+   (--info-link-fg) carries the link on its own. Hover adds back a
+   thin 1px underline as the affordance; focus keeps the 2px outline
+   in --info-link-fg (yellow in dark, navy in light). */
+@media(prefers-color-scheme:dark){
+  .about-info-link span{text-decoration:none}
+  .about-info-link:hover span{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:1px;text-underline-offset:4px}
+}
+.about-info-link:focus-visible{outline:2px solid var(--info-link-fg);outline-offset:2px;border-radius:2px}
 @media(max-width:700px){.about-info-link{padding:7px 0}}
 .results-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--inv-bg);color:var(--inv-fg);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
 .results-bar strong{font-size:16px}
