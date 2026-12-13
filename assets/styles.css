@@ -13,7 +13,7 @@
    <svg> in the markup (see the h1 em rule below), so no path, cascade
    order or background-image handling can lose it. */
 :root{
-  --bg:#f4f5f3; --surface:#ffffff; --surface2:#eef1ee; --ink:#121a26; --muted:#5a6575; --line:#dde1da;
+  --bg:#f4f5f3; --bg-gradient-start:#e0eaf6; --bg-gradient-end:#f2f4f7; --surface:#ffffff; --surface2:#eef1ee; --ink:#121a26; --muted:#5a6575; --line:#dde1da;
   --eu:#003078; --eu2:#004494; --link:#004494; --yellow:#ffcc00; --red:#b42318; --green:#067647; --amber:#b54708; --chip:#e8edf3;
   /* Fixed-contrast pairs: foreground is always paired with its own background
      and never inherits a theme-flipped colour. --highlight-fg stays dark in
@@ -50,13 +50,37 @@
   --radius:14px;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0e1319; --surface:#161e28; --surface2:#1c2633; --ink:#eef2f7; --muted:#9aa8b8; --line:#2a3646; --chip:#223044; --eu:#7fb0ff; --link:#8ab6ff; --inv-bg:#eef2f7; --inv-fg:#121a26; --info-link-fg:#ffcc00;
+  :root{ --bg:#0e1319; --bg-gradient-start:#182434; --bg-gradient-end:#0e1319; --surface:#161e28; --surface2:#1c2633; --ink:#eef2f7; --muted:#9aa8b8; --line:#2a3646; --chip:#223044; --eu:#7fb0ff; --link:#8ab6ff; --inv-bg:#eef2f7; --inv-fg:#121a26; --info-link-fg:#ffcc00;
     --chrome-bg:#b7c9e2; --chrome-fg:#121a26; --chrome-fg-muted:#333d4c;
     --chrome-hover:#a2b8d5; --chrome-line:#8fa8c8; --chrome-accent:#004494;
     --chrome-pill-bg:#121a26; --chrome-pill-fg:#ffffff; --chrome-muse:#0057b8; }
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55}
+/* Page background: a very subtle, mostly horizontal linear gradient,
+   uniform over the full document height. In light mode
+   --bg-gradient-start is a navy/EU-blue tinted off-white aligned with
+   the site navy --ink (#121a26) and EU blue --eu (#003078)
+   (#e0eaf6, a pale blue — deliberately not pure white), and
+   --bg-gradient-end (#f2f4f7) is that same navy tint heavily
+   desaturated, almost a very bright grey, so the fall of light stays
+   in one hue family instead of easing into the green-grey --bg base;
+   in dark mode the start keeps the blue cast a few units lighter
+   than --bg and the end is --bg itself. Either way the effect is
+   atmosphere, not a visible
+   band, and text contrast is effectively unchanged. At 105deg —
+   tilted 15deg off horizontal — the start colour sits toward the
+   upper-left and eases to --bg-gradient-end toward the
+   lower-right, broadly the same at every scroll position from
+   below the hero to the footer — no fixed-height extent and no
+   held-flat stops, so nothing is spent behind the hero and there is
+   no seam where the gradient ends. Cards, chart boxes, modals,
+   navbar, hero and footer keep their own flat surfaces; this lives
+   on the body alone. The html background is the flat base colour:
+   it stops the body background being propagated to the canvas (which
+   would size and position the gradient against the viewport instead
+   of the document) and gives overscroll the settled base colour. */
+html{background:var(--bg)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(105deg,var(--bg-gradient-start),var(--bg-gradient-end));color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55}
 a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
 .top{position:relative;overflow:hidden;background-color:#0b1420;color:#fff;border-bottom:1px solid #0b1420}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:0;pointer-events:none}
@@ -748,10 +772,15 @@ select#tagSelect{min-width:220px;max-width:100%}
    single outbound link: the article's own preview/share image, downloaded
    into assets/, fills the card as an <img class="news-bg"> (an <img>, not
    a CSS background, for the same reason as the hero photo — CSS url()s to
-   local files get rewritten by the served build), a dark gradient scrim
-   rises from the bottom, and the source, date and headline sit on it in
-   white. The scrim and text colours are fixed pairs, not theme colours,
-   so the cards read the same in light and dark mode. --- */
+   local files get rewritten by the served build), a gradient scrim rises
+   from the bottom, and the source, date and headline sit on it. The
+   scrim follows the theme: in light mode it is a slate-50 gradient with
+   a masked progressive backdrop blur and a gloss reflection —
+   transparent at the top so the photo shows, near-opaque where the text
+   sits — with dark slate text, so the cards sit at the page's own
+   lightness instead of three dark slabs the eye has to adapt to; in
+   dark mode the original dark scrim with white text is restored by the
+   prefers-color-scheme override below the base rules. --- */
 .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
 @media(max-width:900px){.news-grid{grid-template-columns:1fr}}
 /* Corner construction — deliberately NOT the case-card construction, and
@@ -772,11 +801,19 @@ select#tagSelect{min-width:220px;max-width:100%}
    its own layer, painted above the photo and antialiased exactly like
    a case card's border; it is sized with inset:-1px so it sits exactly
    where the card's border sat, reserving the same 1px in layout;
-   (3) the card's own dark background still paints the outer radius, so
-   the fill layers' corner pixels blend toward the card, not the page. */
-.news-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;border:1px solid transparent;border-radius:var(--radius);overflow:hidden;background:#0b1420;color:#fff;text-decoration:none;isolation:isolate;transition:box-shadow .18s ease,transform .18s ease}
+   (3) the card's own background (white in light mode, dark navy in dark)
+   still paints the outer radius, so the fill layers' corner pixels blend
+   toward the card, not the page. */
+/* Light-mode glass treatment: soft shadow on the card, and the frame
+   layer (::before) carries the rgba(15,23,42,.10) border — instead of a
+   border on the card itself, per the corner construction above — plus
+   the inset top highlight (which the full-bleed photo would cover if it
+   sat only on the card) and the subtle 135deg gloss reflection over the
+   upper image. The gloss fades to transparent by 60%, so where it
+   reaches the text at the bottom it is a ~1% white veil at most. */
+.news-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;border:1px solid transparent;border-radius:var(--radius);overflow:hidden;background:var(--surface);color:#0f172a;text-decoration:none;isolation:isolate;box-shadow:0 16px 36px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.35);transition:box-shadow .18s ease,transform .18s ease}
 @media(max-width:900px){.news-card{min-height:380px}}
-.news-card::before{content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none;border:1px solid var(--line);border-radius:var(--radius);transition:border-color .18s ease,border-width .18s ease}
+.news-card::before{content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none;border:1px solid rgba(15,23,42,.10);border-radius:var(--radius);background-image:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 40%,transparent 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:border-color .18s ease,border-width .18s ease}
 /* Hover frame — a 1.5px line in the muted tone, drawn as an overlay so
    the card never grows or jitters. Two layers, neither of which affects
    layout: (1) an inset box-shadow on the card itself — painted by the
@@ -790,20 +827,45 @@ select#tagSelect{min-width:220px;max-width:100%}
    — so the hover reads clearly even where the photo is busy or light. */
 .news-card:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--muted),0 8px 24px rgba(10,18,32,.14)}
 .news-card:hover::before{border-color:var(--muted);border-width:1.5px}
-/* The scrim layer sits above the photo, so its inset shadow is a second,
-   guaranteed-visible copy of the 1.5px frame (the card's own inset
-   shadow can sit under the full-bleed photo). */
+/* The scrim layer sits above the photo, so its inset shadow is a second
+   copy of the 1.5px frame (the card's own inset shadow can sit under
+   the full-bleed photo) — full-strength in dark mode, fading with the
+   scrim's mask toward the top in light mode. */
 .news-card:hover::after{box-shadow:inset 0 0 0 1.5px var(--muted)}
 .news-card:hover .news-title{text-decoration:underline;text-underline-offset:3px}
 .news-card:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 .news-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;pointer-events:none;display:block;border-radius:calc(var(--radius) - 1px)}
-.news-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:calc(var(--radius) - 1px);background-image:linear-gradient(180deg,rgba(7,13,24,.28) 0%,rgba(7,13,24,.52) 22%,rgba(7,13,24,.86) 52%,rgba(7,13,24,.97) 100%)}
+/* Progressive blur + light scrim — ONE uniform effect for every card,
+   whatever its text length or photo: no per-card or per-text-block
+   layer. The stops are tuned tall and soft enough that the tallest
+   source/title/summary stack stays legible on the busiest photo, and
+   the transition zone is wide and gradual (tint easing out to 94%,
+   blur mask full-strength to 55% then fading to 92%) so there is no
+   perceptible horizontal edge anywhere on the card and the photo
+   stays clear at the top. The near-opaque slate-50 at the bottom
+   keeps dark photos from turning muddy grey behind the type. The
+   mask also fades the hover inset frame on this layer toward the
+   top — the ::before frame and the card's own inset shadow still
+   draw it there. */
+.news-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:calc(var(--radius) - 1px);background-image:linear-gradient(to top,rgba(248,250,252,.97) 0%,rgba(248,250,252,.94) 35%,rgba(248,250,252,.72) 58%,rgba(248,250,252,.30) 78%,transparent 94%);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);-webkit-mask-image:linear-gradient(to top,black 55%,transparent 92%);mask-image:linear-gradient(to top,black 55%,transparent 92%)}
 .news-body{position:relative;z-index:2;padding:18px}
-.news-meta{margin:0 0 8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#dbe4f0}
-.news-source{color:var(--yellow);font-weight:600}
-.news-title{margin:0;font-size:17.5px;line-height:1.32;font-weight:700;letter-spacing:-.01em;color:#fff}
-.news-summary{margin:8px 0 0;font-size:14px;line-height:1.55;color:#dbe4f0}
-.news-read{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#fff}
+.news-meta{margin:0 0 8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#475569}
+.news-source{color:#475569;font-weight:600}
+.news-title{margin:0;font-size:17.5px;line-height:1.32;font-weight:700;letter-spacing:-.01em;color:#0f172a}
+.news-summary{margin:8px 0 0;font-size:14px;line-height:1.55;color:#334155}
+.news-read{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#0f172a}
+/* Dark mode: the original dark scrim and white text, unchanged — the
+   light-mode shadow, gloss, blur and mask are all switched back off. */
+@media(prefers-color-scheme:dark){
+  .news-card{background:#0b1420;color:#fff;box-shadow:none}
+  .news-card::before{border-color:var(--line);background-image:none;box-shadow:none}
+  .news-card::after{background-image:linear-gradient(180deg,rgba(7,13,24,.28) 0%,rgba(7,13,24,.52) 22%,rgba(7,13,24,.86) 52%,rgba(7,13,24,.97) 100%);-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:none;mask-image:none}
+  .news-meta{color:#dbe4f0}
+  .news-source{color:var(--yellow)}
+  .news-title{color:#fff}
+  .news-summary{color:#dbe4f0}
+  .news-read{color:#fff}
+}
 @media(prefers-reduced-motion:reduce){.news-card,.news-card::before{transition:none}.news-card:hover{transform:none}}
 /* company snapshot cards open the full company profile modal */
 .snap{cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
