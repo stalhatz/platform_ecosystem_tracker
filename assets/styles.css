@@ -31,6 +31,17 @@
      dark override by .about-info-link span below), where the thick
      yellow line read as exuberant against the dark background. */
   --info-link-fg:#003078;
+  /* Hint-chip lightbulb: flat, no rays, yellow fill with a dark
+     navy stroke (--hint-bulb-stroke) outlining the bulb — the
+     cartoon convention, so the outline supplies the contrast edge
+     yellow alone lacks on a light surface while the fill still
+     reads as lit; the base is solid navy. In light mode it sits
+     inside a pale-blue disc (--hint-disc-bg, the --bg-gradient-start
+     tint of the page background) with no ring around the disc.
+     In dark mode there is no disc — the bulb stands alone in full
+     yellow on the dark surface, the navy stroke kept for
+     consistency (see the dark override by .hint-chip-icon below). */
+  --hint-bulb:#ffcc00; --hint-bulb-stroke:#121a26; --hint-disc-bg:#e0eaf6;
   --inv-bg:#121a26; --inv-fg:#ffffff;
   /* Chrome pair: the page furniture — navbar (scrolled state), footer and
      burger menu panel — shares one background/foreground pair per theme,
@@ -50,7 +61,7 @@
   --radius:14px;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0e1319; --bg-gradient-start:#182434; --bg-gradient-end:#0e1319; --surface:#161e28; --surface2:#1c2633; --ink:#eef2f7; --muted:#9aa8b8; --line:#2a3646; --chip:#223044; --eu:#7fb0ff; --link:#8ab6ff; --inv-bg:#eef2f7; --inv-fg:#121a26; --info-link-fg:#ffcc00;
+  :root{ --bg:#0e1319; --bg-gradient-start:#182434; --bg-gradient-end:#0e1319; --surface:#161e28; --surface2:#1c2633; --ink:#eef2f7; --muted:#9aa8b8; --line:#2a3646; --chip:#223044; --eu:#7fb0ff; --link:#8ab6ff; --inv-bg:#eef2f7; --inv-fg:#121a26; --info-link-fg:#ffcc00; --hint-disc-bg:transparent;
     --chrome-bg:#b7c9e2; --chrome-fg:#121a26; --chrome-fg-muted:#333d4c;
     --chrome-hover:#a2b8d5; --chrome-line:#8fa8c8; --chrome-accent:#004494;
     --chrome-pill-bg:#121a26; --chrome-pill-fg:#ffffff; --chrome-muse:#0057b8; }
@@ -267,11 +278,36 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
 .muse-icon{width:34px;height:22px;flex:none;display:block;color:var(--chrome-muse)}
 .hidden{display:none!important}
 .count{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
-/* Chart hint above the charts: two wordings, one per input type.
-   Desktop (mouse / fine pointer) gets the Click / Ctrl+Click wording;
-   touch devices get Tap / Long-press. Width is the fallback signal so
-   a narrow phone viewport shows the touch wording even where the
-   pointer media features are not reported. */
+/* Chart hint directly above the chart boxes, left of the ⓘ About link
+   on the same row: a framed chip — surface, hairline border, ink
+   monospace text — so it reads as an object beside the charts it
+   describes rather than stray muted text in the section header. The
+   flat lightbulb (no rays) is yellow-filled (--hint-bulb) with a
+   dark navy stroke (--hint-bulb-stroke) outlining the bulb and a
+   solid navy base in both themes: in light mode inside a pale-blue
+   disc (--hint-disc-bg, the page background's light blue tint)
+   with no ring around the disc, and in dark mode alone with no
+   disc, where the yellow already reads on the dark surface. Monospace keeps the hint visually
+   distinct from the sans-serif ⓘ methodology link on its right. On
+   narrow screens the row wraps: the chip takes the width it needs
+   (its text wrapping inside the frame) and the link drops below it,
+   still right-aligned via its auto left margin.
+   Two wordings, one per input type: desktop (mouse / fine pointer)
+   gets the Click / Ctrl+Click wording; touch devices get Tap /
+   Long-press. Width is the fallback signal so a narrow phone viewport
+   shows the touch wording even where the pointer media features are
+   not reported. */
+.chart-hint-row,.hint-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 8px}
+.chart-hint-row .about-info-link,.hint-row .about-info-link{margin-left:auto}
+.chart-hint,.hint-chip{display:inline-flex;align-items:center;gap:9px;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 14px 7px 8px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.chart-hint-icon,.hint-chip-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--hint-disc-bg);color:var(--hint-bulb)}
+.chart-hint-icon svg path,.hint-chip-icon svg path{stroke:var(--hint-bulb-stroke);stroke-width:1.9;stroke-linejoin:round}
+.chart-hint-icon svg rect,.hint-chip-icon svg rect{fill:var(--hint-bulb-stroke)}
+.chart-hint-icon svg,.hint-chip-icon svg{display:block;width:16px;height:16px}
+@media (prefers-color-scheme: dark){
+  .chart-hint-icon,.hint-chip-icon{width:auto;height:auto;border:none;border-radius:0}
+  .chart-hint-icon svg,.hint-chip-icon svg{width:18px;height:18px}
+}
 .chart-hint .hint-mobile{display:none}
 @media (hover:none) and (pointer:coarse),(max-width:700px){
   .chart-hint .hint-desktop{display:none}
@@ -354,7 +390,6 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .chart-box svg .bar-click.bar-pressing .bar-outline{stroke:var(--muted)}
 .chart-box svg .bar-dim{opacity:.28}
 .chart-box svg .bar-sel .bar-outline{stroke:var(--ink);stroke-width:1.25}
-.click-hint{font-size:12px;color:var(--muted);margin:6px 0 0}
 /* Overview chart-selection bar: appears under the charts while a
    Ctrl+Click / long-press selection is active (year / enforcer / company), naming the
    selection and carrying the deliberate View cases jump and Clear.
@@ -566,8 +601,9 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    section, on its own line directly above the content block it
    explains — after the section header and any controls or filters,
    before the content itself — right-aligned to that block's right
-   edge, so it belongs to the content rather than to the header (whose
-   right side carries only monospace hints and counts). The tighter
+   edge, so it belongs to the content rather than to the header. (Above
+   the charts it shares its row with the framed chart-hint chip on the
+   left; see .chart-hint-row.) The tighter
    8px below ties the link to the block under it. Regular-weight sans
    because it is a footnote to the content, not a call to action;
    extra vertical padding on narrow screens makes it a comfortable
