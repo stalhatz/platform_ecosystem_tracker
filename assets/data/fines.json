@@ -347,7 +347,7 @@
     "amount": 325,
     "type": "DPA",
     "label": "France CNIL — Gmail ads without consent; cookies at account creation (one decision)",
-    "status": "Appeal status not verified",
+    "status": "Under appeal",
     "src": "https://www.cnil.fr/en/cookies-and-advertisements-inserted-between-emails-google-fined-325-million-euros-cnil",
     "srcLabel": "CNIL"
   },
@@ -398,7 +398,7 @@
     "type": "DPA",
     "label": "Italy Garante — Facebook Android gallery access without specific consent",
     "status": "Not final; Meta to appeal",
-    "src": "https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/10321080",
+    "src": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10321080",
     "srcLabel": "Garante"
   }
 ]
