@@ -32,7 +32,7 @@
         "https://www.europeanpapers.eu/europeanforum/google-shopping-quest-for-legal-test-for-self-preferencing"
       ]
     ],
-    "tag": "self-preferencing",
+    "tag": "Self-preferencing",
     "teaser": "The platform gives its own service prominence that rivals cannot earn on the merits."
   },
   {
@@ -68,7 +68,7 @@
         "https://www.jftc.go.jp/cprc/koukai/sympo/2019/191212sympo2.pdf"
       ]
     ],
-    "tag": "tying / bundling",
+    "tag": "Tying and bundling",
     "teaser": "Access to the product customers want is conditioned on taking another product with it."
   },
   {
@@ -104,7 +104,7 @@
         "https://ideas.repec.org/p/hal/journl/halshs-03476144.html"
       ]
     ],
-    "tag": "exclusive dealing / defaults",
+    "tag": "Exclusive dealing and defaults",
     "teaser": "Contracts or payments reserve distribution and default slots for the dominant firm."
   },
   {
@@ -140,7 +140,7 @@
         "https://digital-markets-act.ec.europa.eu/commission-fines-google-eur890-million-breaches-digital-markets-act-2026-07-23_en"
       ]
     ],
-    "tag": "anti-steering",
+    "tag": "Anti-steering",
     "teaser": "Businesses are barred from telling their customers about cheaper routes outside the platform."
   },
   {
@@ -176,7 +176,7 @@
         "https://one.oecd.org/document/DAF/COMP/GF(2020)7/en/pdf"
       ]
     ],
-    "tag": "parity / price control",
+    "tag": "Parity and price control",
     "teaser": "Sellers cannot offer a lower price elsewhere, or the platform polices the prices they set."
   },
   {
@@ -212,7 +212,7 @@
         "https://one.oecd.org/document/DAF/COMP/GF(2020)7/en/pdf"
       ]
     ],
-    "tag": "refusal of interoperability / access",
+    "tag": "Refusal of interoperability or access",
     "teaser": "Rivals are denied the interfaces, data or access they need to compete downstream."
   },
   {
@@ -248,7 +248,7 @@
         "https://www.bruegel.org/policy-brief/compliance-principles-digital-markets-act"
       ]
     ],
-    "tag": "business-user data use",
+    "tag": "Business-user data use",
     "teaser": "The intermediary uses sellers’, advertisers’ or publishers’ data to compete against them."
   },
   {
@@ -284,7 +284,7 @@
         "https://www.jftc.go.jp/cprc/koukai/sympo/2019/191212sympo2.pdf"
       ]
     ],
-    "tag": "nascent-rival acquisitions",
+    "tag": "Nascent-rival acquisitions",
     "teaser": "An incumbent buys a potential competitor before its competitive constraint becomes visible."
   },
   {
@@ -320,7 +320,7 @@
         "https://ideas.repec.org/p/hal/journl/halshs-03476144.html"
       ]
     ],
-    "tag": "switching / multi-homing restrictions",
+    "tag": "Switching and multi-homing restrictions",
     "teaser": "Leaving, using rivals in parallel, or distributing elsewhere is made costly or impractical."
   },
   {
@@ -356,7 +356,7 @@
         "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_24_5801/IP_24_5801_EN.pdf"
       ]
     ],
-    "tag": "unfair / FRAND terms",
+    "tag": "Unfair or FRAND terms",
     "teaser": "Non-negotiable terms exploit dependence, or access is not fair, reasonable and non-discriminatory."
   },
   {
@@ -392,7 +392,7 @@
         "https://one.oecd.org/document/DAF/COMP/GF/WD(2026)38/en/pdf"
       ]
     ],
-    "tag": "consent-or-pay",
+    "tag": "Consent-or-pay",
     "teaser": "Consent to tracking, or pay: no equivalent free option with less personal data."
   },
   {
@@ -428,7 +428,7 @@
         "https://www.bruegel.org/policy-brief/compliance-principles-digital-markets-act"
       ]
     ],
-    "tag": "dark patterns",
+    "tag": "Dark patterns",
     "teaser": "Interface design steers people into choices they might not freely make."
   }
 ]

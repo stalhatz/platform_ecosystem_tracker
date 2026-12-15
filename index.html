@@ -67,7 +67,7 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
   <div class="nav-links" id="navLinks">
     <button type="button" class="nav-link active" data-view="overview">Overview</button>
     <button type="button" class="nav-link" data-view="cases">Cases<span class="nav-count">80</span></button>
-    <button type="button" class="nav-link" data-view="laws">Laws &amp; votes</button>
+    <button type="button" class="nav-link" data-view="laws">Legislation</button>
     <button type="button" class="nav-link" data-view="practices">Practices</button>
     <button type="button" class="nav-link" data-view="companies">Entities</button>
     <button type="button" class="nav-link" data-view="about">About</button>
@@ -107,7 +107,7 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
 <main class="wrap">
   <section class="view-panel" id="view-laws" hidden>
   <div class="focus-strip"><h2>Regulatory Framework</h2></div>
-  <p>Two kinds of law sit behind the cases. First, the platform-era legislation &mdash; laws written for digital platforms and gatekeepers, most of them voted through in the last few years. Then the general framework: older, economy-wide laws that apply to every company and that the platform cases also rest on. National laws that diverge from or complement the EU rules follow. Every card is a summary: click it to read the law, the vote and the story in full. &ldquo;Show cards&rdquo; filters the Cases page to that basis.</p>
+  <p>Two kinds of law sit behind the cases. First, the platform-era legislation &mdash; laws written for digital platforms and gatekeepers, most of them voted through in the last few years. Then the general framework: older, economy-wide laws that apply to every company and that the platform cases also rest on. National laws that diverge from or complement the EU rules follow. Every card is a summary: click it to read more &mdash; the legislation, the European Parliament vote and the story in full. &ldquo;Show cases&rdquo; filters the Cases page to that basis.</p>
   <!-- Law cards are rendered by assets/app.js from LAW_DETAILS + LAW_CARD_META
        (each law's own table: card title, teaser, vote line, section, basis filter).
        There is no handwritten copy of a law card in this file. -->
@@ -211,7 +211,7 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
 
   <h2>EU-27 Data Protection Authorities</h2>
   <div class="coverage">
-    <div class="box"><h3>States with notable DPA cases</h3><div class="hint-row"><span class="hint-chip"><span class="hint-chip-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 2.8a6.2 6.2 0 0 0-3.64 11.23c.5.38.84.96.84 1.57v1.6h5.6v-1.6c0-.61.34-1.19.84-1.57A6.2 6.2 0 0 0 12 2.8Z"/><rect x="9.8" y="18.6" width="4.4" height="2.2" rx="1.1"/></svg></span><span>Click a country to see its cases on the Cases page.</span></span></div><!-- Coverage chips are rendered by assets/app.js from the COUNTRIES table;
+    <div class="box"><h3>States with notable DPA cases</h3><div class="hint-row"><span class="hint-chip"><span class="hint-chip-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 2.8a6.2 6.2 0 0 0-3.64 11.23c.5.38.84.96.84 1.57v1.6h5.6v-1.6c0-.61.34-1.19.84-1.57A6.2 6.2 0 0 0 12 2.8Z"/><rect x="9.8" y="18.6" width="4.4" height="2.2" rx="1.1"/></svg></span><span>Click on a DPA to see its cases on the Cases page.</span></span></div><!-- Coverage chips are rendered by assets/app.js from the COUNTRIES table;
        each chip's case count is counted from CASES at render time. -->
       <div class="chips" id="coverageHasChips"></div><p id="coverageNotes" style="font-size:13px;color:var(--muted)"></p></div>
     <div class="box"><h3>No major case found</h3><p style="font-size:13.5px;color:var(--muted);margin:0 0 10px">No major ongoing DPA proceeding against any of the six was found for:</p><div class="chips" id="coverageNoneChips"></div><p style="font-size:12.5px;color:var(--muted)">Many complaints are confidential until a draft decision, and cross-border complaints are routinely transferred to Ireland — e.g. noyb’s June 2024 Meta AI complaints filed in AT, BE, FR, DE, EL, IT, NL, PL, ES were directed to the Irish DPC as lead.</p></div>
@@ -237,6 +237,12 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
     <div class="box"><h4>Checked against official sources</h4><p>The Commission&rsquo;s DSA supervision page was verified live; other entries rest on official Commission, DPC, CNIL and EDPB releases where available, otherwise on reputable secondary reporting.</p></div>
     <div class="box"><h4>Follow the source link</h4><p>Every case card links to its source &mdash; open the card and follow the link before relying on a status, an appeal, or a deadline.</p></div>
     <div class="box"><h4>Naming the grey areas</h4><p>Cases where something could not be verified are listed under &ldquo;What could not be verified&rdquo; below, on this page.</p></div>
+  </div>
+
+  <h3 id="audience-measurement">Audience measurement</h3>
+  <div class="about-grid">
+    <div class="box"><h4>What is counted</h4><p>This site uses <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> to count visits in aggregate: how many people visit, which of the six sections &mdash; Overview, Cases, Legislation, Practices, Entities and About &mdash; they view, and which case, law, practice and entity detail pages they open, so the maintainer can see which pages readers choose. The recorded dimensions are the section or detail page, the country, and &mdash; for section views only &mdash; the referring site and the screen width. There are no cookies and no browser-storage identifiers, no visitor profiles or journeys, and no record of filters or searches.</p></div>
+    <div class="box"><h4>How it is handled</h4><p>Your IP address is used transiently, to derive the country and to avoid counting the same visit repeatedly, and is not stored. The statistics are hosted in the EU, in Finland and Germany, and are deleted after 760 days. If your browser sends a Do Not Track or Global Privacy Control signal, nothing is counted at all. See GoatCounter&rsquo;s <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</p></div>
   </div>
 
   <h3 id="about-entities">Entities</h3>
@@ -314,7 +320,7 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
         <ul class="footer-nav">
           <li><button type="button" data-footer-view="overview">Overview</button></li>
           <li><button type="button" data-footer-view="cases">Cases</button></li>
-          <li><button type="button" data-footer-view="laws">Laws &amp; votes</button></li>
+          <li><button type="button" data-footer-view="laws">Legislation</button></li>
           <li><button type="button" data-footer-view="practices">Practices</button></li>
           <li><button type="button" data-footer-view="companies">Entities</button></li>
           <li><button type="button" data-footer-view="about">About</button></li>

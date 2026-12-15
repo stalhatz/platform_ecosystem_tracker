@@ -43,10 +43,10 @@
       "abstain": 31
     },
     "ord": 1,
-    "readLabel": "Read the law &amp; vote &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the Digital Markets Act and its Parliament vote",
     "basis": "DMA",
-    "basisLabel": "Show DMA cards"
+    "basisLabel": "Show DMA cases"
   },
   "dsa": {
     "kick": "EU law · basis of the DSA cases",
@@ -92,10 +92,10 @@
       "abstain": 30
     },
     "ord": 2,
-    "readLabel": "Read the law &amp; vote &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the Digital Services Act and its Parliament vote",
     "basis": "DSA",
-    "basisLabel": "Show DSA cards"
+    "basisLabel": "Show DSA cases"
   },
   "gdpr": {
     "kick": "EU law · basis of the DPA cases",
@@ -127,10 +127,10 @@
     "voteLine": "Adopted 14 Apr 2016 — Council position approved at second reading; no counted split",
     "section": "general",
     "ord": 1,
-    "readLabel": "Read the law &amp; vote &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the GDPR and the 2016 adoption",
     "basis": "GDPR",
-    "basisLabel": "Show GDPR cards"
+    "basisLabel": "Show GDPR cases"
   },
   "eprivacydir": {
     "kick": "EU law · basis of the cookie &amp; device-access cases",
@@ -166,10 +166,10 @@
     "voteLine": "Directive 2002/58/EC — applied through national law",
     "section": "general",
     "ord": 2,
-    "readLabel": "Read the law &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the ePrivacy Directive and the cookie cases",
     "basis": "ePrivacy",
-    "basisLabel": "Show ePrivacy cards"
+    "basisLabel": "Show ePrivacy cases"
   },
   "antitrust": {
     "kick": "EU law · basis of the antitrust cases",
@@ -200,10 +200,10 @@
     "voteLine": "Treaty article — no Parliament adoption vote",
     "section": "general",
     "ord": 3,
-    "readLabel": "Read the law &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about Article 102 TFEU",
     "basis": "Antitrust",
-    "basisLabel": "Show antitrust cards"
+    "basisLabel": "Show antitrust cases"
   },
   "merger": {
     "kick": "EU law · basis of the merger cases",
@@ -234,10 +234,10 @@
     "voteLine": "Council Regulation 139/2004 — no Parliament adoption vote",
     "section": "general",
     "ord": 5,
-    "readLabel": "Read the law &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about EU merger control",
     "basis": "Merger",
-    "basisLabel": "Show merger cards"
+    "basisLabel": "Show merger cases"
   },
   "other": {
     "kick": "Mixed bases",
@@ -267,7 +267,7 @@
     "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about cases resting on national or other law",
     "basis": "Other",
-    "basisLabel": "Show other cards"
+    "basisLabel": "Show other cases"
   },
   "usbc": {
     "kick": "European Parliament vote",
@@ -318,7 +318,7 @@
       "abstain": 8
     },
     "ord": 5,
-    "readLabel": "Read the law &amp; vote &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the USB-C common charger vote"
   },
   "aiact": {
@@ -388,7 +388,7 @@
       "abstain": 49
     },
     "ord": 3,
-    "readLabel": "Read the law &amp; vote &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the AI Act vote"
   },
   "dataact": {
@@ -440,7 +440,7 @@
       "abstain": 71
     },
     "ord": 4,
-    "readLabel": "Read the law &amp; vote &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the Data Act vote"
   },
   "copyright": {
@@ -484,7 +484,7 @@
       "abstain": 36
     },
     "ord": 8,
-    "readLabel": "Read the law &amp; vote &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the Copyright Directive vote"
   },
   "dga": {
@@ -531,7 +531,7 @@
       "abstain": 40
     },
     "ord": 6,
-    "readLabel": "Read the law &amp; vote &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the Data Governance Act vote"
   },
   "nis2": {
@@ -578,7 +578,7 @@
       "abstain": 31
     },
     "ord": 7,
-    "readLabel": "Read the law &amp; vote &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the NIS2 Directive vote"
   },
   "cra": {
@@ -626,7 +626,7 @@
       "abstain": 78
     },
     "ord": 6,
-    "readLabel": "Read the law &amp; vote &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the Cyber Resilience Act vote"
   },
   "p2b": {
@@ -667,7 +667,7 @@
     "voteLine": "Adopted 17 Apr 2019 — no tally in Parliament&rsquo;s press record",
     "section": "platform",
     "ord": 7,
-    "readLabel": "Read the law &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the Platform-to-Business Regulation"
   },
   "omnibus": {
@@ -710,7 +710,7 @@
     "voteLine": "Adopted 17 Apr 2019 — no tally in Parliament&rsquo;s press record",
     "section": "platform",
     "ord": 8,
-    "readLabel": "Read the law &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the Omnibus Directive"
   },
   "eprivacy": {
@@ -753,7 +753,7 @@
     "section": "general",
     "ord": 9,
     "statusTag": "Withdrawn",
-    "readLabel": "Read what happened &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the ePrivacy Regulation that was never adopted — withdrawn, not in effect"
   },
   "de19a": {
@@ -795,7 +795,7 @@
     "section": "national",
     "flag": "de",
     "ord": 1,
-    "readLabel": "Read the law &amp; cases &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about Germany's section 19a GWB"
   },
   "fr-loi-78-17": {
@@ -839,7 +839,7 @@
     "section": "national",
     "flag": "fr",
     "ord": 2,
-    "readLabel": "Read the law &amp; cases &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about France's Loi Informatique et Libertés"
   },
   "fr-sren": {
@@ -881,7 +881,7 @@
     "section": "national",
     "flag": "fr",
     "ord": 3,
-    "readLabel": "Read the law &amp; cases &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about France's SREN law"
   },
   "nl-competition-act": {
@@ -919,7 +919,7 @@
     "section": "national",
     "flag": "nl",
     "ord": 5,
-    "readLabel": "Read the law &amp; case &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the Dutch Competition Act"
   },
   "nl-uavg": {
@@ -947,7 +947,7 @@
     "section": "national",
     "flag": "nl",
     "ord": 6,
-    "readLabel": "Read the law &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the Netherlands' UAVG"
   },
   "it-law-287-1990": {
@@ -984,7 +984,7 @@
     "section": "national",
     "flag": "it",
     "ord": 7,
-    "readLabel": "Read the law &amp; cases &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about Italy's Law 287/1990"
   },
   "it-privacy-code": {
@@ -1016,7 +1016,7 @@
     "section": "national",
     "flag": "it",
     "ord": 8,
-    "readLabel": "Read the law &amp; case &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about Italy's Privacy Code"
   },
   "es": {
@@ -1054,7 +1054,7 @@
     "section": "national",
     "flag": "es",
     "ord": 9,
-    "readLabel": "Read the law &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about Spain's LOPDGDD"
   },
   "be": {
@@ -1092,7 +1092,7 @@
     "section": "national",
     "flag": "be",
     "ord": 10,
-    "readLabel": "Read the law &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about Belgium's 2018 data protection act"
   },
   "at-dsg": {
@@ -1133,7 +1133,7 @@
     "section": "national",
     "flag": "at",
     "ord": 11,
-    "readLabel": "Read the law &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about Austria's Datenschutzgesetz"
   },
   "at-tkg-2021": {
@@ -1166,7 +1166,7 @@
     "section": "national",
     "flag": "at",
     "ord": 12,
-    "readLabel": "Read the law &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about Austria's Telecommunications Act 2021"
   },
   "childage": {
@@ -1219,7 +1219,7 @@
     "voteLine": "16 DE/IE/NL · 15 FR · 14 AT/ES/IT · 13 BE",
     "section": "national",
     "ord": 13,
-    "readLabel": "Read the full picture &rarr;",
+    "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about children's consent ages under GDPR Article 8"
   }
 }

@@ -145,17 +145,21 @@ function enrichHTML(s){ return linkifyLawHTML(fmtDatesHTML(s)); }
    parsed the dates and authority strings on the fly. That guessing is now
    a one-off migration, already run: its output is baked below as data.
 
-   TAGS      — the 49 normalised tags (the old TAG_CANON merge of
-               'Merger' / 'merger' into the single tag 'merger' is baked
-               in: there is one 'merger' row, kind 'basis / topic'). The
-               twelve conduct practices are tags too, kind 'practice':
-               a practice's cases are exactly the CASE_TAGS rows carrying
-               its tag, and practices.json carries only the tag's name
-               (its 'tag' column) — never a duplicated list of cases.
-               The old near-synonym topic tags 'steering' and
-               'interoperability' are normalised into the practice tags
-               'anti-steering' and 'refusal of interoperability /
-               access'; no case carries the old names.
+   TAGS      — the 49 normalised tags. Tag labels are sentence case:
+               first letter capitalised, later ordinary words lowercase
+               ('Under appeal', 'Dark patterns'), preserving acronyms
+               and established stylings (DMA, DSA, GDPR, AI, FRAND,
+               ePrivacy) and proper nouns (company names, NVIDIA). No
+               tag label contains '/': paired concepts are joined with
+               'and' or 'or' ('Tying and bundling', 'Unfair or FRAND
+               terms'). There is one 'Merger' row, kind 'basis / topic',
+               matching the basis name. The twelve conduct practices
+               are tags too, kind 'practice': a practice's cases are
+               exactly the CASE_TAGS rows carrying its tag, and
+               practices.json carries only the tag's name (its 'tag'
+               column) — never a duplicated list of cases. Practice
+               card titles are separate copy and may still contain '/'
+               even where the practice's tag does not.
    CASE_TAGS — case_tags join table: 'Company|Title' -> the case's tags
                for all 80 cases. To change a case's tags — including
                which practices it belongs to — edit its row here.
@@ -175,7 +179,7 @@ const TAGS=[
  {name:"GDPR",kind:"basis"},
  {name:"ePrivacy",kind:"basis"},
  {name:"Other",kind:"basis"},
- {name:"merger",kind:"basis / topic"},
+ {name:"Merger",kind:"basis / topic"},
  {name:"Amazon",kind:"company"},
  {name:"Apple",kind:"company"},
  {name:"Google",kind:"company"},
@@ -192,49 +196,35 @@ const TAGS=[
  {name:"Upheld",kind:"status"},
  {name:"Annulled",kind:"status"},
  {name:"Final",kind:"status"},
- {name:"advertising",kind:"topic"},
+ {name:"Advertising",kind:"topic"},
  {name:"AI",kind:"topic"},
- {name:"anti-steering",kind:"practice"},
- {name:"business-user data use",kind:"practice"},
- {name:"cloud",kind:"topic"},
- {name:"consent",kind:"topic"},
- {name:"consent-or-pay",kind:"practice"},
- {name:"cookies",kind:"topic"},
- {name:"dark patterns",kind:"practice"},
- {name:"data access",kind:"topic"},
- {name:"data sharing",kind:"topic"},
- {name:"data transfers",kind:"topic"},
- {name:"elections / scams",kind:"topic"},
- {name:"employee monitoring",kind:"topic"},
- {name:"exclusive dealing / defaults",kind:"practice"},
- {name:"gatekeeper designation",kind:"topic"},
- {name:"location data",kind:"topic"},
- {name:"minors",kind:"topic"},
- {name:"nascent-rival acquisitions",kind:"practice"},
- {name:"parity / price control",kind:"practice"},
- {name:"refusal of interoperability / access",kind:"practice"},
- {name:"self-preferencing",kind:"practice"},
- {name:"specification",kind:"topic"},
- {name:"switching / multi-homing restrictions",kind:"practice"},
- {name:"tying / bundling",kind:"practice"},
- {name:"unfair / FRAND terms",kind:"practice"},
+ {name:"Anti-steering",kind:"practice"},
+ {name:"Business-user data use",kind:"practice"},
+ {name:"Cloud",kind:"topic"},
+ {name:"Consent",kind:"topic"},
+ {name:"Consent-or-pay",kind:"practice"},
+ {name:"Cookies",kind:"topic"},
+ {name:"Dark patterns",kind:"practice"},
+ {name:"Data access",kind:"topic"},
+ {name:"Data sharing",kind:"topic"},
+ {name:"Data transfers",kind:"topic"},
+ {name:"Elections and scams",kind:"topic"},
+ {name:"Employee monitoring",kind:"topic"},
+ {name:"Exclusive dealing and defaults",kind:"practice"},
+ {name:"Gatekeeper designation",kind:"topic"},
+ {name:"Location data",kind:"topic"},
+ {name:"Minors",kind:"topic"},
+ {name:"Nascent-rival acquisitions",kind:"practice"},
+ {name:"Parity and price control",kind:"practice"},
+ {name:"Refusal of interoperability or access",kind:"practice"},
+ {name:"Self-preferencing",kind:"practice"},
+ {name:"Specification",kind:"topic"},
+ {name:"Switching and multi-homing restrictions",kind:"practice"},
+ {name:"Tying and bundling",kind:"practice"},
+ {name:"Unfair or FRAND terms",kind:"practice"},
 ];
 let CASE_TAGS;
 
-/* Tag normalisation: tags are merged case-insensitively, so a tag that
-   arrives in two casings is one tag, not two. The basis "Merger" and the
-   keyword tag "merger" used to both land on the same three cards, so the
-   Tag dropdown listed "Merger (3)" and "merger (3)" as separate filters
-   for the same cards. The canonical form is "merger" (TAG_CANON, keyed by
-   the lower-cased tag); every other tag keeps its established spelling —
-   "DMA", "DSA", "GDPR", "ePrivacy", "Antitrust", company names, "AI" —
-   because an audit of all 80 cards (37 distinct tags) found no other
-   case-variant pair. This changes tags only: c.basis itself stays
-   "Merger", so the separate Basis dropdown / filter is untouched. */
-const TAG_CANON={"merger":"merger"};
-function canonTag(tag){
-  return TAG_CANON[String(tag).toLowerCase()]||tag;
-}
 function tagsFor(c){
   const explicit=CASE_TAGS[c.co+'|'+c.title];
   return explicit?explicit.slice():[];
@@ -276,9 +266,15 @@ function card(c){
   const firstYear=years.length?years[0]:'';
   const logo=CO_LOGO[c.co]||'google';
   const fineYear = c.fineYear || '';
-  return `<article class="card" style="--logo:url('logo-${logo}.png')" data-card-idx="${idx}" tabindex="0" role="button" aria-label="Open the full story: ${c.co} — ${c.title}" data-co="${c.co}" data-basis="${c.basis}" data-enforcer="${c.enforcer||''}" data-country="${country}" data-tags="${tags.join('|')}" data-years="${years.join(',')}" data-fineyear="${fineYear}" data-search="${search}">
+  /* Stretched-link card: the article itself is not interactive. The title
+     is a real button whose ::after (see .card-open in styles.css) stretches
+     over the whole card, so a click anywhere on the card opens the modal,
+     while any inner link sits above that layer as its own tab stop. Case
+     cards carry no inner link — their tag chips live in the modal — but
+     they use the same pattern as the law and practice cards. */
+  return `<article class="card" style="--logo:url('logo-${logo}.png')" data-card-idx="${idx}" data-co="${c.co}" data-basis="${c.basis}" data-enforcer="${c.enforcer||''}" data-country="${country}" data-tags="${tags.join('|')}" data-years="${years.join(',')}" data-fineyear="${fineYear}" data-search="${search}">
     <div class="card-top"><div class="card-id"><span class="co-badge"><img src="assets/logo-${logo}.png" alt=""></span><div class="company">${c.co}</div></div>${statusPillsHTML(c)}</div>
-    <h3>${c.title}</h3>
+    <h3><button type="button" class="card-open" data-details="${idx}" aria-label="Open the full story: ${c.co} — ${c.title}">${c.title}</button></h3>
     <p class="card-teaser">${c.desc}</p>
     <div class="card-foot"><span class="basis-line">${c.basis}${firstYear?' &middot; '+firstYear:''}</span><span class="read-more">Read the case &rarr;</span></div>
   </article>`;
@@ -365,11 +361,12 @@ function openCardModal(idx,opts){
     '<p class="modal-lead">'+enrichHTML(ensurePeriod(c.desc))+'<sup class="ref-mark">1</sup></p>'+
     (lawProse?'<p class="modal-prose">'+lawProse+'</p>':'')+
     '<dl class="facts-grid"><dt>Basis</dt><dd>'+lawRefBtn(c.basis,key)+'</dd><dt>Provision</dt><dd>'+lawRefBtn(c.legal,key)+'</dd>'+(c.dpa?'<dt>Authority</dt><dd>'+c.dpa+'</dd>':'')+'<dt>Status</dt><dd>'+c.status+'</dd><dt>Dates</dt><dd>'+fmtDatesHTML(c.dates)+'</dd><dt>At stake</dt><dd>'+fmtDatesHTML(c.stake)+'</dd></dl>'+
+    casePracticesHTML(tags)+
     '<div class="tags" style="margin:12px 0 0">'+tags.map(t=>'<button type="button" class="tagbtn" data-tag="'+t+'">'+t+'</button>').join('')+'</div>'+
     modalRefsHTML(['Case source: <a href="'+c.src+'" target="_blank" rel="noopener">'+c.srcLabel+'</a>'],null,null);
   modalOpenState={type:'case',idx:idx};
   showModalDOM();
-  if(!opts.fromPop) _pushState({view:currentView,modal:{type:'case',idx:idx}});
+  if(!opts.fromPop){ _pushState({view:currentView,modal:{type:'case',idx:idx}}); countDetailPage('/case/'+audienceSlug(c.co+' '+c.title),c.co+': '+c.title); }
 }
 const q=document.getElementById('q'), coSel=document.getElementById('company'), basisSel=document.getElementById('basis'), countEl=document.getElementById('count');
 /* The basis filter order as shown in the dropdown. Kept as its own list:
@@ -431,6 +428,15 @@ function syncLegendButtons(){
     b.setAttribute('aria-pressed', chartType===b.dataset.enforcer ? 'true' : 'false');
   });
 }
+/* The DPA country pills on Entities mirror coverageCountry the same
+   way: the active country's pill stays filled (aria-pressed drives the
+   styling in styles.css) until the filter is cleared. Clicking a pill
+   still just sets the filter and jumps to Cases — it never toggles. */
+function syncCountryButtons(){
+  document.querySelectorAll('[data-country-filter]').forEach(b=>{
+    b.setAttribute('aria-pressed', coverageCountry===b.dataset.countryFilter ? 'true' : 'false');
+  });
+}
 function updateChartSelectionBar(){
   const bar=document.getElementById('chartSelection');
   if(!bar) return;
@@ -472,7 +478,7 @@ function apply(){
   const rb=document.getElementById('resultsBar');
   if(rb){ rb.innerHTML='<span><strong>'+n+' of '+totalCards+' cards shown</strong></span><span class="rb-note">'+(n===totalCards?'No filters active.':'Filters are applied below \u2014 clear them from the chips above the list.')+'</span>'; }
   const es=document.getElementById('emptyState'); if(es) es.classList.toggle('hidden', n!==0);
-  renderActiveFilters(); syncTagButtons(); renderTagCloud(); updateChartSelectionBar(); syncLegendButtons();
+  renderActiveFilters(); syncTagButtons(); renderTagCloud(); updateChartSelectionBar(); syncLegendButtons(); syncCountryButtons();
   if(window.__refreshChartSelection) window.__refreshChartSelection();
 }
 function toggleTag(t){
@@ -483,7 +489,7 @@ function clearAll(){
   q.value=''; coSel.value=''; basisSel.value=''; selectedTags.clear(); chartYear=null; chartType=null; coverageCountry=null;
   renderTagCloud(); apply();
 }
-/* Follow a law reference to its legislation card: switch to Laws, highlight
+/* Follow a law reference to its legislation card: switch to Legislation, highlight
    the card, and open its modal. From inside a modal, replace that modal's
    history entry so Back returns to the page underneath, not the old modal. */
 function goToLaw(key,opts){
@@ -502,7 +508,19 @@ function goToLaw(key,opts){
     setTimeout(()=>openLawModal(key), wasModal||currentView==='laws'?60:260);
   }
 }
+/* Follow a practice link from a case modal to that practice: switch to the
+   Practices view without pushing an intermediate history entry, then open
+   the practice modal, which pushes its own entry on top of the case
+   modal's — so Back (and the modal's x, which steps back through the same
+   entry) returns to the case modal, not to the page underneath. Unlike
+   goToLaw, the case modal's entry is kept, not replaced. */
+function goToPractice(key){
+  if(currentView!=='practices') showView('practices',{fromPop:true,noScroll:true,keepModal:true});
+  if(typeof openPracticeModal==='function') openPracticeModal(key);
+}
 document.addEventListener('click',e=>{
+  const pl=e.target.closest('[data-practice-link]');
+  if(pl){ e.preventDefault(); goToPractice(pl.dataset.practiceLink); return; }
   const cf=e.target.closest('[data-country-filter]');
   if(cf){ coverageCountry=cf.dataset.countryFilter; apply(); scrollToCards(); return; }
   const lr=e.target.closest('[data-law-link]');
@@ -524,6 +542,15 @@ document.addEventListener('click',e=>{
      does, so Back returns to the Practices view. */
   const pf=e.target.closest('.practice-filter');
   if(pf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); selectedTags.clear(); selectedTags.add(pf.dataset.practiceTag); apply(); showView('cases',{replace:wasModal}); return; }
+  /* Company "Show N cases" buttons on the Entities cards: the same
+     filter-and-switch scheme, with every other filter reset first —
+     search, tags, legal basis, country and the chart year / enforcer
+     selections — so Cases shows exactly that company's cases. The
+     company itself goes into the existing company filter control, so
+     the state stays visible and removable through the normal chips
+     and dropdown. Set, never toggled. */
+  const cof=e.target.closest('.company-filter');
+  if(cof){ e.stopPropagation(); q.value=''; basisSel.value=''; selectedTags.clear(); chartYear=null; chartType=null; coverageCountry=null; coSel.value=cof.dataset.companyFilter; apply(); showView('cases'); return; }
   const cb=e.target.closest('[data-clear-kind]');
   if(cb){
     const k=cb.dataset.clearKind;
@@ -626,6 +653,150 @@ function focusViewHeading(name){
   if(!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex','-1');
   heading.focus({preventScroll:true});
 }
+/* Audience measurement (GoatCounter), deliberately narrow. The script is
+   loaded only on the production hostname — never from the Muse preview,
+   localhost, file:// or any other host — and not at all when the browser
+   sends a Global Privacy Control or Do Not Track signal. no_onload stops
+   GoatCounter's default pageview and no_events stops its outbound/event
+   tracking. Two things are counted, as virtual pages because the tabs and
+   modals do not change the URL: a view of one of the six sections below,
+   and an explicit open of a case / law / practice / entity detail modal
+   (countDetailPage), at most once per item per page load. Card
+   impressions, filters, tags, searches, chart clicks and outbound clicks
+   are never counted, and neither is a modal reopened by Back / Forward.
+   Section counts carry the referrer reduced to its origin and the screen
+   width; detail-page counts carry neither. count.js would also attach
+   the page's query string to every count, so its get_data() is wrapped
+   after load to strip that (and, for detail pages, screen width and
+   referrer) before anything is sent. Counts made before count.js
+   finishes loading are queued and flushed in order; if the script is
+   blocked or fails, counting stops silently and navigation is
+   unaffected. See "Audience measurement" on the About page. */
+const AUDIENCE_SECTIONS={
+  overview:['/overview','Overview'],
+  cases:['/cases','Cases'],
+  laws:['/legislation','Legislation'],
+  practices:['/practices','Practices'],
+  companies:['/entities','Entities'],
+  about:['/about','About']
+};
+let audienceEnabled=false;
+let audienceReady=false;
+let audienceQueue=[];
+let lastCountedSection=null;
+const countedDetailPages=new Set(); /* in-memory only: one count per item per page load */
+function audienceReferrerOrigin(){
+  try{
+    if(!document.referrer) return '';
+    const url=new URL(document.referrer);
+    if(url.protocol!=='http:' && url.protocol!=='https:') return '';
+    return url.protocol+'//'+url.host;
+  }catch(e){ return ''; }
+}
+function sendAudienceCount(payload){
+  if(audienceReady && window.goatcounter && typeof window.goatcounter.count==='function'){
+    try{ window.goatcounter.count(payload); }catch(e){ /* counting must never break navigation */ }
+  }else{
+    audienceQueue.push(payload);
+  }
+}
+function countSection(name){
+  if(!audienceEnabled) return;
+  const section=AUDIENCE_SECTIONS[name];
+  if(!section || name===lastCountedSection) return;
+  lastCountedSection=name;
+  sendAudienceCount({path:section[0],title:section[1],referrer:audienceReferrerOrigin()});
+}
+/* A stable, human-readable slug for a case's virtual page, derived from
+   company + title (normalised lowercase ASCII, hyphens) — never the array
+   index, so reordering cases cannot silently reassign a page's counts.
+   Verified unique across all 80 cases. */
+function audienceSlug(text){
+  let s=String(text||'');
+  if(s.normalize) s=s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
+  return s.toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+}
+/* Modal titles in the data may carry HTML entities; the counted title is
+   plain text. */
+function audiencePlainTitle(text){
+  return String(text||'')
+    .replace(/<[^>]*>/g,'')
+    .replace(/&rsquo;/g,'\u2019').replace(/&lsquo;/g,'\u2018')
+    .replace(/&rdquo;/g,'\u201d').replace(/&ldquo;/g,'\u201c')
+    .replace(/&mdash;/g,'\u2014').replace(/&ndash;/g,'\u2013')
+    .replace(/&middot;/g,'\u00b7').replace(/&hellip;/g,'\u2026')
+    .replace(/&amp;/g,'&')
+    .replace(/\s+/g,' ').trim();
+}
+/* Count one explicit open of a detail modal as a virtual page
+   (/case/<slug>, /law/<key>, /practice/<key>, /entity/<key>), at most
+   once per item per page load. The referrer is sent empty so there is no
+   referrer-by-item record; the get_data() wrapper below also strips the
+   screen width count.js would otherwise attach. Callers pass only
+   explicit opens — never a Back / Forward (fromPop) reopening. */
+function countDetailPage(path,title){
+  if(!audienceEnabled || !path || countedDetailPages.has(path)) return;
+  countedDetailPages.add(path);
+  sendAudienceCount({path:path,title:audiencePlainTitle(title),referrer:''});
+}
+/* count.js builds every count's data in goatcounter.get_data(), which
+   unconditionally attaches q=location.search and s=screen.width. Wrap it
+   once, after load, to delete q always — no query string or campaign
+   parameters are ever sent — and, for detail-page paths, s and r as well,
+   so an item count carries no screen width or referrer. Section counts
+   keep their screen width and origin-only referrer. Guarded throughout:
+   if count.js changes shape, counting simply proceeds unpatched rather
+   than breaking the page. */
+function patchAudienceGetData(){
+  try{
+    const gc=window.goatcounter;
+    if(!gc || typeof gc.get_data!=='function' || gc.get_data.audiencePatched) return;
+    const originalGetData=gc.get_data;
+    const patched=function(vars){
+      const data=originalGetData.call(this,vars);
+      try{
+        if(data){
+          delete data.q;
+          if(/^\/(case|law|practice|entity)\//.test(data.p||'')){
+            delete data.s;
+            delete data.r;
+          }
+        }
+      }catch(e){ /* stripping must never break counting */ }
+      return data;
+    };
+    patched.audiencePatched=true;
+    gc.get_data=patched;
+  }catch(e){ /* counting must never break the page */ }
+}
+(function initAudienceMeasurement(){
+  try{
+    if(location.hostname!=='stalhatz.github.io') return;
+    if(navigator.globalPrivacyControl===true) return;
+    const dntSignals=[navigator.doNotTrack,window.doNotTrack,navigator.msDoNotTrack];
+    if(dntSignals.some(function(value){ return String(value)==='1' || String(value)==='yes'; })) return;
+    audienceEnabled=true;
+    const script=document.createElement('script');
+    script.async=true;
+    script.src='https://gc.zgo.at/count.js';
+    script.setAttribute('data-goatcounter','https://stalhatz.goatcounter.com/count');
+    script.setAttribute('data-goatcounter-settings','{"no_onload":true,"no_events":true}');
+    script.onload=function(){
+      patchAudienceGetData();
+      audienceReady=true;
+      const queued=audienceQueue;
+      audienceQueue=[];
+      queued.forEach(function(payload){
+        try{
+          if(window.goatcounter && typeof window.goatcounter.count==='function') window.goatcounter.count(payload);
+        }catch(e){ /* counting must never break navigation */ }
+      });
+    };
+    script.onerror=function(){ audienceQueue=[]; };
+    document.head.appendChild(script);
+    countSection('overview');
+  }catch(e){ /* counting must never break the page */ }
+})();
 function showView(name,opts){
   opts=opts||{};
   const changed=name!==currentView;
@@ -638,6 +809,7 @@ function showView(name,opts){
      with both charts back to their unselected state. */
   if(name==='overview' && typeof clearAll==='function') clearAll();
   currentView=name;
+  if(changed) countSection(name);
   if(modalOpenState && !opts.keepModal) hideModalDOM();
   document.querySelectorAll('.view-panel').forEach(pn=>{ pn.hidden = pn.id!=='view-'+name; });
   document.querySelectorAll('.nav-link').forEach(t=>{ t.classList.toggle('active', t.dataset.view===name); });
@@ -674,12 +846,8 @@ window.addEventListener('popstate',function(e){
 });
 document.querySelectorAll('.nav-link').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view)));
 _replaceState({view:'overview'});
-/* Cards open by keyboard too */
-document.addEventListener('keydown',function(e){
-  if((e.key==='Enter'||e.key===' ') && document.activeElement && document.activeElement.classList.contains('card')){
-    e.preventDefault(); openCardModal(Number(document.activeElement.dataset.cardIdx));
-  }
-});
+/* Cards open by keyboard through their title buttons (native Enter /
+   Space activation); there is no card-level key handler any more. */
 /* Navbar: transparent over the hero, turning opaque linearly with
    scroll over a deliberately SHORT range — the first 110px of scroll,
    far less than the hero-height spread used before, so the bar is
@@ -804,7 +972,7 @@ document.getElementById('modalClose').addEventListener('click',closeCardModal);
 document.getElementById('modalOverlay').addEventListener('click',function(e){ if(e.target===this) closeCardModal(); });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeCardModal(); });
 const er=document.getElementById('emptyReset'); if(er) er.addEventListener('click',clearAll);
-/* --- Law groups: titles and descriptions for the three Regulatory Framework sections, keyed by LAW_DETAILS.section --- */
+/* --- Law groups: titles and descriptions for the three Legislation sections, keyed by LAW_DETAILS.section --- */
 let LAW_GROUPS;
 function fillLawGroups(){
   var setText=function(id,val){ var el=document.getElementById(id); if(el) el.textContent=val; };
@@ -815,7 +983,7 @@ function fillLawGroups(){
   setText("lawGroupNationalTitle",LAW_GROUPS.national.title);
   setText("lawGroupNationalDesc",LAW_GROUPS.national.description);
 }
-/* --- Laws & votes: full prose for the modal, keyed by data-law on the cards --- */
+/* --- Legislation: full prose for the modal, keyed by data-law on the cards --- */
 let LAW_DETAILS;
 function openLawModal(key,opts){
   opts=opts||{};
@@ -837,16 +1005,16 @@ function openLawModal(key,opts){
     modalRefsHTML(fr.notes,d.sources,null);
   modalOpenState={type:'law',key:key};
   showModalDOM();
-  if(!opts.fromPop) _pushState({view:currentView,modal:{type:'law',key:key}});
+  if(!opts.fromPop){ _pushState({view:currentView,modal:{type:'law',key:key}}); countDetailPage('/law/'+key,d.title); }
 }
 document.addEventListener('click',function(e){
+  /* The stretched title button covers the whole card, so its click is the
+     card click; the basis inner link is a separate button above it and
+     never reaches this handler's opener. */
+  const lo=e.target.closest('[data-law-open]');
+  if(lo){ openLawModal(lo.dataset.lawOpen); return; }
   const lc=e.target.closest('[data-law]');
   if(lc && !e.target.closest('a,button')) openLawModal(lc.dataset.law);
-});
-document.addEventListener('keydown',function(e){
-  if((e.key==='Enter'||e.key===' ') && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.law){
-    e.preventDefault(); openLawModal(document.activeElement.dataset.law);
-  }
 });
 /* --- Company profiles: the same variables for every company (market
    valuation, EU base, employees as EU share of global, EU investment,
@@ -869,9 +1037,14 @@ function openCompanyModal(key,opts){
     modalRefsHTML(fr.notes,d.sources,'Company data checked 8 December 2026.');
   modalOpenState={type:'company',key:key};
   showModalDOM();
-  if(!opts.fromPop) _pushState({view:currentView,modal:{type:'company',key:key}});
+  if(!opts.fromPop){ _pushState({view:currentView,modal:{type:'company',key:key}}); countDetailPage('/entity/'+key,d.title); }
 }
 document.addEventListener('click',function(e){
+  /* The stretched title button covers the whole card, so its click is
+     the card click; the "Show N cases" inner link is a separate button
+     above it and never reaches this handler's opener. */
+  const co=e.target.closest('[data-company-open]');
+  if(co){ openCompanyModal(co.dataset.companyOpen); return; }
   const sn=e.target.closest('[data-company]');
   if(sn && !e.target.closest('a,button')) openCompanyModal(sn.dataset.company);
 });
@@ -905,7 +1078,7 @@ function openOrganModal(key,opts){
     modalRefsHTML(fr.notes,d.sources,'Profile checked 8 December 2026.');
   modalOpenState={type:'organ',key:key};
   showModalDOM();
-  if(!opts.fromPop) _pushState({view:currentView,modal:{type:'organ',key:key}});
+  if(!opts.fromPop){ _pushState({view:currentView,modal:{type:'organ',key:key}}); countDetailPage('/entity/'+key,d.title); }
 }
 document.addEventListener('click',function(e){
   const sn=e.target.closest('[data-organ]');
@@ -928,7 +1101,9 @@ document.addEventListener('keydown',function(e){
    scheme — the "Show N cases" button sets that tag filter and switches
    to the Cases view (see the .practice-filter handler above), exactly
    as a law card's basis button does. There are no direct links from a
-   practice into individual case modals.
+   practice into individual case modals; the reverse link does exist —
+   a case modal lists its practice(s) (casePracticesHTML) and opens the
+   practice modal on top of its own history entry.
    ========================================================================== */
 let PRACTICE_DETAILS;
 function practiceByKey(key){
@@ -937,9 +1112,23 @@ function practiceByKey(key){
 function practiceCaseCount(d){
   return Object.values(CASE_TAGS||{}).filter(function(tags){ return tags.includes(d.tag); }).length;
 }
+/* The practices a case belongs to, from its CASE_TAGS row alone: the
+   practice records whose tag the case carries, in practice order. A case
+   with no practice tag gets an empty list and its modal shows nothing. */
+function practicesForCase(tags){
+  return (PRACTICE_DETAILS||[]).filter(function(d){ return tags.includes(d.tag); })
+    .slice().sort(function(a,b){ return (a.ord||99)-(b.ord||99); });
+}
+function casePracticesHTML(tags){
+  const practices=practicesForCase(tags);
+  if(!practices.length) return '';
+  return '<div class="modal-practices"><span class="modal-practices-label">Conduct practice'+(practices.length===1?'':'s')+'</span><span class="practice-links">'
+    +practices.map(function(d){ return '<button type="button" class="practice-link inner-link" data-practice-link="'+d.key+'" aria-label="Open the practice: '+d.name.replace(/"/g,'&quot;')+'">'+d.name+' <span aria-hidden="true">&rarr;</span></button>'; }).join('')
+    +'</span></div>';
+}
 function practiceFilterButtonHTML(d){
   const caseCount=practiceCaseCount(d);
-  return '<button class="btn practice-filter" type="button" data-practice-tag="'+d.tag+'" aria-label="Show the '+caseCount+' tracker cases for '+d.name+'">Show '+caseCount+' case'+(caseCount===1?'':'s')+'</button>';
+  return '<button class="btn practice-filter inner-link" type="button" data-practice-tag="'+d.tag+'" aria-label="Show the '+caseCount+' tracker cases for '+d.name+'">Show '+caseCount+' case'+(caseCount===1?'':'s')+' <span aria-hidden="true">&rarr;</span></button>';
 }
 function practiceTrackerCasesHTML(d){
   return '<section class="practice-cases" aria-labelledby="practiceCasesTitle"><h4 id="practiceCasesTitle">Tracker cases</h4>'+practiceFilterButtonHTML(d)+'</section>';
@@ -967,24 +1156,20 @@ function openPracticeModal(key,opts){
   modalOpenState={type:'practice',key:key};
   showModalDOM();
   if(_modalEl) _modalEl.scrollTop=0;
-  if(!opts.fromPop) _pushState({view:currentView,modal:{type:'practice',key:key}});
+  if(!opts.fromPop){ _pushState({view:currentView,modal:{type:'practice',key:key}}); countDetailPage('/practice/'+key,d.name); }
 }
 document.addEventListener('click',function(e){
+  const po=e.target.closest('[data-practice-open]');
+  if(po){ openPracticeModal(po.dataset.practiceOpen); return; }
   const pc=e.target.closest('[data-practice]');
   if(pc && !e.target.closest('a,button')) openPracticeModal(pc.dataset.practice);
-});
-document.addEventListener('keydown',function(e){
-  if((e.key==='Enter'||e.key===' ') && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.practice){
-    e.preventDefault(); openPracticeModal(document.activeElement.dataset.practice);
-  }
 });
 function renderPractices(){
   const grid=document.getElementById('practicesGrid'); if(!grid) return;
   (PRACTICE_DETAILS||[]).slice().sort(function(a,b){ return (a.ord||99)-(b.ord||99); }).forEach(function(d){
     const art=document.createElement('article');
-    art.className='practice-card'; art.setAttribute('data-practice',d.key); art.tabIndex=0; art.setAttribute('role','button');
-    art.setAttribute('aria-label','Open the practice: '+d.name);
-    art.innerHTML='<div class="practice-card-body"><h3>'+fmtDatesHTML(d.cardTitle||d.name)+'</h3><p class="practice-teaser">'+fmtDatesHTML(d.teaser)+'</p><p class="practice-meta">'+fmtDatesHTML(d.cardMeta)+'</p><div class="practice-card-foot"><span class="read-more">How it works &rarr;</span>'+practiceFilterButtonHTML(d)+'</div></div>';
+    art.className='practice-card'; art.setAttribute('data-practice',d.key);
+    art.innerHTML='<div class="practice-card-body"><h3><button type="button" class="card-open" data-practice-open="'+d.key+'" aria-label="Open the practice: '+d.name.replace(/"/g,'&quot;')+'">'+fmtDatesHTML(d.cardTitle||d.name)+'</button></h3><p class="practice-teaser">'+fmtDatesHTML(d.teaser)+'</p><p class="practice-meta">'+fmtDatesHTML(d.cardMeta)+'</p><div class="practice-card-foot"><span class="read-more">How it works &rarr;</span>'+practiceFilterButtonHTML(d)+'</div></div>';
     grid.appendChild(art);
   });
 }
@@ -1357,7 +1542,7 @@ function renderLaws(){
   .forEach(function(key){
     const d=LAW_DETAILS[key];
     const grid=grids[d.section]; if(!grid) return;
-    const btn=d.basis?'<button class="btn law-filter" type="button" data-law-basis="'+d.basis+'">'+d.basisLabel+'</button>':'';
+    const btn=d.basis?'<button class="btn law-filter inner-link" type="button" data-law-basis="'+d.basis+'">'+d.basisLabel+' <span aria-hidden="true">&rarr;</span></button>':'';
     const flag=(d.flag&&NATIONAL_FLAGS[d.flag])?'<span class="law-flag" aria-hidden="true">'+NATIONAL_FLAGS[d.flag]+'</span>':'';
     /* National laws also carry their flag as a badge, at the entity
        cards' large badge size — the same badge the modal header uses,
@@ -1369,20 +1554,33 @@ function renderLaws(){
     const flagBadge=(d.flag&&NATIONAL_FLAGS[d.flag])?'<span class="co-badge co-badge-lg flag-badge">'+NATIONAL_FLAGS[d.flag]+'</span>':'';
     const tag=d.statusTag?'<span class="status-group"><span class="status law-status-tag">'+d.statusTag+'</span></span>':'';
     const art=document.createElement('article');
-    art.className='law-card'+(d.vote?' has-tally':''); art.setAttribute('data-law',key); art.tabIndex=0; art.setAttribute('role','button'); art.setAttribute('aria-label',d.ariaLabel||'');
-    art.innerHTML=flag+flagBadge+'<div class="snap-body law-card-body"><div class="card-top law-card-top"><h3>'+fmtDatesHTML(d.cardTitle)+'</h3>'+tag+'</div><p class="law-teaser">'+fmtDatesHTML(d.teaser)+'</p><p class="vote'+(d.vote?' vote-tally':'')+'">'+voteHTML(d)+'</p><div class="law-card-foot"><span class="read-more">'+d.readLabel+'</span>'+btn+'</div></div>';
+    art.className='law-card'+(d.vote?' has-tally':''); art.setAttribute('data-law',key);
+    art.innerHTML=flag+flagBadge+'<div class="snap-body law-card-body"><div class="card-top law-card-top"><h3><button type="button" class="card-open" data-law-open="'+key+'" aria-label="'+(d.ariaLabel||'').replace(/"/g,'&quot;')+'">'+fmtDatesHTML(d.cardTitle)+'</button></h3>'+tag+'</div><p class="law-teaser">'+fmtDatesHTML(d.teaser)+'</p><p class="vote'+(d.vote?' vote-tally':'')+'">'+voteHTML(d)+'</p><div class="law-card-foot"><span class="read-more">'+d.readLabel+'</span>'+btn+'</div></div>';
     grid.appendChild(art);
   });
+}
+/* A company's "Show N cases" pill, counted from CASES at render time
+   against the exact company value the Cases company filter uses (the
+   record's name, which is the cases' co value for all six). A company
+   with no cases gets an inert muted chip instead of a clickable pill. */
+function companyFilterButtonHTML(d){
+  const caseCount=CASES.filter(function(c){ return c.co===d.name; }).length;
+  if(!caseCount) return '<span class="chip company-no-cases">No cases</span>';
+  return '<button class="btn company-filter inner-link" type="button" data-company-filter="'+d.name.replace(/"/g,'&quot;')+'" aria-label="Show the '+caseCount+' tracker cases for '+d.name.replace(/"/g,'&quot;')+'">Show '+caseCount+' case'+(caseCount===1?'':'s')+' <span aria-hidden="true">&rarr;</span></button>';
 }
 function renderCompanies(){
   const grid=document.getElementById('companySnapGrid'); if(!grid) return;
   Object.keys(COMPANY_DETAILS).forEach(function(key){
     const d=COMPANY_DETAILS[key]; if(!d||!d.snapshot) return;
     const art=document.createElement('article');
-    art.className='snap'; art.setAttribute('data-company',key); art.tabIndex=0; art.setAttribute('role','button'); art.setAttribute('aria-label',d.ariaLabel||'');
+    art.className='snap snap-company'; art.setAttribute('data-company',key);
     art.style.setProperty('--logo',"url('logo-"+key+".png')");
     if(d.dashed) art.style.borderStyle='dashed';
-    art.innerHTML='<span class="co-badge co-badge-lg"><img src="assets/logo-'+key+'.png" alt=""></span><div class="snap-body"><h3>'+d.name+'</h3><p>'+d.snapshot+'</p><p class="snap-foot"><span class="read-more">Company profile &rarr;</span></p></div>';
+    /* Same stretched title-link pattern as the law and practice cards:
+       the title button opens the profile and its ::after covers the
+       card, while the "Show N cases" pill sits above it as its own
+       tab stop — no interactive article, nothing nested. */
+    art.innerHTML='<span class="co-badge co-badge-lg"><img src="assets/logo-'+key+'.png" alt=""></span><div class="snap-body"><h3><button type="button" class="card-open" data-company-open="'+key+'" aria-label="'+(d.ariaLabel||'').replace(/"/g,'&quot;')+'">'+d.name+'</button></h3><p>'+d.snapshot+'</p><div class="snap-foot company-card-foot"><span class="read-more">Company profile &rarr;</span>'+companyFilterButtonHTML(d)+'</div></div>';
     grid.appendChild(art);
   });
 }
@@ -1415,9 +1613,13 @@ function renderCoverage(){
     COUNTRIES.filter(function(c){ return c.hasCase; }).forEach(function(c){
       const n=CASES.filter(function(x){ return x.country===c.name; }).length;
       const b=document.createElement('button');
-      b.type='button'; b.className='chip has chip-link'; b.setAttribute('data-country-filter',c.name);
+      b.type='button'; b.className='inner-link dpa-link'; b.setAttribute('data-country-filter',c.name);
+      b.setAttribute('aria-pressed',coverageCountry===c.name?'true':'false');
       b.setAttribute('aria-label','Show cases linked to '+c.label.replace(/ \*$/,'')+' ('+n+' case'+(n===1?'':'s')+')');
       b.textContent=c.label;
+      const arrow=document.createElement('span');
+      arrow.setAttribute('aria-hidden','true'); arrow.textContent='\u2192';
+      b.appendChild(arrow);
       hasBox.appendChild(b);
     });
   }

@@ -209,16 +209,16 @@ h2+p{color:var(--muted);margin:0 0 16px;max-width:72ch}
 @media(max-width:800px){.coverage{grid-template-columns:1fr}}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
 .box h3{margin:0 0 10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:12.5px;padding:6px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
-.chip.has{background:#dcfae6;border-color:#a6f4c5;color:#054f31;font-weight:600}
-@media(prefers-color-scheme:dark){.chip.has{color:#a6f4c5;background:#122e22}}
-/* EU-27 coverage: the "has" pills are buttons that filter Cases by country */
-button.chip-link{font:inherit;font-size:12.5px;cursor:pointer;text-align:left;transition:border-color .15s ease,box-shadow .15s ease}
-button.chip-link:hover{border-color:#067647;box-shadow:0 2px 8px rgba(10,18,32,.10);text-decoration:underline;text-underline-offset:3px}
-button.chip-link:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
-@media(prefers-color-scheme:dark){button.chip-link:hover{border-color:#a6f4c5}}
-@media(prefers-reduced-motion:reduce){button.chip-link{transition:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+/* EU-27 coverage: a DPA with cases is a button that filters Cases by
+   country, styled as an .inner-link pill (defined with the stretched-
+   link cards below) so it reads as the same kind of control as the
+   pills inside cards, even though it sits in a plain box. The country
+   whose filter is active stays filled (aria-pressed, synced in
+   apply()). A DPA with no major case is a plain muted .chip — smaller,
+   no arrow, no hover — so it reads as inert next to the pills. */
+.dpa-link[aria-pressed="true"]{background:var(--link);border-color:var(--link);color:var(--surface)}
+.chip{font-size:12.5px;padding:6px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
 details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 details+details{margin-top:8px}
 summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
@@ -411,7 +411,6 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .law-card-body{flex:1 1 auto;align-self:stretch;display:flex;flex-direction:column;gap:8px}
 .law-card .law-card-body h3{margin:0}
 .law-card:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
-.law-card:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 .law-card h3{margin:0}
 .law-card .law-teaser{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
 /* The vote line sits at the bottom of the card, directly above the foot's
@@ -473,7 +472,6 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .practice-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
 .practice-filter{white-space:nowrap}
 .practice-card:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
-.practice-card:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 .practice-card:hover .read-more{text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.practice-card{transition:none}}
 .laws-subhead{font-family:"Newsreader",serif;font-size:25px;line-height:1.1;margin:32px 0 4px;letter-spacing:-.01em}
@@ -638,7 +636,6 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 @media(max-width:640px){.grid{grid-template-columns:1fr}}
 .card{padding:16px;gap:8px;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
 .card:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
-.card:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 .card h3{font-size:15.5px}
 .card .card-teaser{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;color:var(--muted);margin:0;line-height:1.5}
 .card-foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
@@ -646,6 +643,76 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .read-more{font-size:13px;font-weight:700;color:var(--link);white-space:nowrap}
 .card:hover .read-more{text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+/* --- Stretched-link cards + inner-link affordance ---
+   Case, law, practice and company cards are no longer interactive
+   articles with links nested inside them. The card title is a real
+   button (.card-open) whose ::after stretches over the whole card, so
+   clicking anywhere else on the card still opens its modal; an inner
+   link (.inner-link — a practice or company card's "Show N cases", a
+   law card's basis button) sits above that layer (position relative,
+   z-index 3) as its own tab stop, with no stop-propagation needed.
+   The DPA country pills on Entities reuse .inner-link too: they are
+   not inside a clickable card, but they are the same kind of control —
+   a pill that filters Cases — so they carry the same affordance. For
+   the ::after to span the card, no ancestor between title and card may
+   create a stacking context or be the positioned ancestor: the case
+   card's h3 and the law and company cards' body columns are made static
+   (overriding the .card>* / .law-card>* / .snap>* lift that keeps text
+   above the logo / flag washes), the law flag wash and the company
+   logo watermark drop to z-index -1 inside an isolated card so body
+   text still paints above them, and the practice card simply becomes
+   the positioned ancestor. (EU organ cards keep the older interactive-
+   article form: they carry no inner link.)
+   The inner link must read as a separate control at rest, with no hover
+   to rely on (mobile): a pill with its own EU-blue border and tint, blue
+   text, a trailing arrow in the markup, and a 40px minimum height. On
+   desktop the two targets answer separately — hovering the inner link
+   fills and lifts only the link (translateY(-2px) plus a soft shadow)
+   and suppresses the card's hover lift and read-more
+   underline (:has below); hovering anywhere else lifts the card as
+   before. Keyboard focus on the title button rings the whole card (the
+   ::after), matching the area Enter / Space will activate. */
+.card-open{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
+.card-open::after{content:"";position:absolute;inset:0;z-index:2;cursor:pointer}
+.card .card-open::after{border-radius:var(--radius)}
+.law-card .card-open::after,.practice-card .card-open::after,.snap-company .card-open::after{border-radius:12px}
+.card-open:focus-visible{outline:none}
+.card-open:focus-visible::after{outline:2px solid var(--eu);outline-offset:2px}
+.card>h3{position:static}
+.law-card{isolation:isolate}
+.law-card>.law-flag{z-index:-1}
+.law-card>.law-card-body{position:static}
+.practice-card{position:relative}
+.snap-company{isolation:isolate}
+.snap-company::before,.snap-company::after{z-index:-1}
+.snap-company>.snap-body{position:static}
+.inner-link{position:relative;z-index:3;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid var(--link);border-radius:999px;background:color-mix(in srgb,var(--link) 8%,var(--surface));color:var(--link);font:inherit;font-size:13.5px;font-weight:700;line-height:1.3;cursor:pointer;text-decoration:none;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.inner-link:hover{background:var(--link);border-color:var(--link);color:var(--surface);transform:translateY(-2px);box-shadow:0 6px 14px color-mix(in srgb,var(--link) 35%,transparent)}
+.inner-link:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
+:is(.card,.law-card,.practice-card,.snap-company):has(.inner-link:hover){border-color:var(--line);box-shadow:none}
+:is(.card,.law-card,.practice-card,.snap-company):has(.inner-link:hover) .read-more{text-decoration:none}
+@media(prefers-reduced-motion:reduce){.inner-link{transition:none}.inner-link:hover{transform:none;box-shadow:none}}
+/* Modal tag chips are inner links too (they filter Cases): a visible
+   border and a near-40px target so they read as tappable at rest, while
+   staying in the monospace chip language that distinguishes them from
+   the blue practice pills below. */
+.tagbtn{min-height:38px;padding:7px 12px;border:1px solid color-mix(in srgb,var(--muted) 55%,transparent);font-size:12px;transition:border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+.tagbtn:hover{border-color:var(--link);color:var(--link);transform:translateY(-2px);box-shadow:0 6px 14px color-mix(in srgb,var(--link) 35%,transparent)}
+.tagbtn.active:hover{border-color:var(--inv-bg);color:var(--inv-fg)}
+.tagbtn:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.tagbtn{transition:none}.tagbtn:hover{transform:none;box-shadow:none}}
+/* Regulation references in modals keep their underlined, inherit-the-
+   surrounding-colour treatment; hover adds a faint blue wash behind the
+   reference so the target is unmistakable without recolouring the text. */
+button.law-ref:hover{background:color-mix(in srgb,var(--link) 14%,transparent);border-radius:3px}
+/* Case modal -> Practices: the case's conduct practice(s) as blue pills
+   under the facts, above the tag chips. The label uses the facts-grid
+   dt language; the pills are .inner-link, wrapping their text (practice
+   names can be long) with a softer radius than the single-line pills. */
+.modal-practices{margin:14px 0 0}
+.modal-practices-label{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px}
+.practice-links{display:flex;flex-wrap:wrap;gap:8px}
+.practice-link{white-space:normal;text-align:left;padding-top:8px;padding-bottom:8px;border-radius:20px}
 /* modal prose */
 .modal .modal-lead{font-size:16px;color:var(--ink);line-height:1.65}
 .modal .modal-prose{font-size:14.5px;color:var(--muted);line-height:1.7}
@@ -903,10 +970,19 @@ select#tagSelect{min-width:220px;max-width:100%}
   .news-read{color:#fff}
 }
 @media(prefers-reduced-motion:reduce){.news-card,.news-card::before{transition:none}.news-card:hover{transform:none}}
-/* company snapshot cards open the full company profile modal */
+/* Company snapshot cards open the full company profile modal; EU organ
+   cards keep the same form without the case-filter pill. The company
+   body stretches to the equal-height grid row and stacks, so the foot
+   — "Company profile" and the "Show N cases" pill, the practice-card
+   foot arrangement without its rule, keeping the plain-text card —
+   pins to the bottom and aligns across the row. It wraps rather than
+   squeezes at narrow widths. */
 .snap{cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
 .snap:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
 .snap:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 .snap:hover .read-more{text-decoration:underline;text-underline-offset:3px}
 .snap-foot{margin-top:10px}
+.snap-company .snap-body{flex:1 1 auto;align-self:stretch;display:flex;flex-direction:column}
+.company-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px}
+.company-filter{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.snap{transition:none}}
