@@ -45,8 +45,7 @@
     "ord": 1,
     "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the Digital Markets Act and its Parliament vote",
-    "basis": "DMA",
-    "basisLabel": "Show DMA cases"
+    "basis": "DMA"
   },
   "dsa": {
     "kick": "EU law · basis of the DSA cases",
@@ -94,8 +93,7 @@
     "ord": 2,
     "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the Digital Services Act and its Parliament vote",
-    "basis": "DSA",
-    "basisLabel": "Show DSA cases"
+    "basis": "DSA"
   },
   "gdpr": {
     "kick": "EU law · basis of the DPA cases",
@@ -129,8 +127,7 @@
     "ord": 1,
     "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the GDPR and the 2016 adoption",
-    "basis": "GDPR",
-    "basisLabel": "Show GDPR cases"
+    "basis": "GDPR"
   },
   "eprivacydir": {
     "kick": "EU law · basis of the cookie &amp; device-access cases",
@@ -168,8 +165,7 @@
     "ord": 2,
     "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the ePrivacy Directive and the cookie cases",
-    "basis": "ePrivacy",
-    "basisLabel": "Show ePrivacy cases"
+    "basis": "ePrivacy"
   },
   "antitrust": {
     "kick": "EU law · basis of the antitrust cases",
@@ -202,8 +198,7 @@
     "ord": 3,
     "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about Article 102 TFEU",
-    "basis": "Antitrust",
-    "basisLabel": "Show antitrust cases"
+    "basis": "Antitrust"
   },
   "merger": {
     "kick": "EU law · basis of the merger cases",
@@ -236,8 +231,7 @@
     "ord": 5,
     "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about EU merger control",
-    "basis": "Merger",
-    "basisLabel": "Show merger cases"
+    "basis": "Merger"
   },
   "other": {
     "kick": "Mixed bases",
@@ -266,8 +260,7 @@
     "ord": 4,
     "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about cases resting on national or other law",
-    "basis": "Other",
-    "basisLabel": "Show other cases"
+    "basis": "Other"
   },
   "usbc": {
     "kick": "European Parliament vote",

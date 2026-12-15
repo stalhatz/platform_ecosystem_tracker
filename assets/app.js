@@ -531,17 +531,22 @@ document.addEventListener('click',e=>{
   if(cardEl && !e.target.closest('a,button')){ openCardModal(Number(cardEl.dataset.cardIdx)); return; }
   const tb=e.target.closest('.tagbtn');
   if(tb && tb.dataset.tag){ const inModal=!!tb.closest('#modalOverlay'); toggleTag(tb.dataset.tag); if(inModal){ hideModalDOM(); showView('cases',{replace:true}); } return; }
+  /* Law "Show N cases" buttons: reset every other filter first — search,
+     company, tags, country and the chart year / enforcer selections —
+     so Cases shows exactly the N cases on that basis, as the company
+     buttons below do. */
   const lf=e.target.closest('.law-filter');
-  if(lf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); basisSel.value=lf.dataset.lawBasis; apply(); showView('cases',{replace:wasModal}); return; }
+  if(lf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; selectedTags.clear(); chartYear=null; chartType=null; coverageCountry=null; basisSel.value=lf.dataset.lawBasis; apply(); showView('cases',{replace:wasModal}); return; }
   /* Practice "Show N cases" buttons (on the practice card and in its
-     modal) use the same filter-and-switch scheme as the law buttons:
-     set the filter, switch to Cases. The practice tag becomes the one
+     modal) use the same filter-and-switch scheme as the law buttons,
+     likewise resetting every other filter so Cases shows exactly the
+     N cases carrying the practice tag. The practice tag becomes the one
      selected tag — set, never toggled, so the button cannot switch its
      own filter off — and from the modal the Cases view replaces the
      modal's history entry, exactly as a tag button inside a case modal
      does, so Back returns to the Practices view. */
   const pf=e.target.closest('.practice-filter');
-  if(pf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); selectedTags.clear(); selectedTags.add(pf.dataset.practiceTag); apply(); showView('cases',{replace:wasModal}); return; }
+  if(pf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; basisSel.value=''; chartYear=null; chartType=null; coverageCountry=null; selectedTags.clear(); selectedTags.add(pf.dataset.practiceTag); apply(); showView('cases',{replace:wasModal}); return; }
   /* Company "Show N cases" buttons on the Entities cards: the same
      filter-and-switch scheme, with every other filter reset first —
      search, tags, legal basis, country and the chart year / enforcer
@@ -1128,6 +1133,7 @@ function casePracticesHTML(tags){
 }
 function practiceFilterButtonHTML(d){
   const caseCount=practiceCaseCount(d);
+  if(!caseCount) return '<span class="chip practice-no-cases">No cases</span>';
   return '<button class="btn practice-filter inner-link" type="button" data-practice-tag="'+d.tag+'" aria-label="Show the '+caseCount+' tracker cases for '+d.name+'">Show '+caseCount+' case'+(caseCount===1?'':'s')+' <span aria-hidden="true">&rarr;</span></button>';
 }
 function practiceTrackerCasesHTML(d){
@@ -1535,6 +1541,18 @@ const NATIONAL_FLAGS={
  be:'<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="20" height="40" fill="#000000"/><rect x="20" width="20" height="40" fill="#fdda24"/><rect x="40" width="20" height="40" fill="#ef3340"/></svg>',
  at:'<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect width="60" height="13.34" fill="#ed2939"/><rect y="13.33" width="60" height="13.34" fill="#ffffff"/><rect y="26.66" width="60" height="13.34" fill="#ed2939"/></svg>'
 };
+/* A law card's "Show N cases" pill, counted from CASES at render time
+   against the exact basis value the Cases basis filter uses (the
+   record's basis column, which is the cases' basis value). The label
+   carries only the count, like the practice and company pills; the
+   basis name lives in the aria-label. A basis with no cases gets an
+   inert muted chip instead of a clickable pill. */
+function lawFilterButtonHTML(d){
+  if(!d.basis) return '';
+  const caseCount=CASES.filter(function(c){ return c.basis===d.basis; }).length;
+  if(!caseCount) return '<span class="chip law-no-cases">No cases</span>';
+  return '<button class="btn law-filter inner-link" type="button" data-law-basis="'+d.basis+'" aria-label="Show the '+caseCount+' tracker cases on the '+d.basis+' basis">Show '+caseCount+' case'+(caseCount===1?'':'s')+' <span aria-hidden="true">&rarr;</span></button>';
+}
 function renderLaws(){
   const grids={platform:document.getElementById('lawsPlatformGrid'),general:document.getElementById('lawsGeneralGrid'),national:document.getElementById('lawsNationalGrid')};
   Object.keys(LAW_DETAILS).filter(function(key){ return LAW_DETAILS[key]&&LAW_DETAILS[key].cardTitle; })
@@ -1542,7 +1560,7 @@ function renderLaws(){
   .forEach(function(key){
     const d=LAW_DETAILS[key];
     const grid=grids[d.section]; if(!grid) return;
-    const btn=d.basis?'<button class="btn law-filter inner-link" type="button" data-law-basis="'+d.basis+'">'+d.basisLabel+' <span aria-hidden="true">&rarr;</span></button>':'';
+    const btn=lawFilterButtonHTML(d);
     const flag=(d.flag&&NATIONAL_FLAGS[d.flag])?'<span class="law-flag" aria-hidden="true">'+NATIONAL_FLAGS[d.flag]+'</span>':'';
     /* National laws also carry their flag as a badge, at the entity
        cards' large badge size — the same badge the modal header uses,
