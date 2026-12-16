@@ -298,7 +298,7 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
    shows the touch wording even where the pointer media features are
    not reported. */
 .chart-hint-row,.hint-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 8px}
-.chart-hint-row .about-info-link,.hint-row .about-info-link{margin-left:auto}
+.chart-hint-row .about-info-link{margin-left:auto}
 .chart-hint,.hint-chip{display:inline-flex;align-items:center;gap:9px;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 14px 7px 8px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.45;color:var(--ink)}
 .chart-hint-icon,.hint-chip-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--hint-disc-bg);color:var(--hint-bulb)}
 .chart-hint-icon svg path,.hint-chip-icon svg path{stroke:var(--hint-bulb-stroke);stroke-width:1.9;stroke-linejoin:round}
@@ -457,7 +457,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    card's own content is lifted above it. */
 .law-card{position:relative;overflow:hidden}
 .law-card>*{position:relative;z-index:1}
-.law-card>.law-flag{position:absolute;z-index:0;top:0;right:0;width:64%;height:100%;opacity:.13;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 58%);mask-image:linear-gradient(90deg,transparent 0%,#000 58%)}
+.law-card>.law-flag{position:absolute;z-index:0;top:0;right:0;width:64%;height:100%;opacity:.13;pointer-events:none;border-radius:0 11px 11px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 58%);mask-image:linear-gradient(90deg,transparent 0%,#000 58%)}
 .law-flag svg{display:block;width:100%;height:100%}
 @media(prefers-color-scheme:dark){.law-card>.law-flag{opacity:.16}}
 /* Practice cards use the lean entity/law-card form without a badge column:
@@ -822,6 +822,15 @@ select#tagSelect{min-width:220px;max-width:100%}
 .card,.snap{position:relative;overflow:hidden}
 .card::before,.snap::before{content:"";position:absolute;z-index:0;left:-28px;top:50%;transform:translateY(-50%);width:248px;height:248px;background-image:var(--logo);background-size:contain;background-repeat:no-repeat;background-position:center;opacity:.17;pointer-events:none}
 .card::after,.snap::after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--surface) 78%,transparent) 0,color-mix(in srgb,var(--surface) 92%,transparent) 150px,var(--surface) 300px);pointer-events:none}
+/* The wash overlay rounds itself with the card's inner radius (outer
+   radius minus the 1px border) instead of relying on the card's
+   overflow clip to cut its square corners round: Firefox clips
+   composited children with a hard mask, so a square layer's curve
+   stair-steps there (the news cards' original corner artifact).
+   Case cards carry --radius (14px); snapshot cards are 12px. The
+   national-law flag wash above does the same on its right corners. */
+.card::after{border-radius:calc(var(--radius) - 1px)}
+.snap::after{border-radius:11px}
 .card>*,.snap>*{position:relative;z-index:1}
 @media(prefers-color-scheme:dark){.card::before,.snap::before{opacity:.14}}
 /* Enlarged logo watermark inside modals — large, faint, top-right, behind
@@ -906,7 +915,26 @@ select#tagSelect{min-width:220px;max-width:100%}
    where the card's border sat, reserving the same 1px in layout;
    (3) the card's own background (white in light mode, dark navy in dark)
    still paints the outer radius, so the fill layers' corner pixels blend
-   toward the card, not the page. */
+   toward the card, not the page.
+   One flaw remained, at the bottom corners only: the overflow clip cuts
+   at the padding box, so it clipped away the frame's border ring (which
+   lives in the 1px border area) and left a bare white annulus around
+   the fill layers. At the top that annulus reads as a highlight rim
+   against the dark photo, but at the bottom the scrim is near-opaque
+   pale slate, so the curve there was two stacked antialiased edges —
+   photo and scrim, same inner radius — with nothing covering them:
+   where each layer's corner coverage is partial, the dark photo shows
+   through the pale scrim as grey specks along the curve (visible even
+   in Chromium pixel crops; Firefox's harder layer clipping made it
+   worse). The mask is what makes it bottom-only: at the top the scrim
+   is masked out, so only the photo's single edge antialiases there.
+   The fix lets the intended construction paint: overflow:clip with a
+   1px clip margin moves the clip edge out to the border box, so the
+   frame border actually paints, and the scrim layer extends the same
+   1px (inset:-1px, full outer radius) so its pale fill covers the
+   photo's corner pixels instead of ending on the same curve as them.
+   Browsers without overflow-clip-margin (Safari) keep the previous
+   rendering; Firefox (102+) and Chromium apply the margin. */
 /* Light-mode glass treatment: soft shadow on the card, and the frame
    layer (::before) carries the rgba(15,23,42,.10) border — instead of a
    border on the card itself, per the corner construction above — plus
@@ -914,7 +942,7 @@ select#tagSelect{min-width:220px;max-width:100%}
    sat only on the card) and the subtle 135deg gloss reflection over the
    upper image. The gloss fades to transparent by 60%, so where it
    reaches the text at the bottom it is a ~1% white veil at most. */
-.news-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;border:1px solid transparent;border-radius:var(--radius);overflow:hidden;background:var(--surface);color:#0f172a;text-decoration:none;isolation:isolate;box-shadow:0 16px 36px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.35);transition:box-shadow .18s ease,transform .18s ease}
+.news-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;border:1px solid transparent;border-radius:var(--radius);overflow:hidden;overflow:clip;overflow-clip-margin:1px;background:var(--surface);color:#0f172a;text-decoration:none;isolation:isolate;box-shadow:0 16px 36px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.35);transition:box-shadow .18s ease,transform .18s ease}
 @media(max-width:900px){.news-card{min-height:380px}}
 .news-card::before{content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none;border:1px solid rgba(15,23,42,.10);border-radius:var(--radius);background-image:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 40%,transparent 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:border-color .18s ease,border-width .18s ease}
 /* Hover frame — a 1.5px line in the muted tone, drawn as an overlay so
@@ -937,7 +965,13 @@ select#tagSelect{min-width:220px;max-width:100%}
 .news-card:hover::after{box-shadow:inset 0 0 0 1.5px var(--muted)}
 .news-card:hover .news-title{text-decoration:underline;text-underline-offset:3px}
 .news-card:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
-.news-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;pointer-events:none;display:block;border-radius:calc(var(--radius) - 1px)}
+/* The photo's bottom edge sits 1px short of the padding box (bottom
+   radius one step smaller again), so at the bottom corners its curve
+   is a full 2px inside the scrim's outer curve: the scrim's coverage
+   is solid where the photo's corner antialiasing falls, and the dark
+   photo cannot speckle through the pale scrim along the curve. The
+   top and side edges keep the inner radius as before. */
+.news-bg{position:absolute;inset:0 0 1px;width:100%;height:calc(100% - 1px);object-fit:cover;object-position:center;z-index:0;pointer-events:none;display:block;border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) calc(var(--radius) - 2px) calc(var(--radius) - 2px)}
 /* Progressive blur + light scrim — ONE uniform effect for every card,
    whatever its text length or photo: no per-card or per-text-block
    layer. The stops are tuned tall and soft enough that the tallest
@@ -950,7 +984,7 @@ select#tagSelect{min-width:220px;max-width:100%}
    mask also fades the hover inset frame on this layer toward the
    top — the ::before frame and the card's own inset shadow still
    draw it there. */
-.news-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:calc(var(--radius) - 1px);background-image:linear-gradient(to top,rgba(248,250,252,.97) 0%,rgba(248,250,252,.94) 35%,rgba(248,250,252,.72) 58%,rgba(248,250,252,.30) 78%,transparent 94%);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);-webkit-mask-image:linear-gradient(to top,black 55%,transparent 92%);mask-image:linear-gradient(to top,black 55%,transparent 92%)}
+.news-card::after{content:"";position:absolute;inset:-1px;z-index:1;pointer-events:none;border-radius:var(--radius);background-image:linear-gradient(to top,rgba(248,250,252,.97) 0%,rgba(248,250,252,.94) 35%,rgba(248,250,252,.72) 58%,rgba(248,250,252,.30) 78%,transparent 94%);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);-webkit-mask-image:linear-gradient(to top,black 55%,transparent 92%);mask-image:linear-gradient(to top,black 55%,transparent 92%)}
 .news-body{position:relative;z-index:2;padding:18px}
 .news-meta{margin:0 0 8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#475569}
 .news-source{color:#475569;font-weight:600}
