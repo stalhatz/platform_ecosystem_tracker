@@ -1782,7 +1782,7 @@ function renderOrgans(){
     const d=ORGAN_DETAILS[key]; if(!d||!d.snapshot) return;
     const art=document.createElement('article');
     art.className='snap snap-organ'; art.setAttribute('data-organ',key); art.tabIndex=0; art.setAttribute('role','button'); art.setAttribute('aria-label',d.ariaLabel||'');
-    art.innerHTML='<span class="co-badge co-badge-lg organ-badge">'+(ORGAN_BADGES[key]||ORGAN_BADGE_SVG)+'</span><div class="snap-body"><h3>'+d.name+'</h3><p>'+d.snapshot+'</p><p class="snap-foot"><span class="read-more">Role in this context &rarr;</span></p></div>';
+    art.innerHTML='<span class="co-badge co-badge-lg organ-badge">'+(ORGAN_BADGES[key]||ORGAN_BADGE_SVG)+'</span><div class="snap-body"><h3>'+d.name+'</h3><p>'+d.snapshot+'</p><div class="snap-foot"><span class="read-more">Read more &rarr;</span></div></div>';
     grid.appendChild(art);
   });
 }
@@ -1969,3 +1969,4 @@ Promise.all([
   renderAll();
   renderTable();
 }).catch(function(err){ console.error(err); });
+

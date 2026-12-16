@@ -59,6 +59,12 @@
   --chrome-hover:#243144; --chrome-line:#2c3a4d; --chrome-accent:#ffcc00;
   --chrome-pill-bg:#ffcc00; --chrome-pill-fg:#121a26; --chrome-muse:#5aa9ff;
   --radius:14px;
+  /* The one bottom inset every card's read-more line sits above its
+     card's bottom border by (plus the 1px border itself): case, law,
+     practice, company and organ cards all pad 16px, and the news
+     card's body takes the same bottom inset below its 18px sides.
+     The shared card-foot rule at the end of this file spends it. */
+  --card-foot-bottom:16px;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0e1319; --bg-gradient-start:#182434; --bg-gradient-end:#0e1319; --surface:#161e28; --surface2:#1c2633; --ink:#eef2f7; --muted:#9aa8b8; --line:#2a3646; --chip:#223044; --eu:#7fb0ff; --link:#8ab6ff; --inv-bg:#eef2f7; --inv-fg:#121a26; --info-link-fg:#ffcc00; --hint-disc-bg:transparent;
@@ -1014,7 +1020,13 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    the full-bleed photo) — full-strength in dark mode, fading with the
    scrim's mask toward the top in light mode. */
 .news-card:hover::after{box-shadow:inset 0 0 0 1.5px var(--muted)}
-.news-card:hover .news-title{text-decoration:underline;text-underline-offset:3px}
+/* Same hover affordance as every other card: hovering anywhere on the
+   card underlines only its read-more line ("Read at source" here),
+   offset 3px, colour inherited, no transition — the title stays plain,
+   as case/law/practice/company titles do. The whole card is one link
+   with no inner control, so there is no inner-hover suppression to
+   mirror. Focus-visible below already matches the other cards' ring. */
+.news-card:hover .news-read{text-decoration:underline;text-underline-offset:3px}
 .news-card:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 /* The photo's bottom edge sits 1px short of the padding box (bottom
    radius one step smaller again), so at the bottom corners its curve
@@ -1041,7 +1053,7 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
 .news-source{color:#475569;font-weight:600}
 .news-title{margin:0;font-size:17.5px;line-height:1.32;font-weight:700;letter-spacing:-.01em;color:#0f172a}
 .news-summary{margin:8px 0 0;font-size:14px;line-height:1.55;color:#334155}
-.news-read{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#0f172a}
+.news-read{display:block;margin-top:12px;font-size:13px;font-weight:700;color:#0f172a}
 /* Dark mode: the original dark scrim and white text, unchanged — the
    light-mode shadow, gloss, blur and mask are all switched back off. */
 @media(prefers-color-scheme:dark){
@@ -1056,18 +1068,64 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
 }
 @media(prefers-reduced-motion:reduce){.news-card,.news-card::before{transition:none}.news-card:hover{transform:none}}
 /* Company snapshot cards open the full company profile modal; EU organ
-   cards keep the same form without the case-filter pill. The company
+   cards keep the same form without the case-filter pill. Every snapshot
    body stretches to the equal-height grid row and stacks, so the foot
-   — "Company profile" and the "Show N cases" pill, the practice-card
-   foot arrangement without its rule, keeping the plain-text card —
-   pins to the bottom and aligns across the row. It wraps rather than
-   squeezes at narrow widths. */
+   — "Company profile" and the "Show N cases" pill on company cards
+   (the practice-card foot arrangement without its rule, keeping the
+   plain-text card), "Read more" alone on organ cards — pins to the
+   bottom and aligns across the row. It wraps rather than squeezes at
+   narrow widths. */
 .snap{cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
 .snap:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
 .snap:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 .snap:hover .read-more{text-decoration:underline;text-underline-offset:3px}
-.snap-foot{margin-top:10px}
-.snap-company .snap-body{flex:1 1 auto;align-self:stretch;display:flex;flex-direction:column}
+.snap-foot{margin-top:auto;padding-top:12px}
+.snap .snap-body{flex:1 1 auto;align-self:stretch;display:flex;flex-direction:column}
 .company-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px}
 .company-filter{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.snap{transition:none}}
+
+/* --- One read-more baseline for every card type ---
+   Measured before this rule, the read-more line's bottom sat at a
+   different height above the card's bottom border on almost every
+   card type: 17px on case cards and pill-less law cards, 26.9px
+   wherever the foot centres the line against a 40px "Show N cases"
+   pill (law, practice, company), 67px on a narrow company card
+   where the foot wraps and the pill drops below the line, 18.9px —
+   and on desktop, where the snapshot text is shorter than the row,
+   a full line more — on EU organ cards, and 20.7px on news cards.
+   Three separate causes, one shared cure:
+   (1) Foot alignment: every foot bottom-aligns its items instead of
+   centring (or baseline-aligning) them, so the read-more line's
+   bottom is the foot's bottom whether or not a pill shares the row.
+   wrap-reverse keeps that true when the foot wraps at narrow
+   widths: the read-more line stays the bottom line and the pill
+   wraps above it, instead of dropping below and lifting the line.
+   Under wrap-reverse the cross axis runs bottom-to-top, so the
+   bottom alignment is spelled align-items:flex-start — flex-end
+   would top-align the line against the pill, lifting it further
+   than centring did.
+   (2) Bottom inset: every card spends the same --card-foot-bottom
+   below its foot (the news body included), and every card carries
+   the same 1px bottom border, so the line sits 17px above the
+   border on all of them. The news line is a block (above) so no
+   strut line box lifts it off that inset.
+   (3) The organ foot's pin: it was a <p>, and .snap-body p{margin:0}
+   outranks .snap-foot{margin-top:auto}, so the auto margin that
+   pins the foot to the stretched body's bottom never applied and
+   the line floated a line above the bottom on shorter snapshots.
+   The foot is a <div> now, like the company foot, and the rule
+   below states the pin at a specificity no paragraph rule beats.
+   Card heights do not move: bottom-aligning and wrap-reverse keep
+   each foot's height, the token equals the padding the cards
+   already had, and the news card's height is its min-height. The
+   vote line and practice meta keep their own auto margins above
+   the foot, untouched. */
+.card-foot,.law-card-foot,.practice-card-foot,.company-card-foot,.snap-foot{display:flex;align-items:flex-start;flex-wrap:wrap-reverse}
+.card,.law-card,.practice-card,.snap,.news-body{padding-bottom:var(--card-foot-bottom)}
+.read-more,.news-read{line-height:1.55}
+.snap-body>.snap-foot{margin-top:auto}
+/* The case foot's basis label shares the read-more line's height, so
+   bottom-aligning the foot keeps their baselines together instead of
+   dropping the smaller label a pixel below the line. */
+.card-foot .basis-line{line-height:calc(13px*1.55)}
