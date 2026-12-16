@@ -233,6 +233,24 @@ function yearsFor(c){
   return c.year?[c.year]:[];
 }
 const CO_LOGO={Google:"google",Apple:"apple",Meta:"meta",Amazon:"amazon",Microsoft:"microsoft",NVIDIA:"nvidia"};
+/* The two pill kinds, rendered in one place so every surface that shows
+   a status — case cards, case modals, and the About "What the status
+   pills mean" tables — shows the identical pill. A Stage pill is filled
+   with its status colour class from STATUS_TAG (the stage -> class map
+   above; a case's own cls column is only a fallback for a stage missing
+   from that map). An Outcome pill is the quieter outline form
+   (.status-sub). `hidden` marks the pill aria-hidden where a surrounding
+   group already carries the full status as its accessible name (the card
+   / modal pill group); standalone pills (the About tables) stay readable. */
+function stagePillHTML(stage,opts){
+  opts=opts||{};
+  const cls=STATUS_TAG[stage]||opts.cls||'';
+  return '<span class="status '+cls+'"'+(opts.hidden?' aria-hidden="true"':'')+'>'+stage+'</span>';
+}
+function outcomePillHTML(outcome,opts){
+  opts=opts||{};
+  return '<span class="status status-sub"'+(opts.hidden?' aria-hidden="true"':'')+'>'+outcome+'</span>';
+}
 /* Two pills at most, in hierarchy: the case's Stage (c.stage, always
    present) in the status colour, then — only when the case has one — its
    Outcome (c.outcome) as a quieter second pill. No price, fine amount or
@@ -249,11 +267,31 @@ function statusPillsHTML(c){
   const full=String(c.status||'');
   const stage=String(c.stage||'');
   const outcome=c.outcome?String(c.outcome):'';
-  const cls=c.cls||'';
-  let h='<span class="status-group" role="img" aria-label="'+full.replace(/"/g,'&quot;')+'"><span class="status '+cls+'" aria-hidden="true">'+stage+'</span>';
-  if(outcome) h+='<span class="status status-sub" aria-hidden="true">'+outcome+'</span>';
+  let h='<span class="status-group" role="img" aria-label="'+full.replace(/"/g,'&quot;')+'">'+stagePillHTML(stage,{cls:c.cls,hidden:true});
+  if(outcome) h+=outcomePillHTML(outcome,{hidden:true});
   return h+'</span>';
 }
+/* About "What the status pills mean": the tables' pill cells are empty in
+   index.html and are filled here with the pills themselves, in definition
+   order, paired by position with the static meaning beside each cell.
+   Stage labels and colour classes come from STATUS_TAG; Outcome labels
+   are the status vocabulary in TAGS that are not stages (TAGS lists the
+   stages first, then the outcomes, in the tables' order). Nothing about
+   a pill — label, class or markup — is copied into the About markup, so
+   renaming a status or recolouring its class updates the tables and the
+   cards together. Runs at once: the definitions are static in this file,
+   so the tables do not wait on the data-table fetches below. */
+function renderAboutStatusPills(){
+  const stages=Object.keys(STATUS_TAG);
+  document.querySelectorAll('[data-stage-pill]').forEach(function(cell,i){
+    if(stages[i]) cell.innerHTML=stagePillHTML(stages[i]);
+  });
+  const outcomes=TAGS.filter(function(t){ return t.kind==='status'&&!(t.name in STATUS_TAG); }).map(function(t){ return t.name; });
+  document.querySelectorAll('[data-outcome-pill]').forEach(function(cell,i){
+    if(outcomes[i]) cell.innerHTML=outcomePillHTML(outcomes[i]);
+  });
+}
+renderAboutStatusPills();
 const CARD_REGISTRY=[];
 function countryFor(c){
   return c.country||'';
@@ -368,49 +406,144 @@ function openCardModal(idx,opts){
   showModalDOM();
   if(!opts.fromPop){ _pushState({view:currentView,modal:{type:'case',idx:idx}}); countDetailPage('/case/'+audienceSlug(c.co+' '+c.title),c.co+': '+c.title); }
 }
-const q=document.getElementById('q'), coSel=document.getElementById('company'), basisSel=document.getElementById('basis'), countEl=document.getElementById('count');
+const q=document.getElementById('q'), coSel=document.getElementById('company'), basisSel=document.getElementById('basis'), yearSel=document.getElementById('year'), enforcerSel=document.getElementById('enforcer'), tagSel=document.getElementById('tagSelect'), countEl=document.getElementById('count');
 /* The basis filter order as shown in the dropdown. Kept as its own list:
    it matches neither the LAW_DETAILS order nor first appearance in CASES,
    and the dropdown order must not change. */
 const BASIS_FILTER_ORDER=["DMA","DSA","Antitrust","Merger","GDPR","ePrivacy","Other"];
-/* Fill the Company and Basis filter dropdowns on load: index.html keeps
-   only the placeholder option in each select. Company options are the
-   distinct co values in CASES, in first-appearance order (Google, Apple,
-   Meta, Amazon, Microsoft, NVIDIA); basis options come from
-   BASIS_FILTER_ORDER. Each option's value equals its text, exactly as the
-   previously hardcoded options behaved. */
+/* Enforcer option values are the enforcer codes the cards and charts
+   carry; the labels are the names the dropdown and chips show. */
+const ENFORCER_FILTER_OPTIONS=[["EC","Commission"],["DPA","Data Protection Authorities"]];
+/* Fill the filter dropdowns on load: index.html keeps only the
+   placeholder ("All …" / "Add a tag filter…") option in each select.
+   Company options are the distinct co values in CASES, in
+   first-appearance order (Google, Apple, Meta, Amazon, Microsoft,
+   NVIDIA); basis options come from BASIS_FILTER_ORDER; year options
+   are the distinct decision years in CASES, newest first; tag
+   options are ordered once, by their unfiltered count, and keep
+   that order while their counts cross-filter, so the list does not
+   reshuffle under the reader. Each option's bare label is kept in
+   dataset.label: the visible text gains a cross-filtered count in
+   updateFilterOptionCounts(), recomputed on every apply() and never
+   stored. Options are built once and afterwards only mutated in
+   place — text and disabled — so updating counts can never lose
+   focus or reset a select the reader is interacting with. */
+function addFilterOption(sel,value,label){
+  const o=document.createElement('option');
+  o.value=value; o.textContent=label; o.dataset.label=label;
+  sel.appendChild(o);
+  return o;
+}
 function fillFilterDropdowns(){
+  [coSel,basisSel,yearSel,enforcerSel].forEach(sel=>{ sel.options[0].dataset.label=sel.options[0].textContent; });
   const companies=[];
   CASES.forEach(c=>{ if(!companies.includes(c.co)) companies.push(c.co); });
-  companies.forEach(name=>{ const o=document.createElement('option'); o.value=name; o.textContent=name; coSel.appendChild(o); });
-  BASIS_FILTER_ORDER.forEach(name=>{ const o=document.createElement('option'); o.value=name; o.textContent=name; basisSel.appendChild(o); });
+  companies.forEach(name=>addFilterOption(coSel,name,name));
+  BASIS_FILTER_ORDER.forEach(name=>addFilterOption(basisSel,name,name));
+  const years=[];
+  CASES.forEach(c=>{ if(c.year&&!years.includes(String(c.year))) years.push(String(c.year)); });
+  years.sort((a,b)=>Number(b)-Number(a)).forEach(year=>addFilterOption(yearSel,year,year));
+  ENFORCER_FILTER_OPTIONS.forEach(pair=>addFilterOption(enforcerSel,pair[0],pair[1]));
+  const tagCounts={};
+  document.querySelectorAll('.card').forEach(el=>{ (el.dataset.tags||"").split('|').filter(Boolean).forEach(t=>{tagCounts[t]=(tagCounts[t]||0)+1;}); });
+  Object.keys(tagCounts).sort((a,b)=>tagCounts[b]-tagCounts[a]||a.localeCompare(b))
+    .forEach(t=>addFilterOption(tagSel,t,t));
 }
 const selectedTags=new Set();
-let chartYear=null;
-let chartType=null; /* null | "EC" | "DPA" — the enforcer filter, set ONLY by the legend toggle buttons above the charts (both off = all enforcers). Clicking a year bar never sets it: a year bar always means the whole year, EC + DPA together. */
+/* Year and enforcer are single variables shared by the Overview
+   charts (year bars, legend toggle buttons) and the Cases dropdowns:
+   whichever control sets them, the other shows the same state, and
+   the chips name it. Clicking a year bar never sets the enforcer:
+   a year bar always means the whole year, EC + DPA together. */
+let selectedYear=null;
+let selectedEnforcer=null; /* null | "EC" | "DPA" — null means all enforcers. */
 let coverageCountry=null;
-function renderTagCloud(){
-  const counts={};
-  document.querySelectorAll('.card').forEach(el=>{ (el.dataset.tags||"").split('|').filter(Boolean).forEach(t=>{counts[t]=(counts[t]||0)+1;}); });
-  const tags=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b));
-  const sel=document.getElementById('tagSelect');
-  const cur=sel.value;
-  sel.innerHTML='<option value="">Add a tag filter&hellip;</option>'+tags.filter(t=>!selectedTags.has(t)).map(t=>'<option value="'+t+'">'+t+' ('+counts[t]+')</option>').join('');
-  sel.value='';
+/* Mirror selectedYear / selectedEnforcer into their dropdowns. A
+   chart year with no case in that year would have no option, so one
+   is inserted (in newest-first position) rather than letting the
+   dropdown fall back to "All years" while the chip says otherwise.
+   The value is only assigned when it actually differs, so a reader
+   interacting with the dropdown is never disturbed. */
+function syncYearEnforcerDropdowns(){
+  const yearValue=selectedYear?String(selectedYear):'';
+  if(yearValue&&!Array.from(yearSel.options).some(o=>o.value===yearValue)){
+    const o=document.createElement('option');
+    o.value=yearValue; o.textContent=yearValue; o.dataset.label=yearValue;
+    const before=Array.from(yearSel.options).find(x=>x.value&&Number(x.value)<Number(yearValue));
+    yearSel.insertBefore(o,before||null);
+  }
+  if(yearSel.value!==yearValue) yearSel.value=yearValue;
+  const enforcerValue=selectedEnforcer||'';
+  if(enforcerSel.value!==enforcerValue) enforcerSel.value=enforcerValue;
+}
+/* Cross-filtered option counts, the dropdown counterpart of the two
+   charts filtering each other: every option shows how many cases it
+   would leave under all OTHER active filters — search text, active
+   tags and the country filter included — so the reader can see what
+   a choice does before making it. The "All …" option shows that
+   same other-filters total. A zero-count option is disabled, not
+   hidden, so the shape of the data stays visible; the currently
+   selected value and the "All …" escape hatch are always enabled,
+   so no combination can trap the reader. Tag counts include the
+   already-selected tags, i.e. they count the cases adding that tag
+   would leave; a selected tag's option is hidden, as before.
+   cardFlags is apply()'s per-card record of which filter dimensions
+   each card passes. */
+function updateFilterOptionCounts(cardFlags){
+  const dimensions=[
+    {key:'company',sel:coSel,selected:coSel.value,valueOf:el=>el.dataset.co},
+    {key:'basis',sel:basisSel,selected:basisSel.value,valueOf:el=>el.dataset.basis},
+    {key:'year',sel:yearSel,selected:selectedYear?String(selectedYear):'',valueOf:el=>(el.dataset.years||'').split(',')[0]},
+    {key:'enforcer',sel:enforcerSel,selected:selectedEnforcer||'',valueOf:el=>el.dataset.enforcer}
+  ];
+  dimensions.forEach(dim=>{
+    let total=0;
+    const counts={};
+    cardFlags.forEach(f=>{
+      const othersOk=Object.keys(f.ok).every(k=>k===dim.key||f.ok[k]);
+      if(!othersOk) return;
+      total++;
+      const v=dim.valueOf(f.el);
+      if(v) counts[v]=(counts[v]||0)+1;
+    });
+    Array.from(dim.sel.options).forEach(o=>{
+      if(!o.value){ o.textContent=o.dataset.label+' ('+total+')'; o.disabled=false; return; }
+      const n=counts[o.value]||0;
+      o.textContent=o.dataset.label+' ('+n+')';
+      o.disabled=n===0&&o.value!==dim.selected;
+    });
+  });
+  const tagCounts={};
+  cardFlags.forEach(f=>{
+    if(!Object.keys(f.ok).every(k=>f.ok[k])) return;
+    f.tags.forEach(t=>{ tagCounts[t]=(tagCounts[t]||0)+1; });
+  });
+  Array.from(tagSel.options).forEach(o=>{
+    if(!o.value) return; /* the "Add a tag filter…" placeholder */
+    const n=tagCounts[o.value]||0;
+    o.textContent=o.dataset.label+' ('+n+')';
+    o.hidden=selectedTags.has(o.value);
+    o.disabled=o.hidden||n===0;
+  });
 }
 function renderActiveFilters(){
   const parts=[];
   selectedTags.forEach(t=>{ parts.push({kind:'tag',val:t,label:'Tag: '+t}); });
-  if(chartYear) parts.push({kind:'year',val:String(chartYear),label:'Chart year: '+chartYear});
-  if(chartType) parts.push({kind:'enforcer',val:chartType,label:'Enforcer: '+(chartType==='EC'?'European Commission only':'Data Protection Authorities only')});
+  if(selectedYear) parts.push({kind:'year',val:String(selectedYear),label:'Year: '+selectedYear});
+  if(selectedEnforcer) parts.push({kind:'enforcer',val:selectedEnforcer,label:'Enforcer: '+(selectedEnforcer==='EC'?'Commission':'Data Protection Authorities')});
   if(coverageCountry) parts.push({kind:'country',val:coverageCountry,label:'Country: '+coverageCountry});
   if(coSel.value) parts.push({kind:'company',val:coSel.value,label:'Company: '+coSel.value});
   if(basisSel.value) parts.push({kind:'basis',val:basisSel.value,label:'Basis: '+basisSel.value});
   const box=document.getElementById('activeFilters');
-  if(!parts.length){ box.innerHTML='<span class="count">No tag, year, company, country or basis filter active — showing all cards that match search.</span>'; return; }
-  box.innerHTML='<span style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Active filters</span>'+parts.map(p=>'<span class="filter-chip">'+p.label+'<button type="button" data-clear-kind="'+p.kind+'" data-clear-val="'+p.val+'" aria-label="Remove filter '+p.label+'">×</button></span>').join('')+'<button type="button" class="btn" id="clearAllFilters">Clear all filters</button>';
-  const clr=document.getElementById('clearAllFilters');
-  if(clr) clr.addEventListener('click',clearAll);
+  /* The "Active filters" label is static markup above the chips; with
+     no chips the area says so in one word (search text is not a chip,
+     so it is named when it is the only thing filtering). Reset in the
+     panel footer is the one clear-everything control, shown only
+     while something — chips or search text — is actually filtering. */
+  const resetBtn=document.getElementById('reset');
+  if(resetBtn) resetBtn.hidden=!(parts.length||q.value.trim());
+  if(!parts.length){ box.innerHTML='<span class="no-filters">'+(q.value.trim()?'None besides search':'None')+'</span>'; return; }
+  box.innerHTML=parts.map(p=>'<span class="filter-chip">'+p.label+'<button type="button" data-clear-kind="'+p.kind+'" data-clear-val="'+p.val+'" aria-label="Remove filter '+p.label+'">×</button></span>').join('');
 }
 function syncTagButtons(){
   document.querySelectorAll('.tagbtn').forEach(b=>{ b.classList.toggle('active',selectedTags.has(b.dataset.tag)); });
@@ -420,12 +553,12 @@ function syncTagButtons(){
    offers the deliberate jump (View cases) and the way out (Clear) —
    so a selection built up on Overview is never a dead end. Only the
    chart dimensions (year / enforcer / company) drive it. */
-/* The legend toggle buttons mirror chartType: exactly one can be on at
+/* The legend toggle buttons mirror selectedEnforcer: exactly one can be on at
    a time, both off means all enforcers. aria-pressed drives the filled
    selected styling in styles.css. */
 function syncLegendButtons(){
   document.querySelectorAll('.legend-btn[data-enforcer]').forEach(b=>{
-    b.setAttribute('aria-pressed', chartType===b.dataset.enforcer ? 'true' : 'false');
+    b.setAttribute('aria-pressed', selectedEnforcer===b.dataset.enforcer ? 'true' : 'false');
   });
 }
 /* The DPA country pills on Entities mirror coverageCountry the same
@@ -441,8 +574,8 @@ function updateChartSelectionBar(){
   const bar=document.getElementById('chartSelection');
   if(!bar) return;
   const parts=[];
-  if(chartYear) parts.push(String(chartYear));
-  if(chartType) parts.push(chartType==='EC'?'European Commission only':'Data Protection Authorities only');
+  if(selectedYear) parts.push(String(selectedYear));
+  if(selectedEnforcer) parts.push(selectedEnforcer==='EC'?'European Commission only':'Data Protection Authorities only');
   if(coSel.value) parts.push(coSel.value);
   if(!parts.length){ bar.hidden=true; return; }
   bar.hidden=false;
@@ -450,45 +583,59 @@ function updateChartSelectionBar(){
   if(txt) txt.textContent='Selected: '+parts.join(' + ');
 }
 function apply(){
+  syncYearEnforcerDropdowns();
   const query=q.value.trim().toLowerCase(), co=coSel.value, basis=basisSel.value;
   let n=0;
+  /* Per card, which filter dimensions it passes. The conjunction
+     decides visibility; the individual flags feed the cross-filtered
+     dropdown counts, each dimension counted against all the others.
+     The enforcer filter is independent of the year: it keeps just
+     that enforcer's cards, in any year. */
+  const cardFlags=[];
   document.querySelectorAll('.card').forEach(el=>{
-    const cardTags=(el.dataset.tags||"").split('|');
+    const cardTags=(el.dataset.tags||"").split('|').filter(Boolean);
     const cardYears=(el.dataset.years||"").split(',');
-    const okQ=!query||el.dataset.search.includes(query);
-    const okC=!co||el.dataset.co===co;
-    const okB=!basis||el.dataset.basis===basis;
-    const okT=selectedTags.size===0||Array.from(selectedTags).every(t=>cardTags.includes(t));
-    const okY=!chartYear||cardYears.includes(String(chartYear));
-    /* The enforcer filter is independent of the year: set only by the
-       legend buttons, it keeps just that enforcer's cards, in any year. */
-    const okEnf=!chartType||el.dataset.enforcer===chartType;
-    const okCountry=!coverageCountry||el.dataset.country===coverageCountry;
-    const show=okQ&&okC&&okB&&okT&&okY&&okEnf&&okCountry;
+    const ok={
+      search:!query||el.dataset.search.includes(query),
+      company:!co||el.dataset.co===co,
+      basis:!basis||el.dataset.basis===basis,
+      tags:selectedTags.size===0||Array.from(selectedTags).every(t=>cardTags.includes(t)),
+      year:!selectedYear||cardYears.includes(String(selectedYear)),
+      enforcer:!selectedEnforcer||el.dataset.enforcer===selectedEnforcer,
+      country:!coverageCountry||el.dataset.country===coverageCountry
+    };
+    const show=Object.keys(ok).every(k=>ok[k]);
     el.classList.toggle('hidden',!show); if(show)n++;
+    cardFlags.push({el:el,ok:ok,tags:cardTags});
   });
+  updateFilterOptionCounts(cardFlags);
   /* A group heading (Commission / national DPAs) is only shown while its
      grid still has at least one card matching the active filters. */
   const commN=document.querySelectorAll('#commissionGrid .card:not(.hidden)').length;
   const dpaN=document.querySelectorAll('#dpaGrid .card:not(.hidden)').length;
   const chEl=document.getElementById('commissionHeading'); if(chEl) chEl.classList.toggle('hidden',commN===0);
   const dhEl=document.getElementById('dpaHeading'); if(dhEl) dhEl.classList.toggle('hidden',dpaN===0);
-  countEl.textContent = n+' shown';
-  const totalCards=document.querySelectorAll('.card').length;
-  const rb=document.getElementById('resultsBar');
-  if(rb){ rb.innerHTML='<span><strong>'+n+' of '+totalCards+' cards shown</strong></span><span class="rb-note">'+(n===totalCards?'No filters active.':'Filters are applied below \u2014 clear them from the chips above the list.')+'</span>'; }
+  /* The one result count, in the filter panel footer: N and the
+     total both computed from the rendered cases at render time. */
+  const totalCases=document.querySelectorAll('.card').length;
+  countEl.innerHTML='<strong>'+n+'</strong> of '+totalCases+' cases';
   const es=document.getElementById('emptyState'); if(es) es.classList.toggle('hidden', n!==0);
-  renderActiveFilters(); syncTagButtons(); renderTagCloud(); updateChartSelectionBar(); syncLegendButtons(); syncCountryButtons();
+  renderActiveFilters(); syncTagButtons(); updateChartSelectionBar(); syncLegendButtons(); syncCountryButtons();
   if(window.__refreshChartSelection) window.__refreshChartSelection();
 }
 function toggleTag(t){
   if(selectedTags.has(t)) selectedTags.delete(t); else selectedTags.add(t);
-  renderTagCloud(); apply();
+  apply();
 }
 function clearAll(){
-  q.value=''; coSel.value=''; basisSel.value=''; selectedTags.clear(); chartYear=null; chartType=null; coverageCountry=null;
-  renderTagCloud(); apply();
+  q.value=''; coSel.value=''; basisSel.value=''; selectedTags.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null;
+  apply();
 }
+/* Reset and the empty-state clear both hide the button that was just
+   activated, which would drop keyboard focus to <body>; land it on
+   the result count instead, so the new "80 of 80 cases" is where
+   focus — and a screen reader — ends up. */
+function clearAllAndFocusCount(){ clearAll(); countEl.focus({preventScroll:true}); }
 /* Follow a law reference to its legislation card: switch to Legislation, highlight
    the card, and open its modal. From inside a modal, replace that modal's
    history entry so Back returns to the page underneath, not the old modal. */
@@ -532,11 +679,11 @@ document.addEventListener('click',e=>{
   const tb=e.target.closest('.tagbtn');
   if(tb && tb.dataset.tag){ const inModal=!!tb.closest('#modalOverlay'); toggleTag(tb.dataset.tag); if(inModal){ hideModalDOM(); showView('cases',{replace:true}); } return; }
   /* Law "Show N cases" buttons: reset every other filter first — search,
-     company, tags, country and the chart year / enforcer selections —
+     company, tags, country and the year / enforcer selections —
      so Cases shows exactly the N cases on that basis, as the company
      buttons below do. */
   const lf=e.target.closest('.law-filter');
-  if(lf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; selectedTags.clear(); chartYear=null; chartType=null; coverageCountry=null; basisSel.value=lf.dataset.lawBasis; apply(); showView('cases',{replace:wasModal}); return; }
+  if(lf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; selectedTags.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; basisSel.value=lf.dataset.lawBasis; apply(); showView('cases',{replace:wasModal}); return; }
   /* Practice "Show N cases" buttons (on the practice card and in its
      modal) use the same filter-and-switch scheme as the law buttons,
      likewise resetting every other filter so Cases shows exactly the
@@ -546,33 +693,44 @@ document.addEventListener('click',e=>{
      modal's history entry, exactly as a tag button inside a case modal
      does, so Back returns to the Practices view. */
   const pf=e.target.closest('.practice-filter');
-  if(pf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; basisSel.value=''; chartYear=null; chartType=null; coverageCountry=null; selectedTags.clear(); selectedTags.add(pf.dataset.practiceTag); apply(); showView('cases',{replace:wasModal}); return; }
+  if(pf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; basisSel.value=''; selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedTags.clear(); selectedTags.add(pf.dataset.practiceTag); apply(); showView('cases',{replace:wasModal}); return; }
   /* Company "Show N cases" buttons on the Entities cards: the same
      filter-and-switch scheme, with every other filter reset first —
-     search, tags, legal basis, country and the chart year / enforcer
+     search, tags, legal basis, country and the year / enforcer
      selections — so Cases shows exactly that company's cases. The
      company itself goes into the existing company filter control, so
      the state stays visible and removable through the normal chips
      and dropdown. Set, never toggled. */
   const cof=e.target.closest('.company-filter');
-  if(cof){ e.stopPropagation(); q.value=''; basisSel.value=''; selectedTags.clear(); chartYear=null; chartType=null; coverageCountry=null; coSel.value=cof.dataset.companyFilter; apply(); showView('cases'); return; }
+  if(cof){ e.stopPropagation(); q.value=''; basisSel.value=''; selectedTags.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; coSel.value=cof.dataset.companyFilter; apply(); showView('cases'); return; }
   const cb=e.target.closest('[data-clear-kind]');
   if(cb){
     const k=cb.dataset.clearKind;
     if(k==='tag') selectedTags.delete(cb.dataset.clearVal);
-    if(k==='year'){ chartYear=null; }
-    if(k==='enforcer'){ chartType=null; }
+    if(k==='year'){ selectedYear=null; }
+    if(k==='enforcer'){ selectedEnforcer=null; }
     if(k==='country') coverageCountry=null;
     if(k==='company') coSel.value='';
     if(k==='basis') basisSel.value='';
-    renderTagCloud(); apply();
+    apply();
+    /* The removed chip's × held focus; move it to Reset while other
+       filters remain, otherwise to the result count. */
+    const resetBtn=document.getElementById('reset');
+    if(resetBtn&&!resetBtn.hidden) resetBtn.focus({preventScroll:true});
+    else countEl.focus({preventScroll:true});
   }
 });
 [q,coSel,basisSel].forEach(el=>el.addEventListener('input',apply));
-document.getElementById('reset').addEventListener('click',clearAll);
+/* The Year and Enforcer dropdowns write the same selectedYear /
+   selectedEnforcer the charts read, so changing them on Cases is
+   indistinguishable from having clicked the chart — chips, legend
+   buttons and both charts follow through apply(). */
+yearSel.addEventListener('input',()=>{ selectedYear=yearSel.value?Number(yearSel.value):null; apply(); });
+enforcerSel.addEventListener('input',()=>{ selectedEnforcer=enforcerSel.value||null; apply(); });
+document.getElementById('reset').addEventListener('click',clearAllAndFocusCount);
 window.__tracker={
-  getYear:()=>chartYear,
-  getType:()=>chartType,
+  getYear:()=>selectedYear,
+  getType:()=>selectedEnforcer,
   getCompany:()=>coSel.value,
   getCountry:()=>coverageCountry,
   /* Ctrl+Click (Cmd+Click on Mac), or a long-press on a touch screen:
@@ -583,24 +741,25 @@ window.__tracker={
   /* A year bar always means the whole year (EC + DPA together): toggling
      or jumping a year never touches the legend's enforcer filter, and
      the enforcer filter never changes which year is selected. */
-  toggleYear(y){ chartYear=(chartYear===y?null:y); apply(); },
+  toggleYear(y){ selectedYear=(selectedYear===y?null:y); apply(); },
   /* Legacy segment entry points: a click anywhere on a year bar —
      coloured segment included — is a whole-year click now, so these
      ignore the segment's enforcer and behave exactly like the plain
-     year calls. Enforcer selection lives only in toggleEnforcer. */
+     year calls. On the charts, enforcer selection lives only in
+     toggleEnforcer (the legend buttons). */
   toggleYearType(y,t){ this.toggleYear(y); },
   toggleCompany(co){ coSel.value=(coSel.value===co?'':co); apply(); },
   /* The legend buttons: click an enforcer to show only that enforcer
      in both charts and the cards; click it again to go back to all
      enforcers. Selecting one enforcer replaces the other. */
-  toggleEnforcer(t){ chartType=(chartType===t?null:t); apply(); },
-  setEnforcer(t){ chartType=t||null; apply(); },
+  toggleEnforcer(t){ selectedEnforcer=(selectedEnforcer===t?null:t); apply(); },
+  setEnforcer(t){ selectedEnforcer=t||null; apply(); },
   /* Straight click: take the reader to the cards showing exactly what the
      clicked bar shows. The clicked dimension is set (never toggled off by
      a plain click — deselecting is Ctrl+Click's / long-press's job),
      any selection already made on the other chart is kept, so the two
      combine, and the view jumps to Cases. */
-  jumpYear(y){ chartYear=y; apply(); scrollToCards(); },
+  jumpYear(y){ selectedYear=y; apply(); scrollToCards(); },
   jumpYearType(y,t){ this.jumpYear(y); },
   jumpCompany(co){ coSel.value=co; apply(); scrollToCards(); },
   /* Legacy names: a plain (keyboard / programmatic) activation is a jump. */
@@ -806,7 +965,7 @@ function showView(name,opts){
   opts=opts||{};
   const changed=name!==currentView;
   /* Returning to Overview always resets the filter state — every filter:
-     search, company, basis, tags, chart year / enforcer, country. This
+     search, company, basis, tags, year / enforcer, country. This
      runs for every route into Overview: the nav link, the brand and
      footer links, and Back / Forward (the popstate handler below calls
      showView with fromPop), so a reader who went to Cases with chart
@@ -928,11 +1087,12 @@ _replaceState({view:'overview'});
   const fb=document.getElementById('footerBrandLink');
   if(fb) fb.addEventListener('click',function(e){ e.preventDefault(); showView('overview'); });
   document.querySelectorAll('[data-footer-view]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.footerView); }); });
-  /* Links to an About subsection (one per section, on its own line
-     above the content block it explains — "How fines are counted"
+  /* Links to an About subsection (one per section, above the content
+     block it explains — "How fines are counted" beside the chart hint
      above the "At a glance" charts, "What the status pills mean"
-     above the case cards, etc.): switch to About and scroll to that
-     heading specifically.
+     beside the filter hint above the Cases filter panel, the rest on
+     their own line above their grids): switch to About and scroll to
+     that heading specifically.
      noScroll:true keeps showView from starting its own view-start scroll
      (the ≤1024px auto-scroll) — this subsection scroll is the single
      destination at every width, smooth normally and instant under
@@ -955,28 +1115,27 @@ function scrollToCards(){
      to the Cases panel, and the scrollIntoView below then starts a second
      scroll — the two compete and the page visibly scrolls up then down
      (back-and-forth). With noScroll there is exactly one motion: straight
-     to the results bar, which sits at the top of the Cases panel under
-     its heading and the filters, so a chart jump lands on the Cases view
-     with the applied filter's result count in view. The motion follows
-     the same reduced-motion rule as every other view change, and focus
-     still moves to the Cases heading (preventScroll, so it does not
-     disturb the scroll). */
+     to the filter panel at the top of the Cases view, so a chart jump
+     lands with the applied filter's chips and result count in view.
+     The motion follows the same reduced-motion rule as every other
+     view change, and focus still moves to the Cases heading
+     (preventScroll, so it does not disturb the scroll). */
   showView('cases',{noScroll:true});
   focusViewHeading('cases');
   const behavior=viewScrollBehavior();
-  const target=document.getElementById('resultsBar');
+  const target=document.querySelector('.controls');
   if(target) requestAnimationFrame(()=>requestAnimationFrame(()=>target.scrollIntoView({behavior:behavior,block:'start'})));
   else scrollToViewStart('cases');
 }
 /* Move the (non-sticky) filter bar into the Cases page */
 (function(){ const slot=document.getElementById('controlsSlot'); const ctl=document.querySelector('.controls'); if(slot&&ctl) slot.appendChild(ctl); })();
 /* Tag combobox */
-document.getElementById('tagSelect').addEventListener('change',function(){ if(this.value){ toggleTag(this.value); } this.value=''; });
+tagSel.addEventListener('change',function(){ if(this.value){ toggleTag(this.value); } this.value=''; });
 /* Modal wiring */
 document.getElementById('modalClose').addEventListener('click',closeCardModal);
 document.getElementById('modalOverlay').addEventListener('click',function(e){ if(e.target===this) closeCardModal(); });
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeCardModal(); });
-const er=document.getElementById('emptyReset'); if(er) er.addEventListener('click',clearAll);
+const er=document.getElementById('emptyReset'); if(er) er.addEventListener('click',clearAllAndFocusCount);
 /* --- Law groups: titles and descriptions for the three Legislation sections, keyed by LAW_DETAILS.section --- */
 let LAW_GROUPS;
 function fillLawGroups(){
@@ -1400,8 +1559,8 @@ function bindChartClicks(){
          the clicked bar shows. A year bar means the WHOLE year wherever
          it is clicked — coloured segment or background alike: segments
          carry no click behaviour of their own, so their clicks simply
-         bubble up to the bar. Enforcer selection lives only in the
-         legend buttons above the charts, and a legend selection already
+         bubble up to the bar. On the charts, enforcer selection lives
+         only in the legend buttons above them, and a legend selection already
          made is kept across the jump, so the jump shows the combination.
          Keyboard Enter / Space is a straight click. */
   const selecting=e=>!!(e.ctrlKey||e.metaKey);
@@ -1462,8 +1621,10 @@ function setMode(m){
 }
 document.getElementById('modeMoney').addEventListener('click',()=>setMode("money"));
 document.getElementById('modeCount').addEventListener('click',()=>setMode("count"));
-/* Enforcer legend buttons: the only place an enforcer can be selected.
-   Clicking toggles that enforcer in the tracker state; apply() then
+/* Enforcer legend buttons: on Overview, the only place an enforcer
+   can be selected (Cases has the Enforcer dropdown for the same
+   variable). Clicking toggles that enforcer in the tracker state;
+   apply() then
    re-filters both charts and the cards and syncLegendButtons() mirrors
    the state back onto aria-pressed. The buttons are static markup (not
    re-rendered), so this binds once, here. */
@@ -1790,7 +1951,6 @@ Promise.all([
   document.getElementById('commissionGrid').innerHTML = CASES.filter(c=>c.enforcer==='EC').map(c=>card(c)).join('');
   document.getElementById('dpaGrid').innerHTML = CASES.filter(c=>c.enforcer==='DPA').map(c=>card(c)).join('');
   fillFilterDropdowns();
-  renderTagCloud();
   apply();
   /* A: rewrite every static date on the page into the compact slash form. */
   fmtDatesInDOM(document.querySelector('header.top'));

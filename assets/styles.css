@@ -143,15 +143,55 @@ h1 em span{position:relative}
 .stat{background:var(--surface);padding:16px}
 .stat b{font-size:28px;line-height:1;display:block;font-family:"Newsreader",serif}
 .stat span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block;margin-top:6px}
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .pill{font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
-.controls{position:static;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 18px}
-.controls-inner{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.controls label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-select,input[type=search]{min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 14px;font:inherit;font-size:14px}
-input[type=search]{flex:1;min-width:180px}
+/* Cases filter panel: a labelled grid inside the one surface box —
+   Search | Company | Basis, then Year | Enforcer | Tag, then the
+   active-filter chips, then a footer line with the result count
+   and Reset. Twelve tracks let each row size its fields to their
+   contents (Search and Enforcer widest, Year and Basis narrowest)
+   while the rows still align. Each field is a label-over-control
+   column, so a label can never be orphaned at a row end the way
+   the old wrapping row stranded them. The inputs take the card
+   radius (--radius), not the 999px pill: inside this panel the
+   pill shape means one thing only, an active filter chip that can
+   be removed. The chips area and the footer both reserve a 40px
+   row, so the first chip and the Reset button appearing do not
+   push the case grid down. On narrow screens Search and Tag take
+   the full width and Company / Basis and Year / Enforcer sit side
+   by side in pairs. */
+.controls{position:static;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 18px}
+.controls-inner{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.filter-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.filter-search{grid-column:span 5}
+.filter-company{grid-column:span 4}
+.filter-basis{grid-column:span 3}
+.filter-year{grid-column:span 3}
+.filter-enforcer{grid-column:span 5}
+.filter-tag{grid-column:span 4}
+.filter-chips{grid-column:1/-1}
+.controls label,.filter-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+select,input[type=search]{width:100%;min-width:0;min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--radius);padding:0 12px;font:inherit;font-size:14px}
+select:focus-visible,input[type=search]:focus-visible{outline:2px solid var(--eu);outline-offset:1px}
 input[type=search]::placeholder{color:var(--muted);opacity:1}
+.filter-footer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+.filter-count{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--muted)}
+.filter-count strong{color:var(--ink);font-weight:600}
+.filter-count:focus{outline:none}
+.reset-filters{background:none;border:0;color:var(--link);font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px;padding:0 2px;text-decoration:underline;text-underline-offset:3px}
+.reset-filters:hover{text-decoration-thickness:2px}
+.reset-filters:focus-visible{outline:2px solid var(--eu);outline-offset:2px;border-radius:2px}
+.reset-filters[hidden]{display:none}
+@media(max-width:700px){
+  .controls{padding:16px}
+  .controls-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .filter-search,.filter-tag,.filter-chips{grid-column:1/-1}
+  .filter-company,.filter-basis,.filter-year,.filter-enforcer{grid-column:auto}
+  /* Half-width selects: slightly smaller type and padding so the
+     closed select still shows its full "All companies (80)" label,
+     count included, instead of truncating the count away. */
+  .controls select{font-size:13px;padding:0 8px}
+}
 .btn{ min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 14px;font-weight:600;cursor:pointer}
 .btn.active{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--inv-bg)}
 h2{font-family:"Newsreader",serif;font-size:37px;line-height:1.05;margin:48px 0 8px;letter-spacing:-.02em}
@@ -277,7 +317,6 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
    to the background. */
 .muse-icon{width:34px;height:22px;flex:none;display:block;color:var(--chrome-muse)}
 .hidden{display:none!important}
-.count{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
 /* Chart hint directly above the chart boxes, left of the ⓘ About link
    on the same row: a framed chip — surface, hairline border, ink
    monospace text — so it reads as an object beside the charts it
@@ -298,7 +337,13 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
    shows the touch wording even where the pointer media features are
    not reported. */
 .chart-hint-row,.hint-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 8px}
-.chart-hint-row .about-info-link{margin-left:auto}
+/* The Cases filter hint row (.hint-row) uses the same arrangement: hint
+   chip left, its ⓘ About link ("What the status pills mean") right on
+   the same line above the filter panel — not down by the European
+   Commission subsection, whose cases it does not specifically explain.
+   The auto left margin keeps the link right-aligned when the row wraps
+   on narrow screens and it drops below the chip. */
+.chart-hint-row .about-info-link,.hint-row .about-info-link{margin-left:auto}
 .chart-hint,.hint-chip{display:inline-flex;align-items:center;gap:9px;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 14px 7px 8px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.45;color:var(--ink)}
 .chart-hint-icon,.hint-chip-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--hint-disc-bg);color:var(--hint-bulb)}
 .chart-hint-icon svg path,.hint-chip-icon svg path{stroke:var(--hint-bulb-stroke);stroke-width:1.9;stroke-linejoin:round}
@@ -369,9 +414,12 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .tag-cloud{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
 .tag-cloud .tagbtn{background:var(--surface)}
 .tag-cloud .tagbtn.active{background:var(--inv-bg);color:var(--inv-fg)}
-.active-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
-.filter-chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--inv-bg);color:var(--inv-fg)}
-.filter-chip button{border:0;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0;line-height:1}
+.active-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:40px}
+.no-filters{font-size:13.5px;color:var(--muted)}
+.filter-chip{display:inline-flex;align-items:center;gap:4px;min-height:36px;font-size:12.5px;font-weight:600;padding:4px 5px 4px 12px;border-radius:999px;background:var(--inv-bg);color:var(--inv-fg)}
+.filter-chip button{border:0;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:0;line-height:1;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.filter-chip button:hover{background:color-mix(in srgb,var(--inv-fg) 18%,transparent)}
+.filter-chip button:focus-visible{outline:2px solid var(--inv-fg);outline-offset:1px}
 .laws-grid,.practices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:860px){.laws-grid,.practices-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.laws-grid,.practices-grid{grid-template-columns:1fr}}
@@ -563,7 +611,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .site-nav.is-collapsed.menu-open .nav-link.active{background:var(--chrome-pill-bg);color:var(--chrome-pill-fg)}
 .site-nav.is-collapsed.menu-open .nav-link.active:hover{background:var(--chrome-pill-bg);color:var(--chrome-pill-fg)}
 /* Fixed bar: keep scroll targets clear of it */
-.view-panel,#resultsBar,.controls,#view-about>h3[id]{scroll-margin-top:92px}
+.view-panel,.controls,#view-about>h3[id]{scroll-margin-top:92px}
 @media(max-width:640px){
   .site-nav-inner{min-height:0;padding-top:calc(16px - var(--nav-p)*7px);padding-bottom:calc(16px - var(--nav-p)*7px);gap:6px 16px}
   .site-brand{font-size:calc(17.5px - var(--nav-p)*1px);padding:calc(9px - var(--nav-p)*2px) 0}
@@ -595,13 +643,14 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .section-sub{margin:7px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted);max-width:65ch}
 /* Information-icon link to the About subsection that explains a
    section's method ("How fines are counted" above the charts, "What
-   the status pills mean" above the case cards, and so on): one per
-   section, on its own line directly above the content block it
-   explains — after the section header and any controls or filters,
-   before the content itself — right-aligned to that block's right
-   edge, so it belongs to the content rather than to the header. (Above
-   the charts it shares its row with the framed chart-hint chip on the
-   left; see .chart-hint-row.) The tighter
+   the status pills mean" above the Cases filter panel, and so on): one
+   per section, directly above the content block it explains —
+   right-aligned to that block's right edge, so it belongs to the
+   content rather than to the header. Most sit on their own line after
+   the section header and before the content itself; above the charts
+   and above the Cases filter panel the link instead shares its row
+   with the framed hint chip on the left (see .chart-hint-row /
+   .hint-row). The tighter
    8px below ties the link to the block under it. Regular-weight sans
    because it is a footnote to the content, not a call to action;
    extra vertical padding on narrow screens makes it a comfortable
@@ -627,9 +676,6 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 }
 .about-info-link:focus-visible{outline:2px solid var(--info-link-fg);outline-offset:2px;border-radius:2px}
 @media(max-width:700px){.about-info-link{padding:7px 0}}
-.results-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--inv-bg);color:var(--inv-fg);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
-.results-bar strong{font-size:16px}
-.results-bar .rb-note{opacity:.85;font-size:13px}
 /* lean cards — title, one teaser line, and a read link; the rest lives in the modal */
 .grid{grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
@@ -774,6 +820,12 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
 .about-pill-card>p{font-size:14px;color:var(--muted);line-height:1.65;margin:0}
 .about-pill-tables{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
 @media(max-width:760px){.about-pill-tables{grid-template-columns:1fr}}
+/* The tables' first column holds the actual status pills, injected by
+   renderAboutStatusPills in app.js from the same definitions the case
+   cards use. On a card the pill is a flex item and so block-level; in a
+   table cell it needs the same explicitly, or its vertical padding
+   paints outside the line box and crowds the row borders. */
+.about-pill-cell .status{display:inline-block}
 /* Practice modal: family kicker, and under the facts the tracker cases as
    the same "Show N cases" filter button the practice card carries — it
    sets the practice tag filter and switches to the Cases view, rather
@@ -781,7 +833,6 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
 .practice-kick{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .practice-cases{margin-top:18px}
 .practice-cases h4{margin:0 0 8px;font-size:15px;line-height:1.35}
-select#tagSelect{min-width:220px;max-width:100%}
 /* modal */
 .modal-overlay{position:fixed;inset:0;background:rgba(10,15,22,.62);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0}
 @media(min-width:700px){.modal-overlay{align-items:center;padding:24px}}
