@@ -58,12 +58,42 @@
   --chrome-bg:#121a26; --chrome-fg:#ffffff; --chrome-fg-muted:#ced3d9;
   --chrome-hover:#243144; --chrome-line:#2c3a4d; --chrome-accent:#ffcc00;
   --chrome-pill-bg:#ffcc00; --chrome-pill-fg:#121a26; --chrome-muse:#5aa9ff;
-  --radius:14px;
+  /* Card design tokens — the one base recipe every card type shares
+     (case, law, practice, company and organ cards, plus the surface
+     cousins: boxes, chart boxes, totals, the filter panel, details,
+     stats and the empty state). Before these existed the same recipe
+     was copy-pasted across five classes with drift — 14px radius on
+     case cards, controls and news, 12px everywhere else; the hover
+     shadow written out four times — so no small set of variables
+     could restyle the cards. Now it can: change a token here and
+     every card follows. The values below are the design as it stood,
+     with the radius unified on the majority 12px (case cards, the
+     filter panel and its inputs, and news cards move 14px -> 12px;
+     that is the one intentional visual change of the extraction).
+     Colour tokens point at the theme tokens (--surface, --line,
+     --muted), which flip in the dark-scheme block below, so the
+     card tokens need no dark overrides of their own; the hover
+     shadow is the same rgba in both themes, as it was. The news
+     cards keep their own glass/scrim construction and shadow —
+     they take only --card-radius (and its inner-radius calcs).
+     Cousins take background/border/radius; their own padding stays
+     theirs where it genuinely differs (18px panels, 14px details,
+     22px empty state), as does the empty state's dashed border. */
+  --card-bg:var(--surface);
+  --card-border-width:1px;
+  --card-border-color:var(--line);
+  --card-radius:12px;
+  --card-padding:16px;
+  --card-shadow:none;
+  --card-hover-border-color:var(--muted);
+  --card-hover-shadow:0 4px 18px rgba(10,18,32,.08);
+  --card-hover-lift:0px;
+  --card-foot-rule:1px solid var(--line);
   /* The one bottom inset every card's read-more line sits above its
-     card's bottom border by (plus the 1px border itself): case, law,
-     practice, company and organ cards all pad 16px, and the news
-     card's body takes the same bottom inset below its 18px sides.
-     The shared card-foot rule at the end of this file spends it. */
+     card's bottom border by (plus the border itself): every card
+     pads --card-padding, and the news card's body takes the same
+     bottom inset below its 18px sides. The shared card-foot rule
+     at the end of this file spends it. */
   --card-foot-bottom:16px;
 }
 @media (prefers-color-scheme: dark){
@@ -140,13 +170,13 @@ h1 em span{position:relative}
 .u-yellow{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:.11em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 .lede .u-yellow{text-decoration-thickness:3px;text-underline-offset:4px}
 .lede{font-size:17px;color:var(--muted);max-width:62ch;margin:0}
-.meta-box{background:var(--inv-bg);color:var(--inv-fg);padding:18px;border-radius:12px}
+.meta-box{background:var(--inv-bg);color:var(--inv-fg);padding:18px;border-radius:var(--card-radius)}
 .meta-box dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}
 .meta-box dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7;font-family:"IBM Plex Mono",monospace}
 .meta-box dd{margin:2px 0 0;font-weight:700;font-size:15px;line-height:1.3}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--card-border-color);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);overflow:hidden;margin:18px 0}
 @media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
-.stat{background:var(--surface);padding:16px}
+.stat{background:var(--card-bg);padding:16px}
 .stat b{font-size:28px;line-height:1;display:block;font-family:"Newsreader",serif}
 .stat span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block;margin-top:6px}
 .pill{font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
@@ -159,14 +189,14 @@ h1 em span{position:relative}
    while the rows still align. Each field is a label-over-control
    column, so a label can never be orphaned at a row end the way
    the old wrapping row stranded them. The inputs take the card
-   radius (--radius), not the 999px pill: inside this panel the
+   radius (--card-radius), not the 999px pill: inside this panel the
    pill shape means one thing only, an active filter chip that can
    be removed. The chips area and the footer both reserve a 40px
    row, so the first chip and the Reset button appearing do not
    push the case grid down. On narrow screens Search and Tag take
    the full width and Company / Basis and Year / Enforcer sit side
    by side in pairs. */
-.controls{position:static;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 18px}
+.controls{position:static;background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:18px;margin:0 0 18px}
 .controls-inner{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
 .filter-field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .filter-search{grid-column:span 5}
@@ -177,7 +207,7 @@ h1 em span{position:relative}
 .filter-tag{grid-column:span 4}
 .filter-chips{grid-column:1/-1}
 .controls label,.filter-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.3}
-select,input[type=search]{width:100%;min-width:0;min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--radius);padding:0 12px;font:inherit;font-size:14px}
+select,input[type=search]{width:100%;min-width:0;min-height:40px;border:var(--card-border-width) solid var(--card-border-color);background:var(--card-bg);color:var(--ink);border-radius:var(--card-radius);padding:0 12px;font:inherit;font-size:14px}
 select:focus-visible,input[type=search]:focus-visible{outline:2px solid var(--eu);outline-offset:1px}
 input[type=search]::placeholder{color:var(--muted);opacity:1}
 .filter-footer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
@@ -204,7 +234,7 @@ h2{font-family:"Newsreader",serif;font-size:37px;line-height:1.05;margin:48px 0 
 h2+p{color:var(--muted);margin:0 0 16px;max-width:72ch}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:var(--card-padding);box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:10px}
 .card-top{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:6px 12px;align-items:flex-start}
 .company{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .company small{display:block;text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
@@ -248,12 +278,12 @@ h2+p{color:var(--muted);margin:0 0 16px;max-width:72ch}
 .company-snap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:860px){.company-snap{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.company-snap{grid-template-columns:1fr}}
-.snap{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.snap{background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:var(--card-padding);box-shadow:var(--card-shadow)}
 .snap h3{margin:0 0 6px;font-size:16px}
 .snap p{margin:0;font-size:13.5px;color:var(--muted)}
 .coverage{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
 @media(max-width:800px){.coverage{grid-template-columns:1fr}}
-.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.box{background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:18px}
 .box h3{margin:0 0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 /* EU-27 coverage: a DPA with cases is a button that filters Cases by
@@ -265,7 +295,7 @@ h2+p{color:var(--muted);margin:0 0 16px;max-width:72ch}
    no arrow, no hover — so it reads as inert next to the pills. */
 .dpa-link[aria-pressed="true"]{background:var(--link);border-color:var(--link);color:var(--surface)}
 .chip{font-size:12.5px;padding:6px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+details{background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:14px 16px}
 details+details{margin-top:8px}
 summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
 /* Bullet list inside a "What could not be verified" collapsible (entries
@@ -350,7 +380,7 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
    The auto left margin keeps the link right-aligned when the row wraps
    on narrow screens and it drops below the chip. */
 .chart-hint-row .about-info-link,.hint-row .about-info-link{margin-left:auto}
-.chart-hint,.hint-chip{display:inline-flex;align-items:center;gap:9px;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 14px 7px 8px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.chart-hint,.hint-chip{display:inline-flex;align-items:center;gap:9px;max-width:100%;background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:7px 14px 7px 8px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.45;color:var(--ink)}
 .chart-hint-icon,.hint-chip-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--hint-disc-bg);color:var(--hint-bulb)}
 .chart-hint-icon svg path,.hint-chip-icon svg path{stroke:var(--hint-bulb-stroke);stroke-width:1.9;stroke-linejoin:round}
 .chart-hint-icon svg rect,.hint-chip-icon svg rect{fill:var(--hint-bulb-stroke)}
@@ -366,7 +396,7 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
 }
 .charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
 @media(max-width:860px){.charts{grid-template-columns:1fr}}
-.chart-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;height:100%}
+.chart-box{background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:18px;display:flex;flex-direction:column;height:100%}
 /* Equal heights for the two chart boxes: the grid stretches both boxes in a
    row to the taller one, and the chart area flexes to absorb the difference
    (e.g. the longer year title wrapping), keeping the two boxes equal height
@@ -409,7 +439,7 @@ button.legend-btn[aria-pressed="true"] .dot{background:#fff!important;box-shadow
 button.legend-btn[data-enforcer="EC"][aria-pressed="true"]{background:#004494;border-color:#004494}
 button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;border-color:#b54708}
 @media(prefers-reduced-motion:reduce){button.legend-btn{transition:none}}
-.totals{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 14px}
+.totals{background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:18px;margin:0 0 14px}
 .totals h3{margin:0 0 6px;font-size:17px}
 .totals p{margin:0 0 8px;font-size:14px;color:var(--muted);line-height:1.6}
 .totals p:last-child{margin-bottom:0}
@@ -429,7 +459,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .laws-grid,.practices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:860px){.laws-grid,.practices-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.laws-grid,.practices-grid{grid-template-columns:1fr}}
-.law-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.law-card{background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:var(--card-padding);box-shadow:var(--card-shadow)}
 .law-card h3{margin:0 0 4px;font-size:16px}
 .law-card p{margin:0 0 8px;font-size:13.5px;color:var(--muted);line-height:1.55}
 .law-card .vote{font-weight:700;color:var(--ink);font-size:13.5px}
@@ -449,7 +479,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    selection and carrying the deliberate View cases jump and Clear.
    Hidden attribute drives visibility — the [hidden] rule below is
    needed because display:flex here would otherwise beat it. */
-.chart-selection{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14px;font-weight:600}
+.chart-selection{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:12px 16px;margin-top:14px;font-size:14px;font-weight:600}
 .chart-selection[hidden]{display:none!important}
 .chart-selection-actions{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
 /* lean law cards — teaser + vote line only; the full story opens in the modal.
@@ -461,10 +491,9 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    full height and stacks its rows with the old 8px gap, so the vote
    line's auto top margin still pins vote + foot to the bottom of
    equal-height grid rows. */
-.law-card{display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
+.law-card{display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 .law-card-body{flex:1 1 auto;align-self:stretch;display:flex;flex-direction:column;gap:8px}
 .law-card .law-card-body h3{margin:0}
-.law-card:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
 .law-card h3{margin:0}
 .law-card .law-teaser{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
 /* The vote line sits at the bottom of the card, directly above the foot's
@@ -472,7 +501,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    tall card the tally drops to the foot instead of floating under the
    teaser, and the foot itself then follows it with no extra gap. */
 .law-card .vote{margin:auto 0 0}
-.law-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:0;padding-top:8px;border-top:1px solid var(--line)}
+.law-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:0;padding-top:8px;border-top:var(--card-foot-rule)}
 .law-card:hover .read-more{text-decoration:underline;text-underline-offset:3px}
 /* Counted Parliament tallies: ballot-box icon, then the split in green
    (for) and red (against), each with its own symbol so the numbers never
@@ -511,21 +540,20 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    card's own content is lifted above it. */
 .law-card{position:relative;overflow:hidden}
 .law-card>*{position:relative;z-index:1}
-.law-card>.law-flag{position:absolute;z-index:0;top:0;right:0;width:64%;height:100%;opacity:.13;pointer-events:none;border-radius:0 11px 11px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 58%);mask-image:linear-gradient(90deg,transparent 0%,#000 58%)}
+.law-card>.law-flag{position:absolute;z-index:0;top:0;right:0;width:64%;height:100%;opacity:.13;pointer-events:none;border-radius:0 calc(var(--card-radius) - var(--card-border-width)) calc(var(--card-radius) - var(--card-border-width)) 0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 58%);mask-image:linear-gradient(90deg,transparent 0%,#000 58%)}
 .law-flag svg{display:block;width:100%;height:100%}
 @media(prefers-color-scheme:dark){.law-card>.law-flag{opacity:.16}}
 /* Practice cards use the lean entity/law-card form without a badge column:
    title and teaser first, the family / DMA line pinned above the foot, and
    the full account in the modal. The body stretches to the equal-height
    grid row so the meta line and foot align across a row. */
-.practice-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
+.practice-card{background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:var(--card-padding);box-shadow:var(--card-shadow);display:flex;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 .practice-card-body{flex:1 1 auto;min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:8px}
 .practice-card h3{margin:0;font-size:16px;line-height:1.3}
 .practice-card .practice-teaser{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
 .practice-card .practice-meta{margin:auto 0 0;font-size:13px;font-weight:700;color:var(--ink);line-height:1.45}
-.practice-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
+.practice-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:var(--card-foot-rule)}
 .practice-filter{white-space:nowrap}
-.practice-card:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
 .practice-card:hover .read-more{text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.practice-card{transition:none}}
 .laws-subhead{font-family:"Newsreader",serif;font-size:25px;line-height:1.1;margin:32px 0 4px;letter-spacing:-.01em}
@@ -686,11 +714,11 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .grid{grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.grid{grid-template-columns:1fr}}
-.card{padding:16px;gap:8px;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
-.card:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
+.card{gap:8px;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.card:hover,.law-card:hover,.practice-card:hover,.snap:hover{border-color:var(--card-hover-border-color);box-shadow:var(--card-hover-shadow);transform:translateY(var(--card-hover-lift))}
 .card h3{font-size:15.5px}
 .card .card-teaser{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;color:var(--muted);margin:0;line-height:1.5}
-.card-foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.card-foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:auto;padding-top:8px;border-top:var(--card-foot-rule)}
 .card-foot .basis-line{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .read-more{font-size:13px;font-weight:700;color:var(--link);white-space:nowrap}
 .card:hover .read-more{text-decoration:underline;text-underline-offset:3px}
@@ -726,8 +754,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    ::after), matching the area Enter / Space will activate. */
 .card-open{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
 .card-open::after{content:"";position:absolute;inset:0;z-index:2;cursor:pointer}
-.card .card-open::after{border-radius:var(--radius)}
-.law-card .card-open::after,.practice-card .card-open::after,.snap-company .card-open::after{border-radius:12px}
+.card .card-open::after,.law-card .card-open::after,.practice-card .card-open::after,.snap-company .card-open::after{border-radius:var(--card-radius)}
 .card-open:focus-visible{outline:none}
 .card-open:focus-visible::after{outline:2px solid var(--eu);outline-offset:2px}
 .card>h3{position:static}
@@ -741,7 +768,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .inner-link{position:relative;z-index:3;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid var(--link);border-radius:999px;background:color-mix(in srgb,var(--link) 8%,var(--surface));color:var(--link);font:inherit;font-size:13.5px;font-weight:700;line-height:1.3;cursor:pointer;text-decoration:none;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
 .inner-link:hover{background:var(--link);border-color:var(--link);color:var(--surface);transform:translateY(-2px);box-shadow:0 6px 14px color-mix(in srgb,var(--link) 35%,transparent)}
 .inner-link:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
-:is(.card,.law-card,.practice-card,.snap-company):has(.inner-link:hover){border-color:var(--line);box-shadow:none}
+:is(.card,.law-card,.practice-card,.snap-company):has(.inner-link:hover){border-color:var(--card-border-color);box-shadow:var(--card-shadow);transform:none}
 :is(.card,.law-card,.practice-card,.snap-company):has(.inner-link:hover) .read-more{text-decoration:none}
 @media(prefers-reduced-motion:reduce){.inner-link{transition:none}.inner-link:hover{transform:none;box-shadow:none}}
 /* Modal tag chips are inner links too (they filter Cases): a visible
@@ -817,12 +844,12 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
 .about-grid-3{grid-template-columns:repeat(3,1fr)}
 @media(max-width:860px){.about-grid-3{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.about-grid{grid-template-columns:1fr}}
-.about-grid .box{padding:16px}
+.about-grid .box{padding:var(--card-padding)}
 .about-grid .box h3,.about-grid .box h4{margin:0 0 8px;font-size:16px;line-height:1.3}
 .about-grid .box p{font-size:14px;color:var(--muted);line-height:1.65;margin:0}
 .about-grid .box p+p{margin-top:8px}
 .about-grid .box p strong{color:var(--ink)}
-.about-pill-card{padding:16px}
+.about-pill-card{padding:var(--card-padding)}
 .about-pill-card>p{font-size:14px;color:var(--muted);line-height:1.65;margin:0}
 .about-pill-tables{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
 @media(max-width:760px){.about-pill-tables{grid-template-columns:1fr}}
@@ -848,7 +875,7 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
 .modal h3{font-size:21px;line-height:1.25;margin:8px 0}
 .modal p{color:var(--muted);font-size:14.5px;line-height:1.6}
 .modal-close{position:absolute;top:14px;right:14px;z-index:10;display:flex;align-items:center;justify-content:center;min-height:40px;min-width:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;pointer-events:auto}
-.empty-state{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted)}
+.empty-state{background:var(--card-bg);border:var(--card-border-width) dashed var(--card-border-color);border-radius:var(--card-radius);padding:22px;text-align:center;color:var(--muted)}
 /* Dates — option A: monospace, but a better, tighter monospace. JetBrains Mono
    is a narrower, more compact mono than IBM Plex Mono; at a slightly smaller
    size with tight negative tracking, the DD/MM/YYYY slash form (set by the
@@ -878,16 +905,16 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    marks stay visible in dark mode) to the left of the company name. --- */
 .card,.snap{position:relative;overflow:hidden}
 .card::before,.snap::before{content:"";position:absolute;z-index:0;left:-28px;top:50%;transform:translateY(-50%);width:248px;height:248px;background-image:var(--logo);background-size:contain;background-repeat:no-repeat;background-position:center;opacity:.17;pointer-events:none}
-.card::after,.snap::after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--surface) 78%,transparent) 0,color-mix(in srgb,var(--surface) 92%,transparent) 150px,var(--surface) 300px);pointer-events:none}
+.card::after,.snap::after{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--card-bg) 78%,transparent) 0,color-mix(in srgb,var(--card-bg) 92%,transparent) 150px,var(--card-bg) 300px);pointer-events:none}
 /* The wash overlay rounds itself with the card's inner radius (outer
    radius minus the 1px border) instead of relying on the card's
    overflow clip to cut its square corners round: Firefox clips
    composited children with a hard mask, so a square layer's curve
    stair-steps there (the news cards' original corner artifact).
-   Case cards carry --radius (14px); snapshot cards are 12px. The
-   national-law flag wash above does the same on its right corners. */
-.card::after{border-radius:calc(var(--radius) - 1px)}
-.snap::after{border-radius:11px}
+   The inner radius is the card radius minus the border width, so
+   it tracks the tokens. The national-law flag wash above does the
+   same on its right corners. */
+.card::after,.snap::after{border-radius:calc(var(--card-radius) - var(--card-border-width))}
 .card>*,.snap>*{position:relative;z-index:1}
 @media(prefers-color-scheme:dark){.card::before,.snap::before{opacity:.14}}
 /* Enlarged logo watermark inside modals — large, faint, top-right, behind
@@ -999,9 +1026,9 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    sat only on the card) and the subtle 135deg gloss reflection over the
    upper image. The gloss fades to transparent by 60%, so where it
    reaches the text at the bottom it is a ~1% white veil at most. */
-.news-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;border:1px solid transparent;border-radius:var(--radius);overflow:hidden;overflow:clip;overflow-clip-margin:1px;background:var(--surface);color:#0f172a;text-decoration:none;isolation:isolate;box-shadow:0 16px 36px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.35);transition:box-shadow .18s ease,transform .18s ease}
+.news-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;border:1px solid transparent;border-radius:var(--card-radius);overflow:hidden;overflow:clip;overflow-clip-margin:1px;background:var(--surface);color:#0f172a;text-decoration:none;isolation:isolate;box-shadow:0 16px 36px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.35);transition:box-shadow .18s ease,transform .18s ease}
 @media(max-width:900px){.news-card{min-height:380px}}
-.news-card::before{content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none;border:1px solid rgba(15,23,42,.10);border-radius:var(--radius);background-image:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 40%,transparent 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:border-color .18s ease,border-width .18s ease}
+.news-card::before{content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none;border:1px solid rgba(15,23,42,.10);border-radius:var(--card-radius);background-image:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 40%,transparent 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:border-color .18s ease,border-width .18s ease}
 /* Hover frame — a 1.5px line in the muted tone, drawn as an overlay so
    the card never grows or jitters. Two layers, neither of which affects
    layout: (1) an inset box-shadow on the card itself — painted by the
@@ -1010,7 +1037,7 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    ::before frame above thickened to 1.5px (it is absolutely positioned,
    so the extra .5px paints over the photo instead of pushing layout).
    The external shadow keeps the case cards' hover shadow as its base
-   (0 4px 18px rgba(10,18,32,.08)) and strengthens it slightly, plus a
+   (--card-hover-shadow) and strengthens it slightly, plus a
    2px transform lift — transforms do not change the card's layout size
    — so the hover reads clearly even where the photo is busy or light. */
 .news-card:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--muted),0 8px 24px rgba(10,18,32,.14)}
@@ -1034,7 +1061,7 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    is solid where the photo's corner antialiasing falls, and the dark
    photo cannot speckle through the pale scrim along the curve. The
    top and side edges keep the inner radius as before. */
-.news-bg{position:absolute;inset:0 0 1px;width:100%;height:calc(100% - 1px);object-fit:cover;object-position:center;z-index:0;pointer-events:none;display:block;border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) calc(var(--radius) - 2px) calc(var(--radius) - 2px)}
+.news-bg{position:absolute;inset:0 0 1px;width:100%;height:calc(100% - 1px);object-fit:cover;object-position:center;z-index:0;pointer-events:none;display:block;border-radius:calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) calc(var(--card-radius) - 2px) calc(var(--card-radius) - 2px)}
 /* Progressive blur + light scrim — ONE uniform effect for every card,
    whatever its text length or photo: no per-card or per-text-block
    layer. The stops are tuned tall and soft enough that the tallest
@@ -1047,7 +1074,7 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    mask also fades the hover inset frame on this layer toward the
    top — the ::before frame and the card's own inset shadow still
    draw it there. */
-.news-card::after{content:"";position:absolute;inset:-1px;z-index:1;pointer-events:none;border-radius:var(--radius);background-image:linear-gradient(to top,rgba(248,250,252,.97) 0%,rgba(248,250,252,.94) 35%,rgba(248,250,252,.72) 58%,rgba(248,250,252,.30) 78%,transparent 94%);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);-webkit-mask-image:linear-gradient(to top,black 55%,transparent 92%);mask-image:linear-gradient(to top,black 55%,transparent 92%)}
+.news-card::after{content:"";position:absolute;inset:-1px;z-index:1;pointer-events:none;border-radius:var(--card-radius);background-image:linear-gradient(to top,rgba(248,250,252,.97) 0%,rgba(248,250,252,.94) 35%,rgba(248,250,252,.72) 58%,rgba(248,250,252,.30) 78%,transparent 94%);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);-webkit-mask-image:linear-gradient(to top,black 55%,transparent 92%);mask-image:linear-gradient(to top,black 55%,transparent 92%)}
 .news-body{position:relative;z-index:2;padding:18px}
 .news-meta{margin:0 0 8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#475569}
 .news-source{color:#475569;font-weight:600}
@@ -1075,8 +1102,7 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    plain-text card), "Read more" alone on organ cards — pins to the
    bottom and aligns across the row. It wraps rather than squeezes at
    narrow widths. */
-.snap{cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
-.snap:hover{border-color:var(--muted);box-shadow:0 4px 18px rgba(10,18,32,.08)}
+.snap{cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 .snap:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 .snap:hover .read-more{text-decoration:underline;text-underline-offset:3px}
 .snap-foot{margin-top:auto;padding-top:12px}
@@ -1129,3 +1155,8 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    bottom-aligning the foot keeps their baselines together instead of
    dropping the smaller label a pixel below the line. */
 .card-foot .basis-line{line-height:calc(13px*1.55)}
+/* Reduced motion: the card hover lift (when a prototype sets
+   --card-hover-lift away from 0) is removed outright, as the inner
+   link's and news card's lifts already are; the per-type rules above
+   already switch the transitions off. */
+@media(prefers-reduced-motion:reduce){.card:hover,.law-card:hover,.practice-card:hover,.snap:hover{transform:none}}
