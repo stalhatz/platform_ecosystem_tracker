@@ -2,10 +2,10 @@
   "dma": {
     "kick": "EU law · basis of the DMA cases",
     "title": "Digital Markets Act — DMA",
-    "lead": "The Digital Markets Act is the law behind most of the Commission&rsquo;s recent platform cases on this tracker. Instead of proving abuse market by market, it names the largest platforms as gatekeepers and imposes duties on them in advance.",
+    "lead": "The Digital Markets Act is the law behind most of the Commission&rsquo;s recent platform cases. Instead of proving abuse market by market, it names the largest platforms as gatekeepers and imposes duties on them in advance.",
     "prose": [
       "Regulation (EU) 2022/1925 of 14 September 2022 sets the designation test in Article 3 and the duties in Articles 5, 6 and 7 &mdash; among them the bans on self-preferencing and anti-steering that produced the first DMA fines against Apple, Meta and Google. Where a duty needs spelling out for one company, the Commission opens specification proceedings under Article 8(2), as it has for Apple and Google.",
-      "Parliament adopted the Act at its final vote on 5 July 2022 by 588 votes to 11, with 31 abstentions &mdash; one of the largest majorities for any digital law on this page. The same sitting adopted the Digital Services Act."
+      "Parliament adopted the Act at its final vote on 5 July 2022 by 588 votes to 11, with 31 abstentions &mdash; one of the largest majorities for any of the digital laws in the Regulatory Framework. The same sitting adopted the Digital Services Act."
     ],
     "facts": [
       [
@@ -52,7 +52,7 @@
     "title": "Digital Services Act — DSA",
     "lead": "The Digital Services Act is the EU&rsquo;s content and platform-risk law: it governs how the largest online platforms handle illegal content, advertising, recommender systems and risks to their users.",
     "prose": [
-      "Regulation (EU) 2022/2065 of 19 October 2022 places the heaviest duties on very large online platforms and search engines, supervised directly by the Commission. The articles cited on the case cards &mdash; notice-and-action (Art. 16), dark patterns (Art. 25), protection of minors (Art. 28), risk assessment (Arts. 34&ndash;35) and researcher data access (Art. 40) &mdash; are the ones Meta&rsquo;s DSA proceedings turn on.",
+      "Regulation (EU) 2022/2065 of 19 October 2022 places the heaviest duties on very large online platforms and search engines, supervised directly by the Commission. Meta&rsquo;s DSA proceedings turn on notice-and-action (Art. 16), dark patterns (Art. 25), protection of minors (Art. 28), risk assessment (Arts. 34&ndash;35) and researcher data access (Art. 40).",
       "Parliament adopted it on 5 July 2022, in the same sitting as the DMA, by 539 votes to 54, with 30 abstentions."
     ],
     "facts": [
@@ -98,9 +98,9 @@
   "gdpr": {
     "kick": "EU law · basis of the DPA cases",
     "title": "GDPR — General Data Protection Regulation",
-    "lead": "The GDPR is the EU&rsquo;s general data-protection regulation &mdash; the basis of most of the data-protection cards on this tracker. Each GDPR case rests on this regulation alone; the cookie and device-access cases rest on the ePrivacy Directive instead, and have their own entry.",
+    "lead": "The GDPR is the EU&rsquo;s general data-protection regulation &mdash; the basis of most data-protection cases against the six companies. GDPR cases rest on this regulation alone; cookie and device-access cases rest on the ePrivacy Directive instead.",
     "prose": [
-      "Regulation (EU) 2016/679 supplies the rules cited on the GDPR cards &mdash; a lawful basis for processing, transparency, data-subject rights, impact assessments (Art. 35), security of processing and the rules on transfers out of the EU (Arts. 44&ndash;49). Cross-border cases are led by the authority of the company&rsquo;s EU main establishment under the one-stop-shop (Art. 56), which is why so many of these cases are Irish.",
+      "Regulation (EU) 2016/679 supplies the rules the GDPR cases turn on &mdash; a lawful basis for processing, transparency, data-subject rights, impact assessments (Art. 35), security of processing and the rules on transfers out of the EU (Arts. 44&ndash;49). Cross-border cases are led by the authority of the company&rsquo;s EU main establishment under the one-stop-shop (Art. 56), which is why so many of these cases are Irish.",
       "Parliament adopted the GDPR on 14 April 2016, approving the Council&rsquo;s position at second reading (P8_TA(2016)0125). The adopted text records that approval rather than a counted for/against split, so no tally is given for this vote."
     ],
     "facts": [
@@ -132,10 +132,10 @@
   "eprivacydir": {
     "kick": "EU law · basis of the cookie &amp; device-access cases",
     "title": "ePrivacy Directive — 2002/58/EC",
-    "lead": "The ePrivacy Directive is the older, narrower instrument behind the cookie cases: it governs confidentiality of electronic communications and, in Article 5(3), storing or accessing information on a user&rsquo;s device. Each ePrivacy case on this tracker rests on this directive as transposed nationally &mdash; not on the GDPR.",
+    "lead": "The ePrivacy Directive is the older, narrower instrument behind the cookie cases: it governs confidentiality of electronic communications and, in Article 5(3), storing or accessing information on a user&rsquo;s device. ePrivacy cases rest on this directive as transposed nationally &mdash; not on the GDPR.",
     "prose": [
       "Because it is a directive, the cookie rule reaches the companies through national provisions &mdash; Article 82 of France&rsquo;s data-protection act for the CNIL fines, Article 122 of Italy&rsquo;s Privacy Code for the Garante&rsquo;s camera-roll decision, and the French postal and electronic communications code for direct marketing by email. That national route is also why the CNIL and the Garante could fine companies whose GDPR lead supervisor sits in Ireland: ePrivacy enforcement is not channelled through the GDPR one-stop-shop.",
-      "The directive dates from 2002 and was amended in 2009. Its planned replacement, the ePrivacy Regulation, was proposed in 2017, never adopted and withdrawn in 2025 &mdash; it has its own entry below &mdash; so the 2002 directive remains the governing law for cookies and device access."
+      "The directive dates from 2002 and was amended in 2009. Its planned replacement, the ePrivacy Regulation, was proposed in 2017, never adopted and withdrawn in 2025, so the 2002 directive remains the governing law for cookies and device access."
     ],
     "facts": [
       [
@@ -173,7 +173,7 @@
     "lead": "Article 102 of the Treaty on the Functioning of the EU is the classic abuse-of-dominance prohibition &mdash; the basis of the Google Shopping, Android, adtech and Marketplace cases.",
     "prose": [
       "It forbids a dominant company from abusing its position, for example by favouring its own services, tying products together or shutting rivals out of a market it controls. Enforcement runs under Regulation (EC) No 1/2003 &mdash; including interim measures under its Article 8 &mdash; and sits with the Commission and national competition authorities, not with Parliament.",
-      "There is therefore no Parliament adoption vote to record: Article 102 is primary Treaty law. Parliament&rsquo;s role in these cases is scrutiny &mdash; hearings, written questions and the Commission&rsquo;s answers to them, several of which are cited on the case cards."
+      "There is therefore no Parliament adoption vote to record: Article 102 is primary Treaty law. Parliament&rsquo;s role in these cases is scrutiny &mdash; hearings, written questions and the Commission&rsquo;s answers to them."
     ],
     "facts": [
       [
@@ -206,7 +206,7 @@
     "lead": "Merger control is the system that reviews takeovers before they close &mdash; including, since Illumina/Grail, smaller deals that a member state refers up to the Commission.",
     "prose": [
       "Council Regulation (EC) No 139/2004 sets the thresholds and the procedure. Article 22 lets a member state ask the Commission to examine a deal that falls below the EU thresholds but may affect competition in that state &mdash; the route Italy used for NVIDIA&rsquo;s acquisition of Run:ai, and the precedent NVIDIA is now challenging in case T-15/25.",
-      "The Merger Regulation is a Council regulation: there was no Parliament plenary adoption vote of the DMA or DSA kind. The pertinent record on the cards is the referral and the litigation, not a tally."
+      "The Merger Regulation is a Council regulation: there was no Parliament plenary adoption vote of the DMA or DSA kind. What matters in the merger cases is the referral and the litigation, not a tally."
     ],
     "facts": [
       [
@@ -236,15 +236,15 @@
   "other": {
     "kick": "Mixed bases",
     "title": "Other / national law",
-    "lead": "Some items on the Cases page are not EU regulation cases at all, and their cards say so.",
+    "lead": "Some proceedings rest on national law rather than EU regulation.",
     "prose": [
-      "This group covers a French criminal investigation into Siri recordings, Dutch civil litigation over Meta&rsquo;s smart glasses, a Spanish court award to publishers, and the German Bundeskartellamt&rsquo;s competition decision against Amazon. Each card names its actual basis &mdash; national criminal, civil or competition law &mdash; so it is not mistaken for a Commission or data-protection case.",
-      "No single Parliament vote applies to this group. The national-laws section below explains the main national frameworks these items rest on."
+      "This group covers a French criminal investigation into Siri recordings, Dutch civil litigation over Meta&rsquo;s smart glasses, a Spanish court award to publishers, and the German Bundeskartellamt&rsquo;s competition decision against Amazon. Each rests on its actual basis &mdash; national criminal, civil or competition law &mdash; not on a Commission or data-protection mandate.",
+      "No single Parliament vote applies to this group. The national laws in the Regulatory Framework explain the main national frameworks these items rest on."
     ],
     "facts": [
       [
         "Basis",
-        "As named on each card",
+        "National criminal, civil or competition law",
         "Covers a French criminal investigation, Dutch civil litigation, a Spanish court award and the Bundeskartellamt’s competition decision against Amazon."
       ],
       [
@@ -254,8 +254,8 @@
     ],
     "sources": [],
     "cardTitle": "Other / national law",
-    "teaser": "Items that rest on national criminal, civil or competition law rather than an EU regulation &mdash; each card names its basis.",
-    "voteLine": "No single Parliament vote — see the national laws below",
+    "teaser": "Proceedings that rest on national criminal, civil or competition law rather than an EU regulation.",
+    "voteLine": "No single Parliament vote — see the national laws",
     "section": "general",
     "ord": 4,
     "readLabel": "Read more &rarr;",
@@ -442,7 +442,7 @@
     "lead": "The Copyright Directive rewrote the economics of online content &mdash; and sits behind Google&rsquo;s long-running disputes with European press publishers.",
     "prose": [
       "Directive (EU) 2019/790 created a neighbouring right for press publishers (Article 15) and made platforms liable for user-uploaded copyrighted content unless they license it or act on it (Article 17). It bears directly on Google &mdash; Google News and YouTube &mdash; and on Meta&rsquo;s services. France transposed the publishers&rsquo; right first, in July 2019, which led to the French competition fines against Google described in the national-laws section.",
-      "Parliament adopted it on 26 March 2019 in the closest vote on this page: 348 in favour, 274 against, 36 abstentions, as announced in the chamber. After corrections of mistaken votes, the roll-call record stands at 338&ndash;284. The Council approved the text on 15 April 2019 and member states had two years to transpose it."
+      "Parliament adopted it on 26 March 2019 in the closest vote among the laws in the Regulatory Framework: 348 in favour, 274 against, 36 abstentions, as announced in the chamber. After corrections of mistaken votes, the roll-call record stands at 338&ndash;284. The Council approved the text on 15 April 2019 and member states had two years to transpose it."
     ],
     "facts": [
       [
@@ -669,7 +669,7 @@
     "lead": "The Omnibus Directive modernised EU consumer law for online marketplaces &mdash; transparency about ranking and reviews, and fines with real teeth.",
     "prose": [
       "Directive (EU) 2019/2161 amended the unfair-terms, price-indication, unfair-commercial-practices and consumer-rights directives. Traders and platforms &mdash; Amazon, Google, Apple and Meta among them &mdash; must say when search results are paid placements, how rankings are ordered and whether reviews are genuine, and member states gained stronger sanctioning powers.",
-      "Parliament adopted its position on 17 April 2019, the same day as the P2B Regulation. The Directive entered into force on 7 January 2020 and national rules applied from 28 May 2022. As with P2B, no counted tally accompanies the adoption in the sources for this page, so none is given."
+      "Parliament adopted its position on 17 April 2019, the same day as the P2B Regulation. The Directive entered into force on 7 January 2020 and national rules applied from 28 May 2022. As with P2B, no counted tally accompanies the adoption in the sources."
     ],
     "facts": [
       [
@@ -689,7 +689,7 @@
       [
         "Tally",
         "None published",
-        "No counted tally accompanies the adoption in the sources for this page, so none is given."
+        "No counted tally accompanies the adoption in the sources."
       ]
     ],
     "sources": [
@@ -709,10 +709,10 @@
   "eprivacy": {
     "kick": "The vote that never happened",
     "title": "ePrivacy Regulation — proposed, never adopted",
-    "lead": "There is no ePrivacy Regulation &mdash; and that absence explains several cases on this tracker.",
+    "lead": "There is no ePrivacy Regulation &mdash; and that absence explains several cookie and device-access cases.",
     "prose": [
       "The Commission proposed a regulation to replace the 2002 ePrivacy Directive on 10 January 2017. Parliament&rsquo;s LIBE committee settled its position in October 2017 and plenary confirmed the negotiating mandate, but the Council only agreed its own mandate in February 2021 and the trilogue talks that began on 20 May 2021 stalled. There was never a final plenary adoption vote.",
-      "The Commission announced the proposal&rsquo;s withdrawal in its 2025 work programme, and the withdrawal was published in the Official Journal on 6 October 2025. The 2002 Directive&rsquo;s cookie rule (Article 5(3)) therefore remains the governing law &mdash; applied through national provisions such as Article 82 in France, the basis of the CNIL cookie fines on the case cards."
+      "The Commission announced the proposal&rsquo;s withdrawal in its 2025 work programme, and the withdrawal was published in the Official Journal on 6 October 2025. The 2002 Directive&rsquo;s cookie rule (Article 5(3)) therefore remains the governing law &mdash; applied through national provisions such as Article 82 in France, the basis of the CNIL cookie fines."
     ],
     "facts": [
       [
@@ -985,7 +985,7 @@
     "title": "Italy — Privacy Code",
     "lead": "Italy&rsquo;s Privacy Code sets the child-consent age at 14 &mdash; and its ePrivacy article is what allowed the Garante to fine Meta despite Meta&rsquo;s Irish establishment.",
     "prose": [
-      "The Privacy Code sets the child-consent age at 14 (Art. 2-quinquies). Its ePrivacy article (Art. 122) is, as the case cards show, what allowed the Garante to fine Meta &euro;805m in November 2026 despite Meta&rsquo;s Irish establishment."
+      "The Privacy Code sets the child-consent age at 14 (Art. 2-quinquies). Its ePrivacy article (Art. 122) is what allowed the Garante to fine Meta &euro;805m in November 2026 despite Meta&rsquo;s Irish establishment."
     ],
     "facts": [
       [
@@ -1056,7 +1056,7 @@
     "lead": "Belgium took the GDPR&rsquo;s child-consent age to its floor &mdash; and added a collective-redress route the GDPR itself does not provide.",
     "prose": [
       "The Act of 30 July 2018, Belgium&rsquo;s GDPR implementation law, sets the age at which a child can consent to an information-society service at 13 (Art. 7) &mdash; the lowest the GDPR permits. It also extends the duty to appoint a data-protection officer beyond the GDPR&rsquo;s own cases, limits data-subject rights against certain public authorities, and introduces collective redress for GDPR infringements.",
-      "No headline case against one of the six under this Act was verified for this page; Belgium&rsquo;s appearance on the case cards is the APD/GBA&rsquo;s Teams transfers decision against two Belgian public agencies, not against Microsoft itself."
+      "No headline case against one of the six under this Act was verified. The Belgian case is the APD/GBA&rsquo;s Teams transfers decision against two Belgian public agencies, not against Microsoft itself."
     ],
     "facts": [
       [
@@ -1094,7 +1094,7 @@
     "lead": "Austria&rsquo;s Datenschutzgesetz keeps a lower child-consent age and some of the EU&rsquo;s strictest rules on cameras and image recording.",
     "prose": [
       "The DSG, as amended with effect from 25 May 2018, sets the child-consent age at 14 (&sect;4(4)) and regulates image recording and video surveillance in detail (&sect;&sect;12&ndash;13). Public authorities cannot be fined under it (&sect;30(5)).",
-      "Austria&rsquo;s role on the case cards is as a complainant route: noyb&rsquo;s long-pending data-subject-rights complaints against Apple and LinkedIn were filed with the Austrian DSB and referred on to Ireland as lead authority."
+      "Austria&rsquo;s role in these cases is as a complainant route: noyb&rsquo;s data-subject-rights complaints against Apple (2019) and LinkedIn (2026) were filed with the Austrian DSB. Apple&rsquo;s was referred on to Ireland as lead authority."
     ],
     "facts": [
       [
@@ -1167,7 +1167,7 @@
     "title": "Children&rsquo;s consent ages — the GDPR patchwork",
     "lead": "GDPR Article 8 sets the age at which a child can consent to an online service at 16 &mdash; but lets each member state lower it, to no less than 13. The result is a patchwork the six must engineer around.",
     "prose": [
-      "Of the countries checked for this page: 16 in Germany, Ireland and the Netherlands, where the GDPR default was kept; 15 in France (Art. 45, Loi Informatique et Libertés); 14 in Austria (DSG &sect;4(4)), Spain (LOPDGDD Art. 7) and Italy (Privacy Code Art. 2-quinquies); and 13 in Belgium (Act of 30 July 2018, Art. 7) &mdash; the GDPR floor.",
+      "Of the countries checked: 16 in Germany, Ireland and the Netherlands, where the GDPR default was kept; 15 in France (Art. 45, Loi Informatique et Libertés); 14 in Austria (DSG &sect;4(4)), Spain (LOPDGDD Art. 7) and Italy (Privacy Code Art. 2-quinquies); and 13 in Belgium (Act of 30 July 2018, Art. 7) &mdash; the GDPR floor.",
       "The ages are compiled from two secondary trackers that agree with each other; check the national statute before relying on a single country. One limit no member state has crossed: none has raised the GDPR&rsquo;s own fine ceiling (Art. 83 &mdash; &euro;20m or 4% of worldwide turnover)."
     ],
     "facts": [

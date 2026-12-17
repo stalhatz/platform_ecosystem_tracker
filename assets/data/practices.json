@@ -265,7 +265,7 @@
     "name": "Acquisitions of nascent rivals",
     "ord": 8,
     "prose": [
-      "<strong>Mechanism of harm.</strong> Potential competition and innovation disappear before they become visible in market shares. Future consumers bear the loss. This tracker contains no case in which an acquisition was prohibited as a killer acquisition: its merger cases concern misleading information, referral jurisdiction and scrutiny that has not become a prohibition.",
+      "<strong>Mechanism of harm.</strong> Potential competition and innovation disappear before they become visible in market shares. Future consumers bear the loss. No acquisition by the six companies has been prohibited as a killer acquisition in the merger cases covered: they concern misleading information, referral jurisdiction and scrutiny that has not become a prohibition.",
       "<strong>In defense of the practice.</strong> Acquisition is an exit route that encourages start-up creation and venture funding. Integration can scale a product, as Instagram and WhatsApp grew after acquisition. Most acquisitions are benign or complementary, the counterfactual is speculative, and evidence from pharmaceuticals may not transfer to technology, where acquired products are usually continued.",
       "<strong>How the term came to be.</strong> “Killer acquisition” was coined by Cunningham, Ederer and Ma in a 2018 working paper, published in the <em>Journal of Political Economy</em> in 2021. Their evidence came from pharmaceuticals, where an incumbent could acquire a pipeline drug and shut it down. The term entered technology policy through the Crémer, Furman and Stigler reports in 2019.",
       "<strong>Outside the EU.</strong> The United Kingdom competition authority blocked Meta’s acquisition of Giphy in 2021 and required divestiture. In the United States, the Federal Trade Commission’s potential-competition challenge to Meta/Within failed to obtain a preliminary injunction in 2023."
@@ -405,7 +405,7 @@
       "termOrigin": "Coined by Harry Brignull in 2010."
     },
     "key": "dark-patterns",
-    "lead": "Interface designs that deceive, manipulate or materially distort users’ ability to make free and informed choices: confirm-shaming, the roach motel that is easy to enter and hard to leave, nagging, preselection, fake urgency or scarcity, disguised advertising, scare screens, and obstruction of cancellation, switching or consent refusal. On this tracker, the practice appears inside consent and distribution cases rather than as a competition abuse in its own right.",
+    "lead": "Interface designs that deceive, manipulate or materially distort users’ ability to make free and informed choices: confirm-shaming, the roach motel that is easy to enter and hard to leave, nagging, preselection, fake urgency or scarcity, disguised advertising, scare screens, and obstruction of cancellation, switching or consent refusal. In the cases against the six companies, the practice appears inside consent and distribution cases rather than as a competition abuse in its own right.",
     "name": "Dark patterns",
     "ord": 12,
     "prose": [

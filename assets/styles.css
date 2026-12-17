@@ -267,20 +267,21 @@ h1 em span{position:relative}
 .pill{font-size:12px;font-weight:600;padding:6px 10px;border-radius:var(--pill-radius);border:1px solid var(--line);background:var(--surface)}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
 /* Cases filter panel: a labelled grid inside the one surface box —
-   Search | Company | Basis, then Year | Enforcer | Tag, then the
-   active-filter chips, then a footer line with the result count
-   and Reset. Twelve tracks let each row size its fields to their
-   contents (Search and Enforcer widest, Year and Basis narrowest)
-   while the rows still align. Each field is a label-over-control
-   column, so a label can never be orphaned at a row end the way
-   the old wrapping row stranded them. The inputs take the card
-   radius (--card-radius), not the pill radius: inside this panel the
-   pill shape means one thing only, an active filter chip that can
-   be removed. The chips area and the footer both reserve a 40px
-   row, so the first chip and the Reset button appearing do not
-   push the case grid down. On narrow screens Search and Tag take
-   the full width and Company / Basis and Year / Enforcer sit side
-   by side in pairs. */
+   Search | Company | Basis, then Year | Enforcer | Status, then
+   Tag across the full width (its topic and practice names are the
+   longest labels in the panel), then the active-filter chips, then
+   a footer line with the result count and Reset. Twelve tracks let
+   each row size its fields to their contents (Search and Enforcer
+   widest, Year and Basis narrowest) while the rows still align.
+   Each field is a label-over-control column, so a label can never
+   be orphaned at a row end the way the old wrapping row stranded
+   them. The inputs take the card radius (--card-radius), not the
+   pill radius: inside this panel the pill shape means one thing
+   only, an active filter chip that can be removed. The chips area
+   and the footer both reserve a 40px row, so the first chip and
+   the Reset button appearing do not push the case grid down. On
+   narrow screens Search takes the full width and Company / Basis,
+   Year / Enforcer and Status / Tag sit side by side in pairs. */
 .controls{position:static;background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:18px;margin:0 0 18px}
 .controls-inner{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
 .filter-field{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -289,7 +290,8 @@ h1 em span{position:relative}
 .filter-basis{grid-column:span 3}
 .filter-year{grid-column:span 3}
 .filter-enforcer{grid-column:span 5}
-.filter-tag{grid-column:span 4}
+.filter-status{grid-column:span 4}
+.filter-tag{grid-column:1/-1}
 .filter-chips{grid-column:1/-1}
 .controls label,.filter-label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.3}
 select,input[type=search]{width:100%;min-width:0;min-height:40px;border:var(--card-border-width) solid var(--card-border-color);background:var(--card-bg);color:var(--ink);border-radius:var(--card-radius);padding:0 12px;font:inherit;font-size:14px}
@@ -306,8 +308,8 @@ input[type=search]::placeholder{color:var(--muted);opacity:1}
 @media(max-width:700px){
   .controls{padding:16px}
   .controls-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-  .filter-search,.filter-tag,.filter-chips{grid-column:1/-1}
-  .filter-company,.filter-basis,.filter-year,.filter-enforcer{grid-column:auto}
+  .filter-search,.filter-chips{grid-column:1/-1}
+  .filter-company,.filter-basis,.filter-year,.filter-enforcer,.filter-status,.filter-tag{grid-column:auto}
   /* Half-width selects: slightly smaller type and padding so the
      closed select still shows its full "All companies (80)" label,
      count included, instead of truncating the count away. */

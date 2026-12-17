@@ -167,7 +167,7 @@
     "cls": "s-closed",
     "dates": "Decision 27 Jun 2017 · ECJ upheld 10 Sep 2024",
     "stake": "€2.424bn fine; upheld by the Court of Justice in 2024",
-    "desc": "Google favoured its own comparison-shopping service in general search results and demoted rivals — the first of the three big Commission antitrust fines against Google, and the whole of the 2017 bar in the fines chart.",
+    "desc": "Google favoured its own comparison-shopping service in general search results and demoted rivals — the first of the three big Commission antitrust fines against Google.",
     "src": "https://www.pymnts.com/cpi-posts/google-adsense-for-search-fines-always-come-in-threes/",
     "srcLabel": "CPI summary",
     "enforcer": "EC",
@@ -317,9 +317,9 @@
     "title": "Gatekeeper designation (App Store, iOS)",
     "basis": "DMA",
     "legal": "DMA designation (6 Sep 2023)",
-    "status": "Closed — designation upheld",
+    "status": "Closed — final",
     "stage": "Closed",
-    "outcome": "Upheld",
+    "outcome": "Final",
     "cls": "s-closed",
     "dates": "General Court dismissed challenge 8 Jul 2026 · No appeal to Court of Justice (18 Sep 2026)",
     "stake": "Designation stands",
@@ -328,7 +328,7 @@
     "srcLabel": "MLex — 18 Sep 2026",
     "enforcer": "EC",
     "year": "2026",
-    "detail": "Before any duty can bite, Apple has to be a gatekeeper at all. Apple challenged its September 2023 designation for the App Store and iOS, arguing among other things about how its services and user numbers should be counted. The General Court dismissed the challenge in July 2026, so the designation — and with it every DMA obligation and every other Apple case on this page that depends on it — stands. <strong>Apple said on 18 September 2026 that it would not appeal to the Court of Justice, and that it would withdraw its separate iMessage lawsuit.</strong>"
+    "detail": "Before any duty can bite, Apple has to be a gatekeeper at all. Apple challenged its September 2023 designation for the App Store and iOS, arguing among other things about how its services and user numbers should be counted. The General Court dismissed the challenge in July 2026, so the designation — and with it every DMA obligation that depends on it — stands. <strong>Apple said on 18 September 2026 that it would not appeal to the Court of Justice, and that it would withdraw its separate iMessage lawsuit.</strong>"
   },
   {
     "co": "Apple",
@@ -578,7 +578,7 @@
     "srcLabel": "Commission DSA supervision page",
     "enforcer": "EC",
     "year": "2023",
-    "detail": "Amazon Store is designated a very large online platform under the DSA, which brings duties on recommender transparency, advertising repositories, protection of minors and risk assessment. So far the Commission's engagement consists of three formal requests for information — November 2023, January 2024 and July 2024 — and Amazon's challenge to the designation itself, which the General Court rejected in November 2025 as reported. No formal proceedings have been opened: this card exists so that the absence of a case is recorded as a checked fact, not an oversight."
+    "detail": "Amazon Store is designated a very large online platform under the DSA, which brings duties on recommender transparency, advertising repositories, protection of minors and risk assessment. So far the Commission's engagement consists of three formal requests for information — November 2023, January 2024 and July 2024 — and Amazon's challenge to the designation itself, which the General Court rejected in November 2025 as reported. No formal proceedings have been opened."
   },
   {
     "co": "Microsoft",
@@ -635,7 +635,7 @@
     "srcLabel": "Commission DSA supervision page",
     "enforcer": "EC",
     "year": "2024",
-    "detail": "Bing is designated a very large online search engine and LinkedIn a very large online platform under the DSA. The Commission has sent both services requests for information — during 2024 and into September 2025, covering among other things generative-AI risks in Bing around elections and LinkedIn's recommender and advertising systems — but has opened no formal proceedings against either. The card records a nil return after checking, so that 'no case' is a finding and not a gap in the research."
+    "detail": "Bing is designated a very large online search engine and LinkedIn a very large online platform under the DSA. The Commission has sent both services requests for information — during 2024 and into September 2025, covering among other things generative-AI risks in Bing around elections and LinkedIn's recommender and advertising systems — but has opened no formal proceedings against either."
   },
   {
     "co": "Microsoft",
@@ -654,7 +654,7 @@
     "srcLabel": "The Register — BEUC, Nov 2026",
     "enforcer": "EC",
     "year": "",
-    "detail": "Microsoft was designated a gatekeeper in September 2023 for Windows and LinkedIn. Unlike Apple, Meta and Google, it has faced no formal DMA non-compliance investigation that could be found. A November 2026 complaint by the consumer organisation BEUC, alleging consent dark patterns and Edge and Bing defaults across the gatekeepers, is a complaint from an outside body, not a proceeding — it is noted on the card precisely so it is not mistaken for one."
+    "detail": "Microsoft was designated a gatekeeper in September 2023 for Windows and LinkedIn. Unlike Apple, Meta and Google, it has faced no formal DMA non-compliance investigation that could be found. A November 2026 complaint by the consumer organisation BEUC, alleging consent dark patterns and Edge and Bing defaults across the gatekeepers, is a complaint from an outside body, not a proceeding."
   },
   {
     "co": "Microsoft",
@@ -668,7 +668,7 @@
     "cls": "s-closed",
     "dates": "Decision 27 Feb 2008 · Reduced to €860m 27 Jun 2012",
     "stake": "€860m penalty (originally €899m) for not complying with the 2004 interoperability decision",
-    "desc": "Microsoft had not provided rivals with complete, accurate interoperability information on reasonable terms, as the 2004 decision required. This penalty is the 2008 bar in the fines chart.",
+    "desc": "Microsoft had not provided rivals with complete, accurate interoperability information on reasonable terms, as the 2004 decision required.",
     "src": "https://www.jonesday.com/en/insights/2013/03/antitrust-alert--european-commission-fines-microsoft-561-million-for-breach-of-commitments",
     "srcLabel": "Jones Day",
     "enforcer": "EC",
@@ -688,7 +688,7 @@
     "cls": "s-closed",
     "dates": "Decision 6 Mar 2013",
     "stake": "€561m fine for breaching the 2009 browser-choice commitments",
-    "desc": "Windows users were not shown the promised browser-choice screen between May 2011 and July 2012 — the first fine for failing to honour binding commitments. This fine is the 2013 bar in the fines chart.",
+    "desc": "Windows users were not shown the promised browser-choice screen between May 2011 and July 2012 — the first fine for failing to honour binding commitments.",
     "src": "https://www.jonesday.com/en/insights/2013/03/antitrust-alert--european-commission-fines-microsoft-561-million-for-breach-of-commitments",
     "srcLabel": "Jones Day",
     "enforcer": "EC",
@@ -751,7 +751,7 @@
     "srcLabel": "NVIDIA 10-Q summary",
     "enforcer": "EC",
     "year": "2024",
-    "detail": "NVIDIA's advantage is not only its GPUs but CUDA, the software layer developers have written AI code in for over a decade, which runs only on NVIDIA chips — switching hardware means rewriting the software. Reports through late 2024 described informal Commission fact-finding on whether GPUs are bundled with NVIDIA's networking equipment and how scarce GPUs are allocated between customers. NVIDIA's own quarterly filing for the period to July 2026 discloses broad information requests on GPU sales and supply allocation. No formal proceeding, statement of objections or finding exists; claims in some reporting of a formal investigation are not corroborated, which is why this card is marked as none found."
+    "detail": "NVIDIA's advantage is not only its GPUs but CUDA, the software layer developers have written AI code in for over a decade, which runs only on NVIDIA chips — switching hardware means rewriting the software. Reports through late 2024 described informal Commission fact-finding on whether GPUs are bundled with NVIDIA's networking equipment and how scarce GPUs are allocated between customers. NVIDIA's own quarterly filing for the period to July 2026 discloses broad information requests on GPU sales and supply allocation. No formal proceeding, statement of objections or finding exists; claims in some reporting of a formal investigation are not corroborated."
   },
   {
     "co": "NVIDIA",
@@ -923,9 +923,9 @@
     "title": "Transparency / personalised ads — first big GDPR fine",
     "basis": "GDPR",
     "legal": "GDPR — transparency, information, consent",
-    "status": "Closed — upheld on appeal",
+    "status": "Closed — final",
     "stage": "Closed",
-    "outcome": "Upheld",
+    "outcome": "Final",
     "cls": "s-closed",
     "dates": "Decision 21 Jan 2019",
     "stake": "€50m fine",
@@ -986,9 +986,9 @@
     "title": "Advertising cookies without consent",
     "basis": "ePrivacy",
     "legal": "French Data Protection Act Art. 82 (ePrivacy)",
-    "status": "Closed — confirmed by Conseil d'État",
+    "status": "Closed — final",
     "stage": "Closed",
-    "outcome": "Upheld",
+    "outcome": "Final",
     "cls": "s-closed",
     "dates": "Decision Dec 2020",
     "stake": "€100m fine",
@@ -1020,7 +1020,7 @@
     "year": "2020",
     "fineYear": 2020,
     "country": "France",
-    "detail": "The Amazon case is the twin of the Google one decided the same month. Visiting amazon.fr placed dozens of advertising cookies on the visitor's device automatically, before any choice was made, and the information banner shown on arrival did not adequately describe what those cookies were for or tell the visitor they could refuse. Because the cookies were for advertising rather than for making the site function, French law required consent first. The CNIL fined Amazon €35m in December 2020; the smaller figure than Google's reflects the scale and turnover the authority attributed to the practice, not a different legal test."
+    "detail": "Visiting amazon.fr placed dozens of advertising cookies on the visitor's device automatically, before any choice was made, and the information banner shown on arrival did not adequately describe what those cookies were for or tell the visitor they could refuse. Because the cookies were for advertising rather than for making the site function, French law required consent first. The CNIL fined Amazon €35m in December 2020; the smaller figure than Google's reflects the scale and turnover the authority attributed to the practice, not a different legal test."
   },
   {
     "co": "Meta",
@@ -1244,14 +1244,14 @@
     "cls": "s-decided",
     "dates": "Decision 4 Jan 2023 (adopted 31 Dec 2022)",
     "stake": "€180m fine",
-    "desc": "The companion decision to the Facebook case: Instagram likewise had no valid legal basis for behavioural advertising.",
+    "desc": "Instagram had no valid legal basis for behavioural advertising, on the same reasoning as Facebook's January 2023 decision.",
     "src": "https://techcrunch.com/2023/01/04/facebook-instagram-gdpr-forced-consent-final-decisions/amp/",
     "srcLabel": "TechCrunch",
     "enforcer": "DPA",
     "year": "2023",
     "fineYear": 2023,
     "country": "Ireland",
-    "detail": "This is the Instagram half of the same January 2023 decision pair, on identical reasoning: Instagram's terms dressed behavioural advertising up as part of the contract with the user, the EDPB rejected that characterisation, and the DPC found Instagram, like Facebook, had no valid legal basis for processing users' data for behavioural advertising — the profiling of what a user watches, lingers on and likes in order to sell their attention to advertisers. The fine is €180m, lower than Facebook's €210m, reflecting the services' different scales. Both decisions are under appeal, and both are the legal backdrop to Meta's subsequent consent-or-pay redesign."
+    "detail": "In January 2023 the DPC decided the Facebook and Instagram behavioural-advertising cases on identical reasoning. Instagram's terms dressed behavioural advertising up as part of the contract with the user, the EDPB rejected that characterisation, and the DPC found Instagram, like Facebook, had no valid legal basis for processing users' data for behavioural advertising — the profiling of what a user watches, lingers on and likes in order to sell their attention to advertisers. The fine is €180m, lower than Facebook's €210m, reflecting the services' different scales. Both decisions are under appeal, and both are the legal backdrop to Meta's subsequent consent-or-pay redesign."
   },
   {
     "co": "Meta",
@@ -1272,7 +1272,7 @@
     "year": "2023",
     "fineYear": 2023,
     "country": "Ireland",
-    "detail": "The €5.5m WhatsApp decision of January 2023 is the smaller follow-up to the €225m transparency fine of 2021, on the neighbouring ground: not only what WhatsApp told users, but the legal basis it claimed for processing their data in order to provide and improve the service — again the contract basis, again found wanting after EDPB intervention, because processing for service improvement and security features as described was not shown to be strictly necessary for the messaging contract itself. It is a modest fine because it covers a narrower slice of processing than the 2021 case, not because the finding is minor."
+    "detail": "In January 2023 the DPC fined WhatsApp €5.5m on a ground neighbouring its €225m transparency fine of 2021: not only what WhatsApp told users, but the legal basis it claimed for processing their data in order to provide and improve the service — again the contract basis, again found wanting after EDPB intervention, because processing for service improvement and security features as described was not shown to be strictly necessary for the messaging contract itself. It is a modest fine because it covers a narrower slice of processing than the 2021 case, not because the finding is minor."
   },
   {
     "co": "Meta",
@@ -1519,7 +1519,7 @@
     "enforcer": "DPA",
     "year": "2026",
     "country": "Spain",
-    "detail": "Amazon Flex delivers parcels through self-employed drivers. Spain's AEPD fined Amazon €2m for requiring would-be drivers to provide a certificate showing they had no criminal record, treating that requirement as processing of criminal-conviction data, which Article 10 of the GDPR reserves to official authority or specific legal authorisation. Spain's Audiencia Nacional annulled the fine in July 2026 on a point of definition: a certificate attesting that a person has no convictions is not itself data about a conviction, so Article 10 was never engaged. The case is included because it is a GDPR fine that no longer stands, and the money view counts it at zero."
+    "detail": "Amazon Flex delivers parcels through self-employed drivers. Spain's AEPD fined Amazon €2m for requiring would-be drivers to provide a certificate showing they had no criminal record, treating that requirement as processing of criminal-conviction data, which Article 10 of the GDPR reserves to official authority or specific legal authorisation. Spain's Audiencia Nacional annulled the fine in July 2026 on a point of definition: a certificate attesting that a person has no convictions is not itself data about a conviction, so Article 10 was never engaged."
   },
   {
     "co": "Meta",
@@ -1539,7 +1539,7 @@
     "enforcer": "DPA",
     "year": "2025",
     "country": "Spain",
-    "detail": "This €479m is a court's damages award, not a regulator's fine. Eighty-seven Spanish publishers sued Meta in the Madrid Commercial Court arguing that for years Meta sold behavioural advertising built on user data processed without GDPR-compliant consent, giving it an unlawful competitive advantage over publishers who had to sell advertising the lawful way and lost revenue as advertisers moved spend to Meta. The court agreed at first instance in November 2025 and quantified the publishers' loss at €479m. The card records it as a court decision because it is routinely misreported as a data-protection fine; its appeal status was not recorded in the source."
+    "detail": "This €479m is a court's damages award, not a regulator's fine. Eighty-seven Spanish publishers sued Meta in the Madrid Commercial Court arguing that for years Meta sold behavioural advertising built on user data processed without GDPR-compliant consent, giving it an unlawful competitive advantage over publishers who had to sell advertising the lawful way and lost revenue as advertisers moved spend to Meta. The court agreed at first instance in November 2025 and quantified the publishers' loss at €479m. Its appeal status was not recorded in the source."
   },
   {
     "co": "Apple",
@@ -1553,13 +1553,13 @@
     "cls": "s-live",
     "dates": "Filed 18 Jan 2019",
     "stake": "Referred to Ireland (DPC) as lead; no decision found",
-    "desc": "Pending 4+ years per noyb tracker.",
+    "desc": "Access-rights complaint filed in 2019 and referred to Ireland's DPC; still pending.",
     "src": "https://noyb.eu/index%2ephp/en/project/cases?page=%2C3&controller=&order=noyb_case_controller&sort=asc",
     "srcLabel": "noyb case tracker",
     "enforcer": "DPA",
     "year": "2019",
     "country": "Austria",
-    "detail": "This file has been waiting since 18 January 2019. It is one of noyb's original data-subject-rights complaints against the streaming and platform companies — that Apple did not properly honour rights of access and related requests concerning the data it holds on users. Because Apple's EU establishment is in Ireland, the Austrian authority referred the complaint to the Irish DPC as lead supervisor under the one-stop-shop, and no decision had been found when the tracker was last checked — a seven-year pendency that is itself the most notable fact about the case, and a standard exhibit in criticism of cross-border GDPR enforcement."
+    "detail": "noyb filed this complaint on 18 January 2019, one of its original data-subject-rights complaints against the streaming and platform companies: Apple did not properly honour rights of access and related requests concerning the data it holds on users. Because Apple's EU establishment is in Ireland, the Austrian authority referred the complaint to the Irish DPC as lead supervisor under the one-stop-shop. No decision has been issued. A pendency of more than seven years makes the complaint a standard exhibit in criticism of cross-border GDPR enforcement."
   },
   {
     "co": "Microsoft",
@@ -1574,13 +1574,13 @@
     "cls": "s-live",
     "dates": "Filed 5 May 2026",
     "stake": "Pending 6–12 months per noyb tracker",
-    "desc": "LinkedIn Ireland complaint via Austrian DSB.",
+    "desc": "Profile-viewer data sold to premium members but withheld from Article 15 access requests.",
     "src": "https://noyb.eu/index%2ephp/en/project/cases?page=%2C3&controller=&order=noyb_case_controller&sort=asc",
     "srcLabel": "noyb case tracker",
     "enforcer": "DPA",
     "year": "2026",
     "country": "Austria",
-    "detail": "A data-subject-rights complaint about LinkedIn Ireland, filed through the Austrian DSB on 5 May 2026 and tracked by noyb as case C104. Like the Apple complaint above it travels the one-stop-shop road to Ireland, since LinkedIn's European establishment is there. The noyb tracker estimates a pendency of six to twelve months and no decision had been issued. The card is deliberately thin: at this stage there is a complaint, a controller and a right in issue, and inventing more detail than the source contains would misrepresent a case that has not yet been examined."
+    "detail": "noyb filed this data-subject-rights complaint against LinkedIn Ireland Unlimited Company through Austria's DSB on 5 May 2026 (noyb case C104). LinkedIn lets paying premium members see who visited their profile, but does not provide that information in response to a GDPR Article 15 access request, arguing that disclosure would violate other data subjects' rights. noyb contends that either profile-viewer information is not provided at all, or it must also be included in the access-request response. No decision has been issued; noyb lists the complaint as pending, in its six-to-twelve-month bracket."
   },
   {
     "co": "Amazon",

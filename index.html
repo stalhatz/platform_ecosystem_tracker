@@ -91,11 +91,13 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
 
 <!-- Cases filter panel: moved into #controlsSlot in the Cases view by
      assets/app.js. A labelled grid — Search | Company | Basis, then
-     Year | Enforcer | Tag, then the active-filter chips, then one
-     footer line with the result count and (only while a filter is
-     active) Reset filters. Year and Enforcer are the same variables
-     the Overview charts set, shown here so a chart click lands on
-     controls the reader can see and change. -->
+     Year | Enforcer | Status, then Tag across the full width, then
+     the active-filter chips, then one footer line with the result
+     count and (only while a filter is active) Reset filters. Year
+     and Enforcer are the same variables the Overview charts set,
+     shown here so a chart click lands on controls the reader can
+     see and change. Status and Tag are add-multiple controls: each
+     choice becomes a chip below and narrows the cases further. -->
 <div class="controls"><div class="controls-inner">
   <div class="filter-field filter-search">
     <label for="q">Search</label>
@@ -116,6 +118,10 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
   <div class="filter-field filter-enforcer">
     <label for="enforcer">Enforcer</label>
     <select id="enforcer"><option value="">All enforcers</option></select>
+  </div>
+  <div class="filter-field filter-status">
+    <label for="statusSelect">Status</label>
+    <select id="statusSelect"><option value="">Add a status filter&hellip;</option></select>
   </div>
   <div class="filter-field filter-tag">
     <label for="tagSelect">Tag</label>
@@ -314,13 +320,13 @@ h1 em svg{transform:translate(-5px,-3px) rotate(2deg)}
       <thead><tr><th scope="col" style="text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:6px 12px 6px 0">Value</th><th scope="col" style="text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:6px 0">Meaning</th></tr></thead>
       <tbody>
         <tr><td class="about-pill-cell" data-outcome-pill style="white-space:nowrap;vertical-align:top;padding:8px 12px 8px 0;border-top:1px solid var(--line)"></td><td style="color:var(--muted);vertical-align:top;padding:8px 0;border-top:1px solid var(--line)">The decision is being challenged</td></tr>
-        <tr><td class="about-pill-cell" data-outcome-pill style="white-space:nowrap;vertical-align:top;padding:8px 12px 8px 0;border-top:1px solid var(--line)"></td><td style="color:var(--muted);vertical-align:top;padding:8px 0;border-top:1px solid var(--line)">Challenged, and the decision stands</td></tr>
         <tr><td class="about-pill-cell" data-outcome-pill style="white-space:nowrap;vertical-align:top;padding:8px 12px 8px 0;border-top:1px solid var(--line)"></td><td style="color:var(--muted);vertical-align:top;padding:8px 0;border-top:1px solid var(--line)">The decision or fine was struck down</td></tr>
-        <tr><td class="about-pill-cell" data-outcome-pill style="white-space:nowrap;vertical-align:top;padding:8px 12px 8px 0;border-top:1px solid var(--line)"></td><td style="color:var(--muted);vertical-align:top;padding:8px 0;border-top:1px solid var(--line)">No appeal, or appeals exhausted, decision stands</td></tr>
+        <tr><td class="about-pill-cell" data-outcome-pill style="white-space:nowrap;vertical-align:top;padding:8px 12px 8px 0;border-top:1px solid var(--line)"></td><td style="color:var(--muted);vertical-align:top;padding:8px 0;border-top:1px solid var(--line)">The decision stands &mdash; no longer open to appeal</td></tr>
       </tbody>
     </table>
     </div>
     </div>
+    <p style="color:var(--muted);margin:14px 0 0">Absences are recorded too: designated services that have received only requests for information, and gatekeepers with no formal investigation found, are listed as &ldquo;No proceeding&rdquo; so that the absence of a case is a checked fact rather than an oversight. A complaint by an outside body is not a proceeding, and is described as a complaint.</p>
   </div>
 
   <h3>What could not be verified</h3>

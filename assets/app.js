@@ -145,7 +145,7 @@ function enrichHTML(s){ return linkifyLawHTML(fmtDatesHTML(s)); }
    parsed the dates and authority strings on the fly. That guessing is now
    a one-off migration, already run: its output is baked below as data.
 
-   TAGS      — the 49 normalised tags. Tag labels are sentence case:
+   TAGS      — the 48 normalised tags. Tag labels are sentence case:
                first letter capitalised, later ordinary words lowercase
                ('Under appeal', 'Dark patterns'), preserving acronyms
                and established stylings (DMA, DSA, GDPR, AI, FRAND,
@@ -193,7 +193,6 @@ const TAGS=[
  {name:"Closed",kind:"status"},
  {name:"No proceeding",kind:"status"},
  {name:"Under appeal",kind:"status"},
- {name:"Upheld",kind:"status"},
  {name:"Annulled",kind:"status"},
  {name:"Final",kind:"status"},
  {name:"Advertising",kind:"topic"},
@@ -310,7 +309,7 @@ function card(c){
      while any inner link sits above that layer as its own tab stop. Case
      cards carry no inner link — their tag chips live in the modal — but
      they use the same pattern as the law and practice cards. */
-  return `<article class="card" style="--logo:url('logo-${logo}.png')" data-card-idx="${idx}" data-co="${c.co}" data-basis="${c.basis}" data-enforcer="${c.enforcer||''}" data-country="${country}" data-tags="${tags.join('|')}" data-years="${years.join(',')}" data-fineyear="${fineYear}" data-search="${search}">
+  return `<article class="card" style="--logo:url('logo-${logo}.png')" data-card-idx="${idx}" data-co="${c.co}" data-basis="${c.basis}" data-enforcer="${c.enforcer||''}" data-stage="${c.stage||''}" data-outcome="${c.outcome||''}" data-country="${country}" data-tags="${tags.join('|')}" data-years="${years.join(',')}" data-fineyear="${fineYear}" data-search="${search}">
     <div class="card-top"><div class="card-id"><span class="co-badge"><img src="assets/logo-${logo}.png" alt=""></span><div class="company">${c.co}</div></div>${statusPillsHTML(c)}</div>
     <h3><button type="button" class="card-open" data-details="${idx}" aria-label="Open the full story: ${c.co} — ${c.title}">${c.title}</button></h3>
     <p class="card-teaser">${c.desc}</p>
@@ -406,7 +405,7 @@ function openCardModal(idx,opts){
   showModalDOM();
   if(!opts.fromPop){ _pushState({view:currentView,modal:{type:'case',idx:idx}}); countDetailPage('/case/'+audienceSlug(c.co+' '+c.title),c.co+': '+c.title); }
 }
-const q=document.getElementById('q'), coSel=document.getElementById('company'), basisSel=document.getElementById('basis'), yearSel=document.getElementById('year'), enforcerSel=document.getElementById('enforcer'), tagSel=document.getElementById('tagSelect'), countEl=document.getElementById('count');
+const q=document.getElementById('q'), coSel=document.getElementById('company'), basisSel=document.getElementById('basis'), yearSel=document.getElementById('year'), enforcerSel=document.getElementById('enforcer'), statusSel=document.getElementById('statusSelect'), tagSel=document.getElementById('tagSelect'), countEl=document.getElementById('count');
 /* The basis filter order as shown in the dropdown. Kept as its own list:
    it matches neither the LAW_DETAILS order nor first appearance in CASES,
    and the dropdown order must not change. */
@@ -415,13 +414,22 @@ const BASIS_FILTER_ORDER=["DMA","DSA","Antitrust","Merger","GDPR","ePrivacy","Ot
    carry; the labels are the names the dropdown and chips show. */
 const ENFORCER_FILTER_OPTIONS=[["EC","Commission"],["DPA","Data Protection Authorities"]];
 /* Fill the filter dropdowns on load: index.html keeps only the
-   placeholder ("All …" / "Add a tag filter…") option in each select.
+   placeholder ("All …" / "Add a … filter…") option in each select.
    Company options are the distinct co values in CASES, in
    first-appearance order (Google, Apple, Meta, Amazon, Microsoft,
    NVIDIA); basis options come from BASIS_FILTER_ORDER; year options
-   are the distinct decision years in CASES, newest first; tag
-   options are ordered once, by their unfiltered count, and keep
-   that order while their counts cross-filter, so the list does not
+   are the distinct decision years in CASES, newest first. Status
+   options keep their fixed definition order — the stages from
+   STATUS_TAG, then the outcomes from the status vocabulary in
+   TAGS — grouped under Stage / Outcome headings. Tag options are
+   only the topic and practice tags: company, basis and status
+   tags already have their own controls above, so offering them
+   here too would duplicate three dimensions in a fourth list.
+   (The full tag vocabulary still shows in case modals and still
+   feeds search; a modal tag button routes to whichever control
+   owns that tag — see toggleFilterForTag.) Tag options are
+   ordered once, by their unfiltered count, and keep that order
+   while their counts cross-filter, so the list does not
    reshuffle under the reader. Each option's bare label is kept in
    dataset.label: the visible text gains a cross-filtered count in
    updateFilterOptionCounts(), recomputed on every apply() and never
@@ -444,12 +452,23 @@ function fillFilterDropdowns(){
   CASES.forEach(c=>{ if(c.year&&!years.includes(String(c.year))) years.push(String(c.year)); });
   years.sort((a,b)=>Number(b)-Number(a)).forEach(year=>addFilterOption(yearSel,year,year));
   ENFORCER_FILTER_OPTIONS.forEach(pair=>addFilterOption(enforcerSel,pair[0],pair[1]));
+  const stageGroup=document.createElement('optgroup'); stageGroup.label='Stage'; statusSel.appendChild(stageGroup);
+  Object.keys(STATUS_TAG).forEach(name=>addFilterOption(stageGroup,name,name));
+  const outcomeGroup=document.createElement('optgroup'); outcomeGroup.label='Outcome'; statusSel.appendChild(outcomeGroup);
+  TAGS.filter(t=>t.kind==='status'&&!(t.name in STATUS_TAG)).forEach(t=>addFilterOption(outcomeGroup,t.name,t.name));
   const tagCounts={};
   document.querySelectorAll('.card').forEach(el=>{ (el.dataset.tags||"").split('|').filter(Boolean).forEach(t=>{tagCounts[t]=(tagCounts[t]||0)+1;}); });
-  Object.keys(tagCounts).sort((a,b)=>tagCounts[b]-tagCounts[a]||a.localeCompare(b))
+  TAGS.filter(t=>t.kind==='topic'||t.kind==='practice').map(t=>t.name)
+    .sort((a,b)=>(tagCounts[b]||0)-(tagCounts[a]||0)||a.localeCompare(b))
     .forEach(t=>addFilterOption(tagSel,t,t));
 }
 const selectedTags=new Set();
+/* Status is add-multiple like Tag: each chosen stage or outcome
+   narrows further (AND), so Decided + Under appeal means decided
+   cases whose outcome is under appeal. Matching reads the case's
+   stage / outcome columns (mirrored onto the card as data-stage /
+   data-outcome), never its tags. */
+const selectedStatuses=new Set();
 /* Year and enforcer are single variables shared by the Overview
    charts (year bars, legend toggle buttons) and the Cases dropdowns:
    whichever control sets them, the other shows the same state, and
@@ -484,9 +503,12 @@ function syncYearEnforcerDropdowns(){
    same other-filters total. A zero-count option is disabled, not
    hidden, so the shape of the data stays visible; the currently
    selected value and the "All …" escape hatch are always enabled,
-   so no combination can trap the reader. Tag counts include the
-   already-selected tags, i.e. they count the cases adding that tag
-   would leave; a selected tag's option is hidden, as before.
+   so no combination can trap the reader. Tag and Status counts
+   include the already-selected tags / statuses, i.e. they count
+   the cases adding that tag or status would leave; a selected
+   option is hidden, as before. Every other control's counts
+   include the active statuses, because 'status' is one of the
+   ok dimensions each count is taken against.
    cardFlags is apply()'s per-card record of which filter dimensions
    each card passes. */
 function updateFilterOptionCounts(cardFlags){
@@ -525,9 +547,22 @@ function updateFilterOptionCounts(cardFlags){
     o.hidden=selectedTags.has(o.value);
     o.disabled=o.hidden||n===0;
   });
+  const statusCounts={};
+  cardFlags.forEach(f=>{
+    if(!Object.keys(f.ok).every(k=>f.ok[k])) return;
+    [f.el.dataset.stage,f.el.dataset.outcome].forEach(v=>{ if(v) statusCounts[v]=(statusCounts[v]||0)+1; });
+  });
+  Array.from(statusSel.options).forEach(o=>{
+    if(!o.value) return; /* the "Add a status filter…" placeholder */
+    const n=statusCounts[o.value]||0;
+    o.textContent=o.dataset.label+' ('+n+')';
+    o.hidden=selectedStatuses.has(o.value);
+    o.disabled=o.hidden||n===0;
+  });
 }
 function renderActiveFilters(){
   const parts=[];
+  selectedStatuses.forEach(t=>{ parts.push({kind:'status',val:t,label:'Status: '+t}); });
   selectedTags.forEach(t=>{ parts.push({kind:'tag',val:t,label:'Tag: '+t}); });
   if(selectedYear) parts.push({kind:'year',val:String(selectedYear),label:'Year: '+selectedYear});
   if(selectedEnforcer) parts.push({kind:'enforcer',val:selectedEnforcer,label:'Enforcer: '+(selectedEnforcer==='EC'?'Commission':'Data Protection Authorities')});
@@ -545,8 +580,23 @@ function renderActiveFilters(){
   if(!parts.length){ box.innerHTML='<span class="no-filters">'+(q.value.trim()?'None besides search':'None')+'</span>'; return; }
   box.innerHTML=parts.map(p=>'<span class="filter-chip">'+p.label+'<button type="button" data-clear-kind="'+p.kind+'" data-clear-val="'+p.val+'" aria-label="Remove filter '+p.label+'">×</button></span>').join('');
 }
+/* A modal tag button is active while its owning control holds that
+   value: company tags mirror the Company dropdown, basis tags the
+   Basis dropdown, status tags the Status set, and topic / practice
+   tags the Tag set. */
+function tagKind(name){
+  const row=TAGS.find(t=>t.name===name);
+  return row?row.kind:'';
+}
 function syncTagButtons(){
-  document.querySelectorAll('.tagbtn').forEach(b=>{ b.classList.toggle('active',selectedTags.has(b.dataset.tag)); });
+  document.querySelectorAll('.tagbtn').forEach(b=>{
+    const t=b.dataset.tag, kind=tagKind(t);
+    const active=kind==='company'?coSel.value===t
+      :(kind==='basis'||kind==='basis / topic')?basisSel.value===t
+      :kind==='status'?selectedStatuses.has(t)
+      :selectedTags.has(t);
+    b.classList.toggle('active',active);
+  });
 }
 /* The Overview selection bar under the charts: it appears while a
    Ctrl+Click / long-press chart selection is active, names what is selected, and
@@ -600,6 +650,7 @@ function apply(){
       company:!co||el.dataset.co===co,
       basis:!basis||el.dataset.basis===basis,
       tags:selectedTags.size===0||Array.from(selectedTags).every(t=>cardTags.includes(t)),
+      status:selectedStatuses.size===0||Array.from(selectedStatuses).every(t=>el.dataset.stage===t||el.dataset.outcome===t),
       year:!selectedYear||cardYears.includes(String(selectedYear)),
       enforcer:!selectedEnforcer||el.dataset.enforcer===selectedEnforcer,
       country:!coverageCountry||el.dataset.country===coverageCountry
@@ -623,12 +674,21 @@ function apply(){
   renderActiveFilters(); syncTagButtons(); updateChartSelectionBar(); syncLegendButtons(); syncCountryButtons();
   if(window.__refreshChartSelection) window.__refreshChartSelection();
 }
-function toggleTag(t){
-  if(selectedTags.has(t)) selectedTags.delete(t); else selectedTags.add(t);
+/* Modal tag buttons route to the control that owns the tag, so the
+   chip always names that control: a company tag toggles the Company
+   dropdown, a basis tag the Basis dropdown, a status tag the Status
+   set, and a topic / practice tag the Tag set. Toggling the value
+   a single-select control already holds clears it. */
+function toggleFilterForTag(t){
+  const kind=tagKind(t);
+  if(kind==='company') coSel.value=(coSel.value===t?'':t);
+  else if(kind==='basis'||kind==='basis / topic') basisSel.value=(basisSel.value===t?'':t);
+  else if(kind==='status'){ if(selectedStatuses.has(t)) selectedStatuses.delete(t); else selectedStatuses.add(t); }
+  else { if(selectedTags.has(t)) selectedTags.delete(t); else selectedTags.add(t); }
   apply();
 }
 function clearAll(){
-  q.value=''; coSel.value=''; basisSel.value=''; selectedTags.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null;
+  q.value=''; coSel.value=''; basisSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null;
   apply();
 }
 /* Reset and the empty-state clear both hide the button that was just
@@ -677,13 +737,14 @@ document.addEventListener('click',e=>{
   const cardEl=e.target.closest('.card[data-card-idx]');
   if(cardEl && !e.target.closest('a,button')){ openCardModal(Number(cardEl.dataset.cardIdx)); return; }
   const tb=e.target.closest('.tagbtn');
-  if(tb && tb.dataset.tag){ const inModal=!!tb.closest('#modalOverlay'); toggleTag(tb.dataset.tag); if(inModal){ hideModalDOM(); showView('cases',{replace:true}); } return; }
+  if(tb && tb.dataset.tag){ const inModal=!!tb.closest('#modalOverlay'); toggleFilterForTag(tb.dataset.tag); if(inModal){ hideModalDOM(); showView('cases',{replace:true}); } return; }
   /* Law "Show N cases" buttons: reset every other filter first — search,
-     company, tags, country and the year / enforcer selections —
+     company, tags, statuses, country and the year / enforcer
+     selections —
      so Cases shows exactly the N cases on that basis, as the company
      buttons below do. */
   const lf=e.target.closest('.law-filter');
-  if(lf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; selectedTags.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; basisSel.value=lf.dataset.lawBasis; apply(); showView('cases',{replace:wasModal}); return; }
+  if(lf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; basisSel.value=lf.dataset.lawBasis; apply(); showView('cases',{replace:wasModal}); return; }
   /* Practice "Show N cases" buttons (on the practice card and in its
      modal) use the same filter-and-switch scheme as the law buttons,
      likewise resetting every other filter so Cases shows exactly the
@@ -693,20 +754,22 @@ document.addEventListener('click',e=>{
      modal's history entry, exactly as a tag button inside a case modal
      does, so Back returns to the Practices view. */
   const pf=e.target.closest('.practice-filter');
-  if(pf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; basisSel.value=''; selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedTags.clear(); selectedTags.add(pf.dataset.practiceTag); apply(); showView('cases',{replace:wasModal}); return; }
+  if(pf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; basisSel.value=''; selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedTags.clear(); selectedStatuses.clear(); selectedTags.add(pf.dataset.practiceTag); apply(); showView('cases',{replace:wasModal}); return; }
   /* Company "Show N cases" buttons on the Entities cards: the same
      filter-and-switch scheme, with every other filter reset first —
-     search, tags, legal basis, country and the year / enforcer
+     search, tags, statuses, legal basis, country and the year /
+     enforcer
      selections — so Cases shows exactly that company's cases. The
      company itself goes into the existing company filter control, so
      the state stays visible and removable through the normal chips
      and dropdown. Set, never toggled. */
   const cof=e.target.closest('.company-filter');
-  if(cof){ e.stopPropagation(); q.value=''; basisSel.value=''; selectedTags.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; coSel.value=cof.dataset.companyFilter; apply(); showView('cases'); return; }
+  if(cof){ e.stopPropagation(); q.value=''; basisSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; coSel.value=cof.dataset.companyFilter; apply(); showView('cases'); return; }
   const cb=e.target.closest('[data-clear-kind]');
   if(cb){
     const k=cb.dataset.clearKind;
     if(k==='tag') selectedTags.delete(cb.dataset.clearVal);
+    if(k==='status') selectedStatuses.delete(cb.dataset.clearVal);
     if(k==='year'){ selectedYear=null; }
     if(k==='enforcer'){ selectedEnforcer=null; }
     if(k==='country') coverageCountry=null;
@@ -1129,8 +1192,11 @@ function scrollToCards(){
 }
 /* Move the (non-sticky) filter bar into the Cases page */
 (function(){ const slot=document.getElementById('controlsSlot'); const ctl=document.querySelector('.controls'); if(slot&&ctl) slot.appendChild(ctl); })();
-/* Tag combobox */
-tagSel.addEventListener('change',function(){ if(this.value){ toggleTag(this.value); } this.value=''; });
+/* Status and Tag comboboxes: choosing an option adds it to the
+   set (its chip appears below, its option hides) and the select
+   returns to its placeholder, ready for the next addition. */
+statusSel.addEventListener('change',function(){ if(this.value){ selectedStatuses.add(this.value); apply(); } this.value=''; });
+tagSel.addEventListener('change',function(){ if(this.value){ selectedTags.add(this.value); apply(); } this.value=''; });
 /* Modal wiring */
 document.getElementById('modalClose').addEventListener('click',closeCardModal);
 document.getElementById('modalOverlay').addEventListener('click',function(e){ if(e.target===this) closeCardModal(); });
