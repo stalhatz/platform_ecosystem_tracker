@@ -1400,7 +1400,7 @@ function renderPractices(){
   (PRACTICE_DETAILS||[]).slice().sort(function(a,b){ return (a.ord||99)-(b.ord||99); }).forEach(function(d){
     const art=document.createElement('article');
     art.className='practice-card'; art.setAttribute('data-practice',d.key);
-    art.innerHTML='<div class="practice-card-body"><h3><button type="button" class="card-open" data-practice-open="'+d.key+'" aria-label="Open the practice: '+d.name.replace(/"/g,'&quot;')+'">'+fmtDatesHTML(d.cardTitle||d.name)+'</button></h3><p class="practice-teaser">'+fmtDatesHTML(d.teaser)+'</p><p class="practice-meta">'+fmtDatesHTML(d.cardMeta)+'</p><div class="practice-card-foot"><span class="read-more">How it works &rarr;</span>'+practiceFilterButtonHTML(d)+'</div></div>';
+    art.innerHTML='<div class="practice-card-body"><h3><button type="button" class="card-open" data-practice-open="'+d.key+'" aria-label="Open the practice: '+d.name.replace(/"/g,'&quot;')+'">'+fmtDatesHTML(d.cardTitle||d.name)+'</button></h3><p class="practice-teaser">'+fmtDatesHTML(d.teaser)+'</p><div class="practice-card-foot"><span class="read-more">How it works &rarr;</span>'+practiceFilterButtonHTML(d)+'</div></div>';
     grid.appendChild(art);
   });
 }

@@ -1,6 +1,5 @@
 [
   {
-    "cardMeta": "Exclusionary · DMA Art. 6(5)",
     "cardTitle": "Self-preferencing",
     "facts": {
       "article102": "Article 102 TFEU — a standalone framework in the Commission’s 2026 Guidelines, based on differential treatment and influence over user behaviour; indispensability is not required, but there is no blanket equal-treatment duty.",
@@ -36,7 +35,6 @@
     "teaser": "The platform gives its own service prominence that rivals cannot earn on the merits."
   },
   {
-    "cardMeta": "Exclusionary · DMA Arts. 5(7), 5(8)",
     "cardTitle": "Tying / bundling",
     "facts": {
       "article102": "Article 102 TFEU, especially paragraph (d); the 2026 Guidelines look for separate products, dominance in the tying market, coercion and a capability of exclusionary effects.",
@@ -72,7 +70,6 @@
     "teaser": "Access to the product customers want is conditioned on taking another product with it."
   },
   {
-    "cardMeta": "Exclusionary · DMA Arts. 6(3), 6(6)",
     "cardTitle": "Exclusive dealing / default placement",
     "facts": {
       "article102": "Article 102 TFEU — the 2026 Guidelines retain a rebuttable presumption of harm once exclusivity is established.",
@@ -108,7 +105,6 @@
     "teaser": "Contracts or payments reserve distribution and default slots for the dominant firm."
   },
   {
-    "cardMeta": "Exclusionary / exploitative · DMA Art. 5(4)",
     "cardTitle": "Anti-steering",
     "facts": {
       "article102": "Article 102 TFEU — no standalone framework in the 2026 Guidelines; pleaded as unfair trading conditions or as exclusionary foreclosure.",
@@ -144,7 +140,6 @@
     "teaser": "Businesses are barred from telling their customers about cheaper routes outside the platform."
   },
   {
-    "cardMeta": "Exclusionary · DMA Art. 5(3)",
     "cardTitle": "Parity / price-control clauses",
     "facts": {
       "article102": "Article 102 TFEU is possible, but most parity enforcement uses Article 101 TFEU and vertical-restraints law; the 2026 Guidelines contain no parity framework.",
@@ -180,7 +175,6 @@
     "teaser": "Sellers cannot offer a lower price elsewhere, or the platform polices the prices they set."
   },
   {
-    "cardMeta": "Exclusionary · DMA Arts. 6(7), 7",
     "cardTitle": "Refusal of interoperability / access restrictions",
     "facts": {
       "article102": "Article 102 TFEU — the 2026 Guidelines distinguish refusal to supply an input developed for the firm’s own use, under strict <em>Bronner</em> indispensability, from access restrictions on inputs not developed solely for own use, assessed through their effects.",
@@ -216,7 +210,6 @@
     "teaser": "Rivals are denied the interfaces, data or access they need to compete downstream."
   },
   {
-    "cardMeta": "Exclusionary / exploitative · DMA Art. 6(2)",
     "cardTitle": "Using business users’ data (forced free-riding)",
     "facts": {
       "article102": "Article 102 TFEU — no standalone framework in the 2026 Guidelines; pleaded as unfair trading conditions, leveraging or conduct adjacent to self-preferencing.",
@@ -252,7 +245,6 @@
     "teaser": "The intermediary uses sellers’, advertisers’ or publishers’ data to compete against them."
   },
   {
-    "cardMeta": "Merger scrutiny · DMA Art. 14",
     "cardTitle": "Acquisitions of nascent rivals",
     "facts": {
       "article102": "Not ordinary Article 102 TFEU conduct and not covered by the 2026 Guidelines; merger control is the main route, with ex-post Article 102 review possible in principle under <em>Towercast</em>.",
@@ -288,7 +280,6 @@
     "teaser": "An incumbent buys a potential competitor before its competitive constraint becomes visible."
   },
   {
-    "cardMeta": "Exclusionary · DMA Arts. 6(3), 6(4), 6(6)",
     "cardTitle": "Restrictions on switching / multi-homing / alternative distribution",
     "facts": {
       "article102": "Article 102 TFEU — assessed through exclusive dealing, access restrictions or self-preferencing rather than a standalone switching framework.",
@@ -324,7 +315,6 @@
     "teaser": "Leaving, using rivals in parallel, or distributing elsewhere is made costly or impractical."
   },
   {
-    "cardMeta": "Exploitative · DMA Art. 6(12)",
     "cardTitle": "Unfair trading terms / FRAND access terms",
     "facts": {
       "article102": "Article 102 TFEU, paragraph (a); exploitative abuse is outside the Commission’s 2026 exclusionary-conduct Guidelines.",
@@ -360,7 +350,6 @@
     "teaser": "Non-negotiable terms exploit dependence, or access is not fair, reasonable and non-discriminatory."
   },
   {
-    "cardMeta": "Exploitative · DMA Art. 5(2)",
     "cardTitle": "Consent-or-pay",
     "facts": {
       "article102": "Article 102 TFEU through unfair trading terms, following the German Facebook model; not covered by the 2026 exclusionary-conduct Guidelines.",
@@ -396,7 +385,6 @@
     "teaser": "Consent to tracking, or pay: no equivalent free option with less personal data."
   },
   {
-    "cardMeta": "Consumer / consent · DSA Art. 25 · DMA Art. 13(6)",
     "cardTitle": "Dark patterns",
     "facts": {
       "article102": "No standalone dark-patterns abuse under Article 102 TFEU was identified; the design may be evidence or a mechanism within steering, switching and consent cases.",
