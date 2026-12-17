@@ -299,7 +299,9 @@ function card(c){
   const idx=CARD_REGISTRY.length; CARD_REGISTRY.push(c);
   const tags=tagsFor(c), years=yearsFor(c);
   const country=countryFor(c);
-  const search=(c.co+' '+(c.sub||'')+' '+(c.dpa||'')+' '+c.title+' '+c.legal+' '+c.desc+' '+c.stake+' '+tags.join(' ')).toLowerCase();
+  const actors=actorsForCase(c);
+  const actorNames=actors.map(function(a){ const d=CIVIL_DETAILS[a.actor]; return (d?d.name:a.actor)+' '+a.role; }).join(' ');
+  const search=(c.co+' '+(c.sub||'')+' '+(c.dpa||'')+' '+c.title+' '+c.legal+' '+c.desc+' '+c.stake+' '+tags.join(' ')+' '+actorNames).toLowerCase();
   const firstYear=years.length?years[0]:'';
   const logo=CO_LOGO[c.co]||'google';
   const fineYear = c.fineYear || '';
@@ -309,7 +311,7 @@ function card(c){
      while any inner link sits above that layer as its own tab stop. Case
      cards carry no inner link — their tag chips live in the modal — but
      they use the same pattern as the law and practice cards. */
-  return `<article class="card" style="--logo:url('logo-${logo}.png')" data-card-idx="${idx}" data-co="${c.co}" data-basis="${c.basis}" data-enforcer="${c.enforcer||''}" data-stage="${c.stage||''}" data-outcome="${c.outcome||''}" data-country="${country}" data-tags="${tags.join('|')}" data-years="${years.join(',')}" data-fineyear="${fineYear}" data-search="${search}">
+  return `<article class="card" style="--logo:url('logo-${logo}.png')" data-card-idx="${idx}" data-co="${c.co}" data-basis="${c.basis}" data-enforcer="${c.enforcer||''}" data-stage="${c.stage||''}" data-outcome="${c.outcome||''}" data-country="${country}" data-actors="${actors.map(a=>a.actor).join('|')}" data-tags="${tags.join('|')}" data-years="${years.join(',')}" data-fineyear="${fineYear}" data-search="${search}">
     <div class="card-top"><div class="card-id"><span class="co-badge"><img src="assets/logo-${logo}.png" alt=""></span><div class="company">${c.co}</div></div>${statusPillsHTML(c)}</div>
     <h3><button type="button" class="card-open" data-details="${idx}" aria-label="Open the full story: ${c.co} — ${c.title}">${c.title}</button></h3>
     <p class="card-teaser">${c.desc}</p>
@@ -357,7 +359,7 @@ function modalRefsHTML(notes,sources,checked){
    same entry. Switching views also pushes an entry, so Back steps back
    through views and then out of any modal in the right order. */
 let currentView='overview';
-let modalOpenState=null; /* {type:'case',idx} | {type:'law'|'practice'|'company'|'organ',key} | null */
+let modalOpenState=null; /* {type:'case',idx} | {type:'law'|'practice'|'company'|'organ'|'civil',key} | null */
 let suppressPop=false;
 function _pushState(state){ try{ history.pushState(state,''); }catch(e){} }
 function _replaceState(state){ try{ history.replaceState(state,''); }catch(e){} }
@@ -399,6 +401,7 @@ function openCardModal(idx,opts){
     (lawProse?'<p class="modal-prose">'+lawProse+'</p>':'')+
     '<dl class="facts-grid"><dt>Basis</dt><dd>'+lawRefBtn(c.basis,key)+'</dd><dt>Provision</dt><dd>'+lawRefBtn(c.legal,key)+'</dd>'+(c.dpa?'<dt>Authority</dt><dd>'+c.dpa+'</dd>':'')+'<dt>Status</dt><dd>'+c.status+'</dd><dt>Dates</dt><dd>'+fmtDatesHTML(c.dates)+'</dd><dt>At stake</dt><dd>'+fmtDatesHTML(c.stake)+'</dd></dl>'+
     casePracticesHTML(tags)+
+    caseActorsHTML(c)+
     '<div class="tags" style="margin:12px 0 0">'+tags.map(t=>'<button type="button" class="tagbtn" data-tag="'+t+'">'+t+'</button>').join('')+'</div>'+
     modalRefsHTML(['Case source: <a href="'+c.src+'" target="_blank" rel="noopener">'+c.srcLabel+'</a>'],null,null);
   modalOpenState={type:'case',idx:idx};
@@ -477,6 +480,12 @@ const selectedStatuses=new Set();
 let selectedYear=null;
 let selectedEnforcer=null; /* null | "EC" | "DPA" — null means all enforcers. */
 let coverageCountry=null;
+/* The civil-society filter: the key of the organisation whose cases are
+   shown, set by its card's / modal's "Show N cases" pill and named by
+   its chip. There is no dropdown for it — the Entities cards are its
+   control — so the chip is where the state stays visible and removable
+   on Cases, exactly as the DPA country filter works. */
+let selectedActor=null;
 /* Mirror selectedYear / selectedEnforcer into their dropdowns. A
    chart year with no case in that year would have no option, so one
    is inserted (in newest-first position) rather than letting the
@@ -567,6 +576,7 @@ function renderActiveFilters(){
   if(selectedYear) parts.push({kind:'year',val:String(selectedYear),label:'Year: '+selectedYear});
   if(selectedEnforcer) parts.push({kind:'enforcer',val:selectedEnforcer,label:'Enforcer: '+(selectedEnforcer==='EC'?'Commission':'Data Protection Authorities')});
   if(coverageCountry) parts.push({kind:'country',val:coverageCountry,label:'Country: '+coverageCountry});
+  if(selectedActor) parts.push({kind:'actor',val:selectedActor,label:'Civil society: '+((CIVIL_DETAILS[selectedActor]||{}).name||selectedActor)});
   if(coSel.value) parts.push({kind:'company',val:coSel.value,label:'Company: '+coSel.value});
   if(basisSel.value) parts.push({kind:'basis',val:basisSel.value,label:'Basis: '+basisSel.value});
   const box=document.getElementById('activeFilters');
@@ -653,7 +663,8 @@ function apply(){
       status:selectedStatuses.size===0||Array.from(selectedStatuses).every(t=>el.dataset.stage===t||el.dataset.outcome===t),
       year:!selectedYear||cardYears.includes(String(selectedYear)),
       enforcer:!selectedEnforcer||el.dataset.enforcer===selectedEnforcer,
-      country:!coverageCountry||el.dataset.country===coverageCountry
+      country:!coverageCountry||el.dataset.country===coverageCountry,
+      actor:!selectedActor||(el.dataset.actors||"").split('|').includes(selectedActor)
     };
     const show=Object.keys(ok).every(k=>ok[k]);
     el.classList.toggle('hidden',!show); if(show)n++;
@@ -688,7 +699,7 @@ function toggleFilterForTag(t){
   apply();
 }
 function clearAll(){
-  q.value=''; coSel.value=''; basisSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null;
+  q.value=''; coSel.value=''; basisSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedActor=null;
   apply();
 }
 /* Reset and the empty-state clear both hide the button that was just
@@ -725,9 +736,19 @@ function goToPractice(key){
   if(currentView!=='practices') showView('practices',{fromPop:true,noScroll:true,keepModal:true});
   if(typeof openPracticeModal==='function') openPracticeModal(key);
 }
+/* Follow a civil-society link from a case modal to that organisation:
+   switch to the Entities view without pushing an intermediate history
+   entry, then open the organisation modal on top of the case modal's
+   entry — the goToPractice scheme — so Back returns to the case. */
+function goToCivil(key){
+  if(currentView!=='companies') showView('companies',{fromPop:true,noScroll:true,keepModal:true});
+  if(typeof openCivilModal==='function') openCivilModal(key);
+}
 document.addEventListener('click',e=>{
   const pl=e.target.closest('[data-practice-link]');
   if(pl){ e.preventDefault(); goToPractice(pl.dataset.practiceLink); return; }
+  const al=e.target.closest('[data-civil-link]');
+  if(al){ e.preventDefault(); goToCivil(al.dataset.civilLink); return; }
   const cf=e.target.closest('[data-country-filter]');
   if(cf){ coverageCountry=cf.dataset.countryFilter; apply(); scrollToCards(); return; }
   const lr=e.target.closest('[data-law-link]');
@@ -744,7 +765,7 @@ document.addEventListener('click',e=>{
      so Cases shows exactly the N cases on that basis, as the company
      buttons below do. */
   const lf=e.target.closest('.law-filter');
-  if(lf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; basisSel.value=lf.dataset.lawBasis; apply(); showView('cases',{replace:wasModal}); return; }
+  if(lf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedActor=null; basisSel.value=lf.dataset.lawBasis; apply(); showView('cases',{replace:wasModal}); return; }
   /* Practice "Show N cases" buttons (on the practice card and in its
      modal) use the same filter-and-switch scheme as the law buttons,
      likewise resetting every other filter so Cases shows exactly the
@@ -754,7 +775,7 @@ document.addEventListener('click',e=>{
      modal's history entry, exactly as a tag button inside a case modal
      does, so Back returns to the Practices view. */
   const pf=e.target.closest('.practice-filter');
-  if(pf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; basisSel.value=''; selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedTags.clear(); selectedStatuses.clear(); selectedTags.add(pf.dataset.practiceTag); apply(); showView('cases',{replace:wasModal}); return; }
+  if(pf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; basisSel.value=''; selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedActor=null; selectedTags.clear(); selectedStatuses.clear(); selectedTags.add(pf.dataset.practiceTag); apply(); showView('cases',{replace:wasModal}); return; }
   /* Company "Show N cases" buttons on the Entities cards: the same
      filter-and-switch scheme, with every other filter reset first —
      search, tags, statuses, legal basis, country and the year /
@@ -764,7 +785,16 @@ document.addEventListener('click',e=>{
      the state stays visible and removable through the normal chips
      and dropdown. Set, never toggled. */
   const cof=e.target.closest('.company-filter');
-  if(cof){ e.stopPropagation(); q.value=''; basisSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; coSel.value=cof.dataset.companyFilter; apply(); showView('cases'); return; }
+  if(cof){ e.stopPropagation(); q.value=''; basisSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedActor=null; coSel.value=cof.dataset.companyFilter; apply(); showView('cases'); return; }
+  /* Civil-society "Show N cases" buttons (on the organisation card and
+     in its modal): the same filter-and-switch scheme, resetting every
+     other filter so Cases shows exactly the N proceedings the
+     organisation has a named role in. The organisation becomes the
+     selectedActor filter — set, never toggled — named by its chip;
+     from the modal the Cases view replaces the modal's history entry,
+     as the practice buttons do. */
+  const af=e.target.closest('.civil-filter');
+  if(af){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; basisSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedActor=af.dataset.civilFilter; apply(); showView('cases',{replace:wasModal}); return; }
   const cb=e.target.closest('[data-clear-kind]');
   if(cb){
     const k=cb.dataset.clearKind;
@@ -773,6 +803,7 @@ document.addEventListener('click',e=>{
     if(k==='year'){ selectedYear=null; }
     if(k==='enforcer'){ selectedEnforcer=null; }
     if(k==='country') coverageCountry=null;
+    if(k==='actor') selectedActor=null;
     if(k==='company') coSel.value='';
     if(k==='basis') basisSel.value='';
     apply();
@@ -1065,6 +1096,7 @@ window.addEventListener('popstate',function(e){
     else if(st.modal.type==='practice' && typeof openPracticeModal==='function') openPracticeModal(st.modal.key,{fromPop:true});
     else if(st.modal.type==='company' && typeof openCompanyModal==='function') openCompanyModal(st.modal.key,{fromPop:true});
     else if(st.modal.type==='organ' && typeof openOrganModal==='function') openOrganModal(st.modal.key,{fromPop:true});
+    else if(st.modal.type==='civil' && typeof openCivilModal==='function') openCivilModal(st.modal.key,{fromPop:true});
     return;
   }
   /* No modal in this entry: any open modal closes — this is Back closing a modal. */
@@ -1401,6 +1433,94 @@ function renderPractices(){
     const art=document.createElement('article');
     art.className='practice-card'; art.setAttribute('data-practice',d.key);
     art.innerHTML='<div class="practice-card-body"><h3><button type="button" class="card-open" data-practice-open="'+d.key+'" aria-label="Open the practice: '+d.name.replace(/"/g,'&quot;')+'">'+fmtDatesHTML(d.cardTitle||d.name)+'</button></h3><p class="practice-teaser">'+fmtDatesHTML(d.teaser)+'</p><div class="practice-card-foot"><span class="read-more">How it works &rarr;</span>'+practiceFilterButtonHTML(d)+'</div></div>';
+    grid.appendChild(art);
+  });
+}
+
+/* ==========================================================================
+   CIVIL SOCIETY — the consumer, digital-rights and human-rights
+   organisations with a named role in the tracked proceedings. Each
+   record in assets/data/civil_society.json carries its own card text,
+   modal prose, facts and sources, in the organs' grammar; which cases
+   each organisation was involved in, and in what role, lives only in
+   the case_actors relation table (assets/data/case_actors.json): one
+   row per case-organisation pair, keyed by the case's "Company|Title"
+   exactly as case_tags is, with the role the organisation played —
+   complainant, co-complainant, coordinated complaints, criminal
+   complainant, civil plaintiff or advocacy letter. The count on the
+   card, in the modal facts and on the "Show N cases" pill is derived
+   from that relation at render time, and showing the cases is the
+   established filter-and-switch scheme (the .civil-filter handler
+   above). The reverse link exists too: a case modal lists its
+   organisation(s) with their roles (caseActorsHTML) and opens the
+   organisation modal on top of its own history entry. Inclusion is
+   strict — a named role in a tracked proceeding, nothing merely
+   adjacent to the theme — so an advocacy letter that opened no
+   proceeding and civil suits that are not authority cases are shown
+   as what they are, in the role label itself.
+   ========================================================================== */
+let CIVIL_DETAILS;
+let CASE_ACTORS;
+function actorsForCase(c){
+  const key=c.co+'|'+c.title;
+  return (CASE_ACTORS||[]).filter(function(a){ return a.case===key; });
+}
+function civilCaseCount(key){
+  return (CASE_ACTORS||[]).filter(function(a){ return a.actor===key; }).length;
+}
+function caseActorsHTML(c){
+  const actors=actorsForCase(c);
+  if(!actors.length) return '';
+  return '<div class="modal-actors"><span class="modal-actors-label">Civil society</span><span class="actor-links">'
+    +actors.map(function(a){ const d=CIVIL_DETAILS[a.actor]; const name=d?d.name:a.actor;
+      return '<button type="button" class="actor-link inner-link" data-civil-link="'+a.actor+'" aria-label="Open the organisation profile: '+name.replace(/"/g,'&quot;')+' ('+a.role+')">'+name+' &middot; '+a.role+' <span aria-hidden="true">&rarr;</span></button>'; }).join('')
+    +'</span></div>';
+}
+function civilFilterButtonHTML(key,d){
+  const caseCount=civilCaseCount(key);
+  if(!caseCount) return '<span class="chip civil-no-cases">No cases</span>';
+  return '<button class="btn civil-filter inner-link" type="button" data-civil-filter="'+key+'" aria-label="Show the '+caseCount+' tracker cases involving '+d.name.replace(/"/g,'&quot;')+'">Show '+caseCount+' case'+(caseCount===1?'':'s')+' <span aria-hidden="true">&rarr;</span></button>';
+}
+function openCivilModal(key,opts){
+  opts=opts||{};
+  const d=CIVIL_DETAILS[key]; if(!d) return;
+  const facts=(d.facts||[]).concat([['Cases on this tracker',String(civilCaseCount(key))]]);
+  const fr=renderFactsWithRefs(facts);
+  var _modalEl=document.querySelector('.modal'); if(_modalEl) _modalEl.style.setProperty('--modal-logo',"url('logo-"+key+".png')");
+  setModalFlag(null);
+  document.getElementById('modalBody').innerHTML=
+    '<div class="company" style="display:flex;align-items:center;gap:10px"><span class="co-badge civil-badge"><img src="assets/logo-'+key+'.png" alt=""></span><span>'+fmtDatesHTML(d.kick)+'</span></div>'+
+    '<h3 id="modalTitle">'+fmtDatesHTML(d.title)+'</h3>'+
+    '<p class="modal-lead">'+enrichHTML(d.lead)+'</p>'+
+    d.prose.map(p=>'<p class="modal-prose">'+enrichHTML(p)+'</p>').join('')+
+    fr.html+
+    '<section class="practice-cases" aria-labelledby="civilCasesTitle"><h4 id="civilCasesTitle">Tracker cases</h4>'+civilFilterButtonHTML(key,d)+'</section>'+
+    modalRefsHTML(fr.notes,d.sources,'Profile checked 17 December 2026.');
+  modalOpenState={type:'civil',key:key};
+  showModalDOM();
+  if(_modalEl) _modalEl.scrollTop=0;
+  if(!opts.fromPop){ _pushState({view:currentView,modal:{type:'civil',key:key}}); countDetailPage('/entity/'+key,d.title); }
+}
+document.addEventListener('click',function(e){
+  /* The stretched title button covers the whole card, so its click is the
+     card click; the "Show N cases" inner link is a separate button above
+     it and never reaches this handler's opener. */
+  const ao=e.target.closest('[data-civil-open]');
+  if(ao){ openCivilModal(ao.dataset.civilOpen); return; }
+  const sn=e.target.closest('[data-civil]');
+  if(sn && !e.target.closest('a,button')) openCivilModal(sn.dataset.civil);
+});
+function renderCivilSociety(){
+  const grid=document.getElementById('civilSnapGrid'); if(!grid) return;
+  Object.keys(CIVIL_DETAILS).forEach(function(key){
+    const d=CIVIL_DETAILS[key]; if(!d||!d.snapshot) return;
+    const art=document.createElement('article');
+    art.className='snap snap-civil'; art.setAttribute('data-civil',key);
+    art.style.setProperty('--logo',"url('logo-"+key+".png')");
+    /* Same stretched title-link pattern as the company cards: the title
+       button opens the profile and its ::after covers the card, while
+       the "Show N cases" pill sits above it as its own tab stop. */
+    art.innerHTML='<span class="co-badge co-badge-lg"><img src="assets/logo-'+key+'.png" alt=""></span><div class="snap-body"><h3><button type="button" class="card-open" data-civil-open="'+key+'" aria-label="'+(d.ariaLabel||'').replace(/"/g,'&quot;')+'">'+d.name+'</button></h3><p>'+d.snapshot+'</p><div class="snap-foot civil-card-foot"><span class="read-more">Organisation profile &rarr;</span>'+civilFilterButtonHTML(key,d)+'</div></div>';
     grid.appendChild(art);
   });
 }
@@ -1973,7 +2093,7 @@ function renderUnverified(){
     container.appendChild(details);
   });
 }
-/* --- Data tables: the twelve record tables live in assets/data/, one
+/* --- Data tables: the fourteen record tables live in assets/data/, one
    JSON file per table, and are loaded here before anything renders.
    Each table is declared with let where its inline const definition
    used to be; the fetches run in parallel and the startup calls below
@@ -2000,7 +2120,9 @@ Promise.all([
   loadDataTable("assets/data/practices.json"),
   loadDataTable("assets/data/fines.json"),
   loadDataTable("assets/data/countries.json"),
-  loadDataTable("assets/data/unverified.json")
+  loadDataTable("assets/data/unverified.json"),
+  loadDataTable("assets/data/civil_society.json"),
+  loadDataTable("assets/data/case_actors.json")
 ]).then(function(tables){
   NEWS_ITEMS=tables[0];
   SITE_META=tables[1];
@@ -2014,6 +2136,8 @@ Promise.all([
   FINES=tables[9];
   COUNTRIES=tables[10];
   UNVERIFIED=tables[11];
+  CIVIL_DETAILS=tables[12];
+  CASE_ACTORS=tables[13];
   document.getElementById('commissionGrid').innerHTML = CASES.filter(c=>c.enforcer==='EC').map(c=>card(c)).join('');
   document.getElementById('dpaGrid').innerHTML = CASES.filter(c=>c.enforcer==='DPA').map(c=>card(c)).join('');
   fillFilterDropdowns();
@@ -2030,6 +2154,7 @@ Promise.all([
   renderPractices();
   renderCompanies();
   renderOrgans();
+  renderCivilSociety();
   renderCoverage();
   renderNews();
   renderAll();

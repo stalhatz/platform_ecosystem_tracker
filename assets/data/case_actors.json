@@ -1,0 +1,82 @@
+[
+  {
+    "case": "Meta|AI training on public posts + Meta AI",
+    "actor": "noyb",
+    "role": "complainant"
+  },
+  {
+    "case": "Google|Transparency / personalised ads — first big GDPR fine",
+    "actor": "noyb",
+    "role": "co-complainant"
+  },
+  {
+    "case": "Google|Transparency / personalised ads — first big GDPR fine",
+    "actor": "la-quadrature-du-net",
+    "role": "co-complainant"
+  },
+  {
+    "case": "Meta|Facebook — no valid legal basis for behavioural ads",
+    "actor": "noyb",
+    "role": "complainant"
+  },
+  {
+    "case": "Meta|Instagram — no valid legal basis for behavioural ads",
+    "actor": "noyb",
+    "role": "complainant"
+  },
+  {
+    "case": "Apple|Data-subject rights complaint (noyb C017)",
+    "actor": "noyb",
+    "role": "complainant"
+  },
+  {
+    "case": "Microsoft|Data-subject rights complaint (noyb C104)",
+    "actor": "noyb",
+    "role": "complainant"
+  },
+  {
+    "case": "Microsoft|LinkedIn — behavioural advertising",
+    "actor": "la-quadrature-du-net",
+    "role": "complainant"
+  },
+  {
+    "case": "Amazon|Behavioural advertising",
+    "actor": "la-quadrature-du-net",
+    "role": "complainant"
+  },
+  {
+    "case": "Microsoft|DMA — gatekeeper services",
+    "actor": "beuc",
+    "role": "complainant"
+  },
+  {
+    "case": "Google|Location data (Web & App Activity, Location History)",
+    "actor": "beuc",
+    "role": "coordinated complaints"
+  },
+  {
+    "case": "Apple|Siri recordings — criminal investigation",
+    "actor": "ldh",
+    "role": "criminal complainant"
+  },
+  {
+    "case": "Meta|Ray-Ban Meta smart glasses",
+    "actor": "vzbv",
+    "role": "civil plaintiff"
+  },
+  {
+    "case": "Meta|Ray-Ban Meta smart glasses",
+    "actor": "consumentenbond",
+    "role": "civil plaintiff"
+  },
+  {
+    "case": "Meta|Ray-Ban Meta smart glasses",
+    "actor": "offlimits",
+    "role": "civil plaintiff"
+  },
+  {
+    "case": "NVIDIA|Hugging Face acquisition",
+    "actor": "open-markets-institute",
+    "role": "advocacy letter"
+  }
+]

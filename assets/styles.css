@@ -817,7 +817,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    articles with links nested inside them. The card title is a real
    button (.card-open) whose ::after stretches over the whole card, so
    clicking anywhere else on the card still opens its modal; an inner
-   link (.inner-link — a practice or company card's "Show N cases", a
+   link (.inner-link — a practice, company or civil-society card's "Show N cases", a
    law card's basis button) sits above that layer (position relative,
    z-index 3) as its own tab stop, with no stop-propagation needed.
    The DPA country pills on Entities reuse .inner-link too: they are
@@ -846,7 +846,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    will activate. */
 .card-open{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
 .card-open::after{content:"";position:absolute;inset:0;z-index:2;cursor:pointer}
-.card .card-open::after,.law-card .card-open::after,.practice-card .card-open::after,.snap-company .card-open::after{border-radius:var(--card-radius)}
+.card .card-open::after,.law-card .card-open::after,.practice-card .card-open::after,.snap-company .card-open::after,.snap-civil .card-open::after{border-radius:var(--card-radius)}
 .card-open:focus-visible{outline:none}
 .card-open:focus-visible::after{outline:2px solid var(--eu);outline-offset:2px}
 .card>h3{position:static}
@@ -854,14 +854,14 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .law-card>.law-flag{z-index:-1}
 .law-card>.law-card-body{position:static}
 .practice-card{position:relative}
-.snap-company{isolation:isolate}
-.snap-company::before,.snap-company::after{z-index:-1}
-.snap-company>.snap-body{position:static}
+.snap-company,.snap-civil{isolation:isolate}
+.snap-company::before,.snap-company::after,.snap-civil::before,.snap-civil::after{z-index:-1}
+.snap-company>.snap-body,.snap-civil>.snap-body{position:static}
 .inner-link{position:relative;z-index:3;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid var(--link);border-radius:var(--pill-radius);background:color-mix(in srgb,var(--link) 8%,var(--surface));color:var(--link);font:inherit;font-size:13.5px;font-weight:700;line-height:1.3;cursor:pointer;text-decoration:none;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
 .inner-link:hover{background:var(--link);border-color:var(--link);color:var(--surface);transform:translateY(-2px);box-shadow:0 6px 14px color-mix(in srgb,var(--link) 35%,transparent)}
 .inner-link:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
-:is(.card,.law-card,.practice-card,.snap-company):has(.inner-link:hover){background:var(--card-bg);border-color:var(--card-border-color);border-top-color:var(--card-top-rule-color);box-shadow:var(--card-shadow);transform:none}
-:is(.card,.law-card,.practice-card,.snap-company):has(.inner-link:hover) .read-more{text-decoration:none}
+:is(.card,.law-card,.practice-card,.snap-company,.snap-civil):has(.inner-link:hover){background:var(--card-bg);border-color:var(--card-border-color);border-top-color:var(--card-top-rule-color);box-shadow:var(--card-shadow);transform:none}
+:is(.card,.law-card,.practice-card,.snap-company,.snap-civil):has(.inner-link:hover) .read-more{text-decoration:none}
 @media(prefers-reduced-motion:reduce){.inner-link{transition:none}.inner-link:hover{transform:none;box-shadow:none}}
 /* Modal tag chips are inner links too (they filter Cases): a visible
    border and a near-40px target so they read as tappable at rest, while
@@ -876,14 +876,15 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    surrounding-colour treatment; hover adds a faint blue wash behind the
    reference so the target is unmistakable without recolouring the text. */
 button.law-ref:hover{background:color-mix(in srgb,var(--link) 14%,transparent);border-radius:3px}
-/* Case modal -> Practices: the case's conduct practice(s) as blue pills
+/* Case modal -> Practices / Civil society: the case's conduct practice(s)
+   and civil-society organisation(s), with roles, as blue pills
    under the facts, above the tag chips. The label uses the facts-grid
    dt language; the pills are .inner-link, wrapping their text (practice
    names can be long) at the same --pill-radius as the single-line pills. */
-.modal-practices{margin:14px 0 0}
-.modal-practices-label{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px}
-.practice-links{display:flex;flex-wrap:wrap;gap:8px}
-.practice-link{white-space:normal;text-align:left;padding-top:8px;padding-bottom:8px;border-radius:var(--pill-radius)}
+.modal-practices,.modal-actors{margin:14px 0 0}
+.modal-practices-label,.modal-actors-label{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px}
+.practice-links,.actor-links{display:flex;flex-wrap:wrap;gap:8px}
+.practice-link,.actor-link{white-space:normal;text-align:left;padding-top:8px;padding-bottom:8px;border-radius:var(--pill-radius)}
 /* modal prose */
 .modal .modal-lead{font-size:16px;color:var(--ink);line-height:1.65}
 .modal .modal-prose{font-size:14.5px;color:var(--muted);line-height:1.7}
@@ -1018,7 +1019,7 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    resting paper there too — the :has rule outranks the plain
    hover rule on specificity. */
 .card:hover::after,.snap:hover::after{background:linear-gradient(90deg,color-mix(in srgb,var(--card-hover-bg) 78%,transparent) 0,color-mix(in srgb,var(--card-hover-bg) 92%,transparent) 150px,var(--card-hover-bg) 300px)}
-:is(.card,.snap-company):has(.inner-link:hover)::after{background:linear-gradient(90deg,color-mix(in srgb,var(--card-bg) 78%,transparent) 0,color-mix(in srgb,var(--card-bg) 92%,transparent) 150px,var(--card-bg) 300px)}
+:is(.card,.snap-company,.snap-civil):has(.inner-link:hover)::after{background:linear-gradient(90deg,color-mix(in srgb,var(--card-bg) 78%,transparent) 0,color-mix(in srgb,var(--card-bg) 92%,transparent) 150px,var(--card-bg) 300px)}
 .card>*,.snap>*{position:relative;z-index:1}
 @media(prefers-color-scheme:dark){.card::before,.snap::before{opacity:.14}}
 /* Enlarged logo watermark inside modals — large, faint, top-right, behind
@@ -1211,8 +1212,19 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
 .snap:hover .read-more{text-decoration:underline;text-underline-offset:3px}
 .snap-foot{margin-top:auto;padding-top:12px}
 .snap .snap-body{flex:1 1 auto;align-self:stretch;display:flex;flex-direction:column}
-.company-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px}
-.company-filter{white-space:nowrap}
+.company-card-foot,.civil-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px}
+.company-filter,.civil-filter{white-space:nowrap}
+/* "Organisation profile" is a longer foot line than "Company profile",
+   and beside a "Show 5 cases" pill it overflows the body column at
+   desktop card width and wraps the pill above the line; the civil foot
+   runs a tighter gap and pill padding so the two stay on one centred
+   line, as on the company cards. The civil badges likewise run less
+   padding: several of these logos are wide wordmarks, and the extra
+   width is what makes the mark legible at badge size. */
+.civil-card-foot{gap:8px}
+.civil-filter{padding:0 10px}
+.snap-civil .co-badge-lg{padding:5px}
+.civil-badge{padding:4px}
 @media(prefers-reduced-motion:reduce){.snap{transition:none}}
 
 /* --- Foot alignment: centreline on pill cards, one baseline
@@ -1282,9 +1294,9 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    target and hover lift, and hovering it still suppresses the
    card's hover (the :has rules above). */
 .card-foot{display:flex;align-items:flex-start;flex-wrap:wrap-reverse}
-.law-card-foot,.practice-card-foot,.company-card-foot,.snap-foot{display:flex;align-items:center;flex-wrap:wrap-reverse}
+.law-card-foot,.practice-card-foot,.company-card-foot,.civil-card-foot,.snap-foot{display:flex;align-items:center;flex-wrap:wrap-reverse}
 :is(#lawsPlatformGrid,#lawsGeneralGrid) .law-card-foot:not(:has(.inner-link)){min-height:calc(40px + 8px + 1px)}
-.snap-foot:not(.company-card-foot){min-height:calc(40px + 12px)}
+.snap-foot:not(.company-card-foot):not(.civil-card-foot){min-height:calc(40px + 12px)}
 .card,.law-card,.practice-card,.snap{padding-bottom:var(--card-foot-bottom)}
 .news-body{padding-bottom:calc(var(--card-foot-bottom) + var(--card-border-width) - 1px)}
 .read-more,.news-read{line-height:1.55}

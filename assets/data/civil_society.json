@@ -1,0 +1,323 @@
+{
+  "noyb": {
+    "name": "noyb",
+    "snapshot": "A Vienna, Austria, non-profit that enforces the GDPR by filing strategic complaints and lawsuits against large platforms, funded mainly by supporting members. Founded in 2017 by privacy lawyer Max Schrems, it works pan-European rather than in one country.",
+    "ariaLabel": "Open the profile: noyb — the GDPR enforcement non-profit",
+    "kick": "Civil society · GDPR enforcement",
+    "title": "noyb — enforcement by complaint",
+    "lead": "noyb (from &ldquo;none of your business&rdquo;) is a non-profit association based in Vienna, Austria, founded on 12 June 2017 by Austrian lawyer Max Schrems and at work since the GDPR took effect in May 2018. Rather than campaigning for new law, it uses the law that exists: it files complaints with data protection authorities and strategic court cases, usually on behalf of individual users, and publicises the outcomes.",
+    "prose": [
+      "<strong>How it works.</strong> A small pan-European team of lawyers and technical experts in Vienna, Austria, prepares complaints that a single user could not practically bring alone, then follows them through authorities and courts for years if needed. Funding comes mainly from supporting members &mdash; more than 5,400 by 2025 &mdash; which keeps it independent of the companies it sues and of government grants.",
+      "<strong>Role in the cases.</strong> noyb is the complainant behind six proceedings here: the forced-consent complaint against Google that produced the CNIL&rsquo;s &euro;50m fine in January 2019 (filed jointly with La Quadrature du Net), the complaints that led DPC (Ireland) to fine Meta &euro;210m over Facebook&rsquo;s legal basis for behavioural advertising and &euro;180m over Instagram&rsquo;s on the same reasoning, eleven complaints across Europe against Meta&rsquo;s AI training on public posts in June 2024, and two data-subject-rights complaints, against Apple in 2019 and LinkedIn in 2026, that remain undecided.",
+      "<strong>Limits of its reach.</strong> noyb can only start proceedings; authorities and courts decide them, and cross-border complaints are routinely transferred to the lead authority, DPC (Ireland), where they can wait years. Its earlier transfer litigation in Max Schrems&rsquo;s own name &mdash; the cases that struck down Safe Harbour and the Privacy Shield &mdash; predates the organisation and is not counted as noyb&rsquo;s here."
+    ],
+    "facts": [
+      [
+        "Headquarters",
+        "Vienna, Austria"
+      ],
+      [
+        "Founded",
+        "12 June 2017 — by Max Schrems"
+      ],
+      [
+        "Focus",
+        "GDPR and ePrivacy enforcement: strategic complaints and litigation"
+      ],
+      [
+        "Supporting members",
+        "More than 5,400",
+        "Figure reported for 2025; supporting members fund most of the organisation's work."
+      ]
+    ],
+    "sources": [
+      [
+        "noyb — our team, members and partners",
+        "https://noyb.eu/en/our-team-members-and-partners"
+      ],
+      [
+        "noyb — annual report 2018–2019",
+        "https://test.noyb.eu/sites/default/files/2020-09/Annual Report_2018-2019.pdf"
+      ]
+    ]
+  },
+  "la-quadrature-du-net": {
+    "name": "La Quadrature du Net",
+    "snapshot": "A Paris, France, digital-rights association defending freedom of expression, privacy and a free, decentralised internet since 2008. It combines policy analysis and campaigning with legal action, including GDPR complaints against Google, Amazon and LinkedIn.",
+    "ariaLabel": "Open the profile: La Quadrature du Net — the French digital-rights association",
+    "kick": "Civil society · Digital rights",
+    "title": "La Quadrature du Net — squaring the net",
+    "lead": "La Quadrature du Net is a French non-profit association based in Paris, France, founded as a collective in March 2008 during the fight over the HADOPI anti-piracy law and registered as a formal association in 2013. Its name plays on &ldquo;squaring the circle&rdquo;: it defends the rights and freedoms of citizens on the internet against both state surveillance and private gatekeeping.",
+    "prose": [
+      "<strong>How it works.</strong> A small paid operational team in Paris, France, works under a strategic-directions council drawn largely from the founders, with volunteers around them. More than half its funding comes from individual donations. Its methods are analysis and public debate, political advocacy towards parliaments and regulators, and legal action &mdash; court challenges and complaints to data protection authorities.",
+      "<strong>Role in the cases.</strong> Three proceedings here start with its complaints, all on the same point of principle: that behavioural advertising had no valid legal basis. With noyb it complained about Google&rsquo;s forced consent on the GDPR&rsquo;s first day, leading to the CNIL&rsquo;s &euro;50m fine; its 2018 complaints against Amazon and LinkedIn led to fines of &euro;746m from CNPD (Luxembourg) (later annulled on procedural grounds) and &euro;310m from DPC (Ireland) respectively.",
+      "<strong>Limits of its reach.</strong> It is a national association with a European outlook, not an EU-level umbrella: it files where French or cross-border rules let it, and the decision then sits with the CNIL, CNPD (Luxembourg), DPC (Ireland) or a court. Its wider work &mdash; surveillance law, net neutrality, copyright &mdash; mostly concerns the French state rather than the six companies."
+    ],
+    "facts": [
+      [
+        "Headquarters",
+        "Paris, France"
+      ],
+      [
+        "Founded",
+        "2008 — formal association since 2013"
+      ],
+      [
+        "Focus",
+        "Digital rights: privacy, freedom of expression, net neutrality, surveillance"
+      ]
+    ],
+    "sources": [
+      [
+        "La Quadrature du Net — who are we?",
+        "https://www.laquadrature.net/en/who-are-we/"
+      ],
+      [
+        "La Quadrature du Net — ten years on (2018)",
+        "https://www.laquadrature.net/en/2018/05/11/2017_strategic_review/"
+      ]
+    ]
+  },
+  "beuc": {
+    "name": "BEUC",
+    "snapshot": "The European Consumer Organisation: the Brussels, Belgium, umbrella for 42 independent consumer organisations from 31 countries, founded in 1962. It represents consumers to the EU institutions and coordinates its members&rsquo; complaints and campaigns.",
+    "ariaLabel": "Open the profile: BEUC — the European Consumer Organisation",
+    "kick": "Civil society · Consumer umbrella",
+    "title": "BEUC — the consumers&rsquo; umbrella in Brussels, Belgium",
+    "lead": "BEUC, the European Consumer Organisation (from its French name, Bureau Européen des Unions de Consommateurs), is the umbrella group for 42 independent consumer organisations from 31 countries. It was founded on 6 March 1962 by consumer groups from six member states of the then European Economic Community, and its secretariat of more than 50 staff sits in Brussels, Belgium, where the EU institutions it lobbies also sit.",
+    "prose": [
+      "<strong>How it works.</strong> BEUC itself rarely litigates. Its work is representing its members to the Commission, Parliament and Council, coordinating evidence and complaints across countries, and running joint campaigns. Since April 2025 it is also a qualified entity able to bring representative actions before courts on consumers&rsquo; behalf. Several of its members appear separately here in their own right, among them vzbv and the Consumentenbond.",
+      "<strong>Role in the cases.</strong> Two entries here involve BEUC, in different ways. Consumer complaints it coordinated across Europe led DPC (Ireland) to open the Google location-data inquiry in February 2020 that ended in a &euro;403m fine. Its November 2026 complaint alleging consent dark patterns and Edge and Bing defaults is, by contrast, not a proceeding: no formal DMA investigation of Microsoft followed from it that could be found.",
+      "<strong>Limits of its reach.</strong> As an umbrella it speaks for national organisations rather than individual consumers, and a complaint from BEUC does not oblige the Commission or a national authority to open a case. Enforcement still depends on the authority addressed deciding to act."
+    ],
+    "facts": [
+      [
+        "Headquarters",
+        "Brussels, Belgium"
+      ],
+      [
+        "Founded",
+        "6 March 1962"
+      ],
+      [
+        "Focus",
+        "Consumer representation to the EU institutions; coordination of member complaints"
+      ],
+      [
+        "Members",
+        "42 consumer organisations from 31 countries",
+        "Membership and secretariat staffing as stated by BEUC, checked 17 December 2026."
+      ]
+    ],
+    "sources": [
+      [
+        "BEUC — who we are",
+        "https://www.beuc.eu/about-beuc/who-we-are"
+      ],
+      [
+        "BEUC — qualified entity",
+        "https://www.beuc.eu/qualified-entity"
+      ]
+    ]
+  },
+  "ldh": {
+    "name": "Ligue des droits de l'Homme",
+    "snapshot": "France&rsquo;s historic human-rights league, founded in Paris, France, in 1898 during the Dreyfus Affair and organised in local sections across France. A generalist defender of civil liberties, it also litigates &mdash; including the criminal complaint over Apple&rsquo;s Siri recordings.",
+    "ariaLabel": "Open the profile: Ligue des droits de l'Homme — the French human-rights league",
+    "kick": "Civil society · Human rights",
+    "title": "Ligue des droits de l&rsquo;Homme — the 1898 league",
+    "lead": "The Ligue des droits de l&rsquo;Homme (LDH) is a French human-rights association headquartered in Paris, France, founded on 4 June 1898 by Ludovic Trarieux to defend Captain Alfred Dreyfus, wrongly convicted of treason. It is a generalist league &mdash; political, civil, economic and social rights together &mdash; organised in local sections across metropolitan France and overseas, with a national office and legal service in Paris, France.",
+    "prose": [
+      "<strong>How it works.</strong> Members join local sections, which run campaigns, legal advice sessions and observation of policing; the national legal service brings and supports court cases where public liberties are at stake. It is independent of any political party and is a member of the International Federation for Human Rights (FIDH).",
+      "<strong>Role in the cases.</strong> One entry here is the LDH&rsquo;s: in February 2025 it filed the criminal complaint over Siri recordings that led France&rsquo;s anti-corruption and financial-crime office, OFAC, to open an investigation into Apple. That is a criminal proceeding, not a data-protection-authority case &mdash; the CNIL is not the enforcer, and no fine decision exists.",
+      "<strong>Limits of its reach.</strong> The LDH&rsquo;s mandate is human rights in France generally, not platform regulation: it appears here once, where a platform practice raised a liberties question in criminal form. Filing a criminal complaint starts an investigation; whether charges follow is for prosecutors and courts."
+    ],
+    "facts": [
+      [
+        "Headquarters",
+        "Paris, France"
+      ],
+      [
+        "Founded",
+        "4 June 1898 — during the Dreyfus Affair"
+      ],
+      [
+        "Focus",
+        "Human rights and civil liberties in France: advocacy, legal aid, litigation"
+      ],
+      [
+        "Members",
+        "8,740 members in 291 local sections",
+        "LDH's own figures as published in 2020; the league counted about 170,000 members in the early 1930s."
+      ]
+    ],
+    "sources": [
+      [
+        "LDH — new member guide (2025)",
+        "https://www.ldh-france.org/wp-content/uploads/2025/09/GUIDE-BIENVENUE-LDH-A5_2025.pdf"
+      ],
+      [
+        "Human Rights League (France) — history",
+        "https://en.wikipedia.org/wiki/Human_Rights_League_(France)"
+      ]
+    ]
+  },
+  "vzbv": {
+    "name": "vzbv",
+    "snapshot": "The Federation of German Consumer Organisations, headquartered in Berlin, Germany: the umbrella for the consumer associations of Germany&rsquo;s 16 federal states and 29 other member organisations. It advocates for consumers and takes legal action to enforce their rights.",
+    "ariaLabel": "Open the profile: vzbv — the Federation of German Consumer Organisations",
+    "kick": "Civil society · Consumer federation",
+    "title": "vzbv — Germany&rsquo;s consumer federation",
+    "lead": "The Verbraucherzentrale Bundesverband (vzbv), the Federation of German Consumer Organisations, is headquartered in Berlin, Germany, with a liaison office in Brussels, Belgium. It was established in 2000 by merging three federal consumer organisations, the oldest dating to 1953, and pools the consumer associations of Germany&rsquo;s 16 federal states with 29 other member organisations.",
+    "prose": [
+      "<strong>How it works.</strong> The state consumer associations advise individuals locally; vzbv represents consumers to policymakers and companies at federal and European level, runs market-watch projects, and enforces consumer law in court as a qualified organisation entitled to bring injunction actions. It is funded mainly by the federal consumer-protection ministry, project grants and membership fees, and is a member of BEUC.",
+      "<strong>Role in the cases.</strong> One entry here is vzbv&rsquo;s, and it is a civil suit rather than an authority proceeding: in November 2026 it filed an injunction action in Berlin, Germany, against Luxottica, Ray-Ban&rsquo;s maker, arguing that buyers of Meta smart glasses are not told they may themselves become data controllers when recording others.",
+      "<strong>Limits of its reach.</strong> vzbv enforces German and EU consumer law through the courts and through advocacy; it does not fine companies itself, and its cases bind the parties sued rather than the market as a whole. Data-protection enforcement in Germany stays with the state DPAs."
+    ],
+    "facts": [
+      [
+        "Headquarters",
+        "Berlin, Germany — liaison office in Brussels, Belgium"
+      ],
+      [
+        "Founded",
+        "2000 — merger of three federal consumer organisations"
+      ],
+      [
+        "Focus",
+        "Consumer advocacy and court enforcement of consumer rights in Germany"
+      ],
+      [
+        "Members",
+        "16 state consumer associations and 29 other member organisations",
+        "Membership as stated by vzbv; its staff numbered around 230 in 2019."
+      ]
+    ],
+    "sources": [
+      [
+        "vzbv — about vzbv",
+        "https://www.vzbv.de/en/about-us/about-vzbv"
+      ],
+      [
+        "BEUC — vzbv member profile",
+        "https://www.beuc.eu/beuc-network/members/verbraucherzentrale-bundesverband-vzbv"
+      ]
+    ]
+  },
+  "consumentenbond": {
+    "name": "Consumentenbond",
+    "snapshot": "The Dutch consumers&rsquo; association, based in The Hague, Netherlands, and founded in 1953. A membership organisation of about 437,000 members, it tests products, campaigns on markets from finance to digital safety, and sues where consumers&rsquo; interests require it.",
+    "ariaLabel": "Open the profile: Consumentenbond — the Dutch consumers' association",
+    "kick": "Civil society · Consumer association",
+    "title": "Consumentenbond — the Dutch membership association",
+    "lead": "The Consumentenbond is the Netherlands&rsquo; general consumer organisation, an independent membership association based in The Hague, Netherlands, founded in 1953. It closed 2025 with 437,000 members and a staff of just over 200 full-time equivalents, funded largely by membership fees, and is a member of BEUC and Consumers International, which it co-founded in 1960.",
+    "prose": [
+      "<strong>How it works.</strong> Members fund comparative product tests, magazines and advice services; the association campaigns on financial services, healthcare, food and digital safety, and brings collective legal actions where a market practice harms consumers as a group. Its members elect a council that oversees strategy and finances.",
+      "<strong>Role in the cases.</strong> One entry here involves the Consumentenbond, as a civil plaintiff rather than a complainant to an authority: in November 2026 it sued Meta and EssilorLuxottica in Amsterdam, Netherlands, together with Offlimits, in summary proceedings to halt sales of Ray-Ban Meta smart glasses. The Dutch authority&rsquo;s own contribution was a consumer warning, not enforcement.",
+      "<strong>Limits of its reach.</strong> It represents Dutch consumers and acts under Dutch law; a judgment in Amsterdam, Netherlands, does not bind sales elsewhere in the EU. Fining platforms for GDPR breaches remains the work of Autoriteit Persoonsgegevens (Netherlands) and the other DPAs."
+    ],
+    "facts": [
+      [
+        "Headquarters",
+        "The Hague, Netherlands"
+      ],
+      [
+        "Founded",
+        "1953"
+      ],
+      [
+        "Focus",
+        "Consumer testing, advice, campaigning and collective actions in the Netherlands"
+      ],
+      [
+        "Members",
+        "437,000 members; staff of just over 200 FTE",
+        "Both figures from the Consumentenbond's 2025 annual report; membership at the end of 2025."
+      ]
+    ],
+    "sources": [
+      [
+        "Consumentenbond — annual report 2025",
+        "https://cloudfront.consumentenbond.nl/binaries/content/assets/cbhippowebsite/over-ons/wie-zijn-we/2025-jaarverslag-consumentenbond.pdf"
+      ],
+      [
+        "Consumers International — Consumentenbond",
+        "https://www.consumersinternational.org/members/members/consumentenbond"
+      ]
+    ]
+  },
+  "offlimits": {
+    "name": "Offlimits",
+    "snapshot": "A Dutch foundation in Amsterdam, Netherlands, working against online abuse since 1995: it runs the reporting hotline for child sexual abuse material, a helpline for victims of online transgressive behaviour, and a prevention line.",
+    "ariaLabel": "Open the profile: Offlimits — the Dutch online-abuse foundation",
+    "kick": "Civil society · Online abuse",
+    "title": "Offlimits — against online abuse",
+    "lead": "Offlimits is a Dutch foundation based in Amsterdam, Netherlands, that prevents and combats online transgressive behaviour and abuse, in particular online sexual abuse and exploitation of children. It began in 1995 as the Meldpunt Kinderporno reporting hotline; the Helpwanted helpline for victims and the Stop it Now prevention line were added later, and since January 2026 all three services carry the single Offlimits name.",
+    "prose": [
+      "<strong>How it works.</strong> The hotline analyses reports of child sexual abuse material and works to have it removed; the helpline gives practical help and personalised advice to victims of online abuse, receiving over 12,000 requests for help in 2025; the prevention line offers anonymous help to people worried about their own behaviour or feelings towards minors. It is funded mainly by Dutch government subsidies and holds trusted-flagger status with the Dutch consumer authority, the ACM.",
+      "<strong>Role in the cases.</strong> One entry here involves Offlimits, as a civil plaintiff: in November 2026 it sued Meta and EssilorLuxottica in Amsterdam, Netherlands, together with the Consumentenbond, in summary proceedings to halt sales of Ray-Ban Meta smart glasses &mdash; camera glasses whose recordings, it argues, put bystanders at risk without their knowledge. These are civil suits, not DPA cases.",
+      "<strong>Limits of its reach.</strong> Offlimits is a help and reporting organisation, not a regulator: it can flag illegal content, support victims and sue as a foundation protecting similar interests, but it cannot fine a platform or ban a product itself &mdash; a court decides that."
+    ],
+    "facts": [
+      [
+        "Headquarters",
+        "Amsterdam, Netherlands"
+      ],
+      [
+        "Founded",
+        "1995 — as the Meldpunt Kinderporno hotline"
+      ],
+      [
+        "Focus",
+        "Preventing and combating online abuse: hotline, victim helpline, prevention line"
+      ]
+    ],
+    "sources": [
+      [
+        "Offlimits — annual report 2025, introduction",
+        "https://jaarverslag.offlimits.nl/2025-en/introduction"
+      ],
+      [
+        "SIDN — Offlimits and the Hash Check Service",
+        "https://www.sidn.nl/en/news-and-blogs/hash-check-service-innovating-in-the-fight-against-online-child-exploitation"
+      ]
+    ]
+  },
+  "open-markets-institute": {
+    "name": "Open Markets Institute",
+    "snapshot": "A Washington, D.C., United States, anti-monopoly think tank launched in 2017, with a European arm in Brussels, Belgium. It uses research and advocacy to press for stronger antitrust enforcement against platform monopolies.",
+    "ariaLabel": "Open the profile: Open Markets Institute — the anti-monopoly think tank",
+    "kick": "Civil society · Anti-monopoly advocacy",
+    "title": "Open Markets Institute — the anti-monopoly advocates",
+    "lead": "The Open Markets Institute is a non-profit think tank headquartered in Washington, D.C., United States, launched as an independent organisation in September 2017 after its team&rsquo;s eight years as the Open Markets Program at the New America foundation. Its European arm works from Brussels, Belgium. It uses research and journalism to expose the dangers of monopolisation and to argue for open, competitive markets, with particular attention to platform monopolies.",
+    "prose": [
+      "<strong>How it works.</strong> Researchers, lawyers and economists publish reports and commentary, testify and file comment letters, and convene coalitions of civil-society organisations pressing regulators &mdash; in Europe, the Commission &mdash; for stronger competition enforcement, including under the DMA and merger control. It does not take funding from for-profit corporations.",
+      "<strong>Role in the cases.</strong> One entry here involves the Institute, and it is an advocacy letter rather than a proceeding: in November 2026 it urged European competition authorities to investigate NVIDIA&rsquo;s agreed acquisition of Hugging Face, through a Phase II investigation or an Article 22 referral. No formal Commission investigation or notification had been found by December 2026.",
+      "<strong>Limits of its reach.</strong> A letter creates no case: whether a merger is notified, referred or investigated is for the Commission and national competition authorities. The Institute&rsquo;s influence runs through argument and coalition pressure, not through any power to open proceedings itself."
+    ],
+    "facts": [
+      [
+        "Headquarters",
+        "Washington, D.C., United States — European office in Brussels, Belgium"
+      ],
+      [
+        "Founded",
+        "September 2017 — independent since leaving New America"
+      ],
+      [
+        "Focus",
+        "Anti-monopoly research and advocacy, including platform competition"
+      ]
+    ],
+    "sources": [
+      [
+        "Open Markets Institute — letter on NVIDIA / Hugging Face",
+        "https://www.openmarketsinstitute.eu/publications/letter-european-competition-authorities-nvidia-huggingface-investigation"
+      ],
+      [
+        "LobbyFacts — Open Markets Institute",
+        "https://www.lobbyfacts.eu/datacard/open-markets-institute?rid=008826648924-61"
+      ]
+    ]
+  }
+}
