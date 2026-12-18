@@ -1327,7 +1327,7 @@ function openLawModal(key,opts){
   /* National laws carry their member state's flag as the modal's header
      icon (the same flag SVG as the card / modal backgrounds); every
      other law keeps the generic EU-stars badge. */
-  const badge=(d.flag&&NATIONAL_FLAGS[d.flag])?'<span class="co-badge flag-badge">'+NATIONAL_FLAGS[d.flag]+'</span>':'<span class="co-badge organ-badge">'+(ORGAN_BADGES[key]||ORGAN_BADGE_SVG)+'</span>';
+  const badge=(d.flag&&NATIONAL_FLAGS[d.flag])?'<span class="co-badge flag-badge flag-badge-modal">'+NATIONAL_FLAGS[d.flag]+'</span>':'<span class="co-badge organ-badge">'+(ORGAN_BADGES[key]||ORGAN_BADGE_SVG)+'</span>';
   const fr=renderFactsWithRefs(d.facts);
   document.getElementById('modalBody').innerHTML=
     '<div class="company" style="display:flex;align-items:center;gap:10px">'+badge+'<span>'+fmtDatesHTML(d.kick)+'</span></div>'+

@@ -1198,58 +1198,5 @@
     "ord": 12,
     "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about Austria's Telecommunications Act 2021"
-  },
-  "childage": {
-    "kick": "GDPR Article 8 · across the EU-27",
-    "title": "Children&rsquo;s consent ages — the GDPR patchwork",
-    "lead": "GDPR Article 8 sets the age at which a child can consent to an online service at 16 &mdash; but lets each member state lower it, to no less than 13. The result is a patchwork the six must engineer around.",
-    "prose": [
-      "Of the countries checked: 16 in Germany, Ireland and the Netherlands, where the GDPR default was kept; 15 in France (Art. 45, Loi Informatique et Libertés); 14 in Austria (DSG &sect;4(4)), Spain (LOPDGDD Art. 7) and Italy (Privacy Code Art. 2-quinquies); and 13 in Belgium (Act of 30 July 2018, Art. 7) &mdash; the GDPR floor.",
-      "The ages are compiled from two secondary trackers that agree with each other; check the national statute before relying on a single country. One limit no member state has crossed: none has raised the GDPR&rsquo;s own fine ceiling (Art. 83 &mdash; &euro;20m or 4% of worldwide turnover)."
-    ],
-    "facts": [
-      [
-        "GDPR default",
-        "16"
-      ],
-      [
-        "Floor",
-        "13",
-        "The country ages are compiled from two secondary trackers that agree with each other; check the national statute before relying on a single country."
-      ],
-      [
-        "16",
-        "Germany · Ireland · Netherlands"
-      ],
-      [
-        "15",
-        "France"
-      ],
-      [
-        "14",
-        "Austria · Spain · Italy"
-      ],
-      [
-        "13",
-        "Belgium"
-      ]
-    ],
-    "sources": [
-      [
-        "GDPR Art. 8 age guide — Sota",
-        "https://www.sota.io/blog/gdpr-art-8-childrens-consent-age-verification-parental-authorization-digital-services-developer-guide-2026"
-      ],
-      [
-        "Child digital age by country — PrivacyTerms",
-        "https://privacyterms.io/gdpr-child-digital-age-eu-country"
-      ]
-    ],
-    "cardTitle": "Children&rsquo;s consent ages — GDPR Art. 8",
-    "teaser": "The GDPR sets 16; member states may go as low as 13. The six face a different age in almost every large market.",
-    "voteLine": "16 DE/IE/NL · 15 FR · 14 AT/ES/IT · 13 BE",
-    "section": "national",
-    "ord": 13,
-    "readLabel": "Read more &rarr;",
-    "ariaLabel": "Read more about children's consent ages under GDPR Article 8"
   }
 }
