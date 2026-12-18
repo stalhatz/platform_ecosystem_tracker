@@ -5,7 +5,7 @@
       "article102": "Article 102 TFEU — a standalone framework in the Commission’s 2026 Guidelines, based on differential treatment and influence over user behaviour; indispensability is not required, but there is no blanket equal-treatment duty.",
       "dmaArticle": "DMA Art. 6(5) — no more favourable ranking, indexing or crawling treatment for the gatekeeper’s own services; ranking conditions must be transparent, fair and non-discriminatory.",
       "family": "Exclusionary",
-      "termOrigin": "No verified coiner; Commission and Google Shopping usage around 2015–2017."
+      "termOrigin": "Commission and Google Shopping usage around 2015–2017."
     },
     "key": "self-preferencing",
     "lead": "A vertically integrated platform that controls access to users — search results, marketplace ranking, an app store or the Buy Box — systematically gives its own downstream service better placement, display, data or terms than rival services competing on the platform, not because it is better on the merits. Ranking demotion of rivals is the same practice seen from below.",
@@ -14,7 +14,7 @@
     "prose": [
       "<strong>Mechanism of harm.</strong> The platform is both umpire and player. Prominence drives traffic, so demoted rivals lose scale, data and revenue and may exit; choice and innovation downstream fall, while consumers receive worse matches presented as a neutral ranking. Rival business users are harmed first, consumers second.",
       "<strong>In defense of the practice.</strong> Ranking necessarily discriminates. Integration can improve relevance, speed and safety, and there is no general duty to treat a platform’s own and rival products equally. Forced neutrality may dull product-design incentives and turn the regulator into the designer.",
-      "<strong>How the term came to be.</strong> No verified single coiner. Motta wrote in 2022 that it was, to his knowledge, first used by the European Commission to describe Google’s behaviour in the Google Shopping case, although the term does not appear in that decision itself. It spread through practitioner and policy usage around 2015–2019; Crémer, de Montjoye and Schweitzer already used it as an established term in 2019. The underlying conduct is older, including discriminatory access by integrated monopolists and the “search bias” complaints against Google from 2009.",
+      "<strong>How the term came to be.</strong> Motta wrote in 2022 that it was, to his knowledge, first used by the European Commission to describe Google’s behaviour in the Google Shopping case, although the term does not appear in that decision itself. It spread through practitioner and policy usage around 2015–2019; Crémer, de Montjoye and Schweitzer already used it as an established term in 2019. The underlying conduct is older, including discriminatory access by integrated monopolists and the “search bias” complaints against Google from 2009.",
       "<strong>Outside the EU.</strong> India’s competition authority penalised Google for search bias in <em>Matrimony.com v Google</em> in 2018, and South Korea’s authority acted against Naver’s shopping ranking in 2020. No successful United States federal self-preferencing monopolisation case was identified in the research; related theories remain in litigation against Amazon."
     ],
     "sources": [
@@ -40,7 +40,7 @@
       "article102": "Article 102 TFEU, especially paragraph (d); the 2026 Guidelines look for separate products, dominance in the tying market, coercion and a capability of exclusionary effects.",
       "dmaArticle": "DMA Arts. 5(7), 5(8), 6(3)–(4) — no compulsory identification, payment or browser-engine services, no compulsory subscription to another core platform service, and duties on uninstalling, defaults and third-party app stores.",
       "family": "Exclusionary",
-      "termOrigin": "No verified coiner; United States antitrust usage from the Clayton Act era."
+      "termOrigin": "United States antitrust usage from the Clayton Act era."
     },
     "key": "tying-bundling",
     "lead": "Making access to a product the customer wants — the tying product — conditional on taking a separate product, by contract, bundle-only pricing, or technical integration and pre-installation that cannot realistically be undone. Bundling is the package offer; tying is the coercion element.",
@@ -49,7 +49,7 @@
     "prose": [
       "<strong>Mechanism of harm.</strong> Dominance in one market is leveraged into an adjacent market. Rivals in the tied market are foreclosed not on quality or price, but because distribution has been pre-empted through defaults and pre-installation. The tie can also protect the original monopoly by denying rivals the scale they need to challenge it.",
       "<strong>In defense of the practice.</strong> Integration can lower transaction costs, improve quality and security, provide one-stop convenience and help monetise a free product, as Google argued for Android. The older Chicago-school claim that tying cannot create a second monopoly profit is now qualified by models of platform markets.",
-      "<strong>How the term came to be.</strong> The doctrine is industrial-age: patent-leverage ties such as <em>Henry v A.B. Dick</em> in 1912, section 3 of the United States Clayton Act in 1914, and <em>International Salt</em> in 1947, where salt was tied to leased machines. No single coiner of “tying” is verified. IBM’s unbundling of software and services in 1969, under antitrust pressure, is the classic technology antecedent.",
+      "<strong>How the term came to be.</strong> The doctrine is industrial-age: patent-leverage ties such as <em>Henry v A.B. Dick</em> in 1912, section 3 of the United States Clayton Act in 1914, and <em>International Salt</em> in 1947, where salt was tied to leased machines. IBM’s unbundling of software and services in 1969, under antitrust pressure, is the classic technology antecedent.",
       "<strong>Outside the EU.</strong> In <em>United States v Microsoft</em>, monopolisation through the Windows and Internet Explorer tie was found at trial; the break-up remedy was reversed on appeal and the case ended in a conduct settlement."
     ],
     "sources": [
@@ -75,7 +75,7 @@
       "article102": "Article 102 TFEU — the 2026 Guidelines retain a rebuttable presumption of harm once exclusivity is established.",
       "dmaArticle": "No direct DMA ban on default payments; DMA Arts. 5(7)–(8), 6(3) and 6(6) mitigate them through choice screens, default changes and switching rights.",
       "family": "Exclusionary",
-      "termOrigin": "No verified coiner; classic exclusive-dealing doctrine, with “default placement payments” as the digital-era label."
+      "termOrigin": "Classic exclusive-dealing doctrine, with “default placement payments” as the digital-era label."
     },
     "key": "exclusive-dealing-default-placement",
     "lead": "Contracts or payments that require, or in practice induce, distributors, device makers, browsers or business users to deal only or almost only with the dominant firm. The digital form includes paying to be the exclusive or default search engine, browser or app on a device.",
@@ -84,7 +84,7 @@
     "prose": [
       "<strong>Mechanism of harm.</strong> The distribution channels rivals need to reach scale are foreclosed. Because pre-selected defaults are sticky, a service can become exclusive in practice without a formal exclusivity clause. Rivals lose users, queries and data; consumers lose choice and innovation.",
       "<strong>In defense of the practice.</strong> Payments can be competition <em>for</em> distribution rather than the elimination of competition. They share the dominant firm’s rents with partners, can fund browsers and promotion, and users remain able to switch.",
-      "<strong>How the term came to be.</strong> No verified coiner. Exclusive dealing is a classic category under the Sherman and Clayton Acts and Articles 101 and 102 TFEU, illustrated by requirements contracts such as <em>Standard Stations</em> in the United States in 1949. “Default placement payments” is the digital-era label for revenue-share deals litigated in the 2020s; paying for shelf space has older retail antecedents in slotting fees.",
+      "<strong>How the term came to be.</strong> Exclusive dealing is a classic category under the Sherman and Clayton Acts and Articles 101 and 102 TFEU, illustrated by requirements contracts such as <em>Standard Stations</em> in the United States in 1949. “Default placement payments” is the digital-era label for revenue-share deals litigated in the 2020s; paying for shelf space has older retail antecedents in slotting fees.",
       "<strong>Outside the EU.</strong> In <em>United States v Google</em>, the court found in 2024 that Google maintained its search monopoly through exclusive-in-practice default deals. The remedies imposed in 2025 banned exclusive contracts, capped default deals at one year and required search-data sharing, without ordering a Chrome or Android divestiture; both sides appealed."
     ],
     "sources": [
@@ -110,7 +110,7 @@
       "article102": "Article 102 TFEU — no standalone framework in the 2026 Guidelines; pleaded as unfair trading conditions or as exclusionary foreclosure.",
       "dmaArticle": "DMA Arts. 5(4)–(5) — business users may communicate, promote and conclude contracts free of charge, with a corresponding right for end users.",
       "family": "Exclusionary / exploitative",
-      "termOrigin": "No verified coiner; “steering” was borrowed from payment-card merchant rules."
+      "termOrigin": "“Steering” was borrowed from payment-card merchant rules."
     },
     "key": "anti-steering",
     "lead": "Rules preventing business users from telling their own customers about, linking to, or concluding purchases through cheaper alternative channels outside the platform. App developers barred from mentioning web subscriptions are the paradigm.",
@@ -119,7 +119,7 @@
     "prose": [
       "<strong>Mechanism of harm.</strong> Price information and competition between channels are suppressed, protecting the platform’s commission. Consumers overpay or never learn of alternatives, while developers’ margins are squeezed. Anti-steering is therefore the information-suppression complement to tying and commissions.",
       "<strong>In defense of the practice.</strong> The platform argues that steering lets business users free-ride on its investment in discovery, trust and payment security. In two-sided markets, such rules may also sustain a price structure that subsidises one side; the United States Supreme Court upheld American Express’s anti-steering rules in <em>Ohio v American Express</em> in 2018.",
-      "<strong>How the term came to be.</strong> “Steering” comes from payment-card merchant rules litigated in the 1990s and 2000s. It was applied to app stores in <em>Epic v Apple</em> from 2020. No verified coiner was found; it is a borrowed term.",
+      "<strong>How the term came to be.</strong> “Steering” comes from payment-card merchant rules litigated in the 1990s and 2000s. It was applied to app stores in <em>Epic v Apple</em> from 2020.",
       "<strong>Outside the EU.</strong> In <em>Epic Games v Apple</em>, the United States court found no Sherman Act liability in 2021, but held that Apple’s anti-steering rules violated California unfair-competition law. In 2025 it found a wilful violation of its injunction and barred commissions on external purchase links."
     ],
     "sources": [
@@ -145,7 +145,7 @@
       "article102": "Article 102 TFEU is possible, but most parity enforcement uses Article 101 TFEU and vertical-restraints law; the 2026 Guidelines contain no parity framework.",
       "dmaArticle": "DMA Art. 5(3) — a gatekeeper may not prevent business users from offering different prices or conditions through other intermediaries or their own channels.",
       "family": "Exclusionary, often under Article 101 TFEU",
-      "termOrigin": "No verified coiner; “most favoured nation” comes from trade treaties, and platform parity language from hotel-booking enforcement around 2013–2015."
+      "termOrigin": "“Most favoured nation” comes from trade treaties, and platform parity language from hotel-booking enforcement around 2013–2015."
     },
     "key": "parity-price-control",
     "lead": "Contract terms requiring a business user not to offer better prices or conditions elsewhere: “wide” parity covers any channel, including rival platforms, while “narrow” parity covers the business user’s own direct channel. Automated repricing, demotion or delisting when a seller prices lower elsewhere can do the same work without a clause.",
@@ -154,7 +154,7 @@
     "prose": [
       "<strong>Mechanism of harm.</strong> Competition between platforms softens because a platform that cuts its commission cannot thereby win lower retail prices. Prices rise across channels, entry by low-commission models is blocked, and business users lose pricing freedom.",
       "<strong>In defense of the practice.</strong> Parity can prevent showrooming — discovering a product through the platform and then buying direct — and protect investment in search and matching. Narrow parity may be ancillary to the intermediation service itself.",
-      "<strong>How the term came to be.</strong> “Most favoured nation” is borrowed from international trade treaties and is centuries old; no coiner is verified. The platform “parity clause” label dates to hotel-booking enforcement around 2013–2015, involving HRS, Booking.com and Expedia.",
+      "<strong>How the term came to be.</strong> “Most favoured nation” is borrowed from international trade treaties and is centuries old. The platform “parity clause” label dates to hotel-booking enforcement around 2013–2015, involving HRS, Booking.com and Expedia.",
       "<strong>Outside the EU.</strong> In the United States e-books case against Apple, most-favoured-nation clauses helped sustain a price-fixing conspiracy. That was a concerted-practices case, not an abuse-of-dominance case."
     ],
     "sources": [
@@ -215,7 +215,7 @@
       "article102": "Article 102 TFEU — no standalone framework in the 2026 Guidelines; pleaded as unfair trading conditions, leveraging or conduct adjacent to self-preferencing.",
       "dmaArticle": "DMA Arts. 6(2) and 6(10) — no use of non-public business-user or customer data to compete with business users, including click, search, view and voice data, plus business-user data access.",
       "family": "Exclusionary / exploitative",
-      "termOrigin": "No verified coiner; “forced free-riding” framing from Ezrachi & Stucke (2016) and Khan (2017)."
+      "termOrigin": "“Forced free-riding” framing from Ezrachi & Stucke (2016) and Khan (2017)."
     },
     "key": "using-business-users-data",
     "lead": "A platform uses data obtained as an intermediary — sellers’ sales and pricing, click and search data, advertisers’ campaign data or publishers’ content — to calibrate its own competing offers: which products to launch or copy, at what price, or which content to train on. Rivals cannot obtain equivalent information about one another.",
@@ -224,7 +224,7 @@
     "prose": [
       "<strong>Mechanism of harm.</strong> Business users must hand over the information that enables the platform to out-compete them. That chills listing and innovation and entrenches the conflict created by the platform’s dual role as market operator and competitor.",
       "<strong>In defense of the practice.</strong> Data use can improve marketplace quality, fraud detection and demand forecasting, and business users may benefit from platform analytics. The boundary between legitimate aggregate learning and misuse is contested.",
-      "<strong>How the term came to be.</strong> No established coiner. The “forced free-riding” and “frenemy” framing comes from Ezrachi and Stucke in 2016 and Khan in 2017, who described a platform exploiting information collected from companies using its services to undermine them. The practice was alleged against Amazon from reporting in the mid-2010s; the EU investigation opened in 2019.",
+      "<strong>How the term came to be.</strong> The “forced free-riding” and “frenemy” framing comes from Ezrachi and Stucke in 2016 and Khan in 2017, who described a platform exploiting information collected from companies using its services to undermine them. The practice was alleged against Amazon from reporting in the mid-2010s; the EU investigation opened in 2019.",
       "<strong>Outside the EU.</strong> The United Kingdom competition authority accepted Amazon and Meta commitments on seller and advertising data in 2023. In the United States, seller-data allegations form part of litigation and congressional findings; those allegations are not themselves an adjudication."
     ],
     "sources": [
@@ -294,7 +294,7 @@
     "prose": [
       "<strong>Mechanism of harm.</strong> Switching costs rise and demand fragments, making it harder for rivals to assemble enough users or business users to compete effectively. Once users are locked in, the incumbent can degrade terms with less fear of departure.",
       "<strong>In defense of the practice.</strong> Exclusivity can fund investment and promotion. Portability and interoperability duties raise security, privacy and free-riding concerns, and some switching costs reflect genuine differentiation and learning rather than a restriction imposed by the incumbent.",
-      "<strong>How the term came to be.</strong> “Multi-homing” is borrowed from internet networking, where a host connects to multiple networks, and entered platform economics around 2003–2006 through work associated with Rochet, Tirole and Armstrong; no single coiner in the competition sense is verified. Shapiro and Varian popularised “lock-in” in <em>Information Rules</em> in 1998.",
+      "<strong>How the term came to be.</strong> “Multi-homing” is borrowed from internet networking, where a host connects to multiple networks, and entered platform economics around 2003–2006 through work associated with Rochet, Tirole and Armstrong. Shapiro and Varian popularised “lock-in” in <em>Information Rules</em> in 1998.",
       "<strong>Outside the EU.</strong> The remedies in <em>United States v Google</em> combined limits on exclusive default contracts with search-data sharing, addressing both the contractual and practical barriers to switching search providers."
     ],
     "sources": [
@@ -320,7 +320,7 @@
       "article102": "Article 102 TFEU, paragraph (a); exploitative abuse is outside the Commission’s 2026 exclusionary-conduct Guidelines.",
       "dmaArticle": "DMA Arts. 5(6), 6(12) and 6(13) — no gagging complaints to authorities, FRAND general conditions of access to app stores, search and social networks, and proportionate termination conditions.",
       "family": "Exploitative",
-      "termOrigin": "No verified coiner; Article 102(a) TFEU dates to 1957, with <em>BRT v SABAM</em> in 1974."
+      "termOrigin": "Article 102(a) TFEU dates to 1957, with <em>BRT v SABAM</em> in 1974."
     },
     "key": "unfair-trading-frand-access",
     "lead": "Unilaterally imposed, non-negotiable terms that are disproportionate, opaque, retroactively changeable, or extract rights and data unrelated to the service. The access form asks whether the general conditions for using an app store, search engine or social network are fair, reasonable and non-discriminatory — FRAND.",
@@ -329,7 +329,7 @@
     "prose": [
       "<strong>Mechanism of harm.</strong> Dependence on an unavoidable trading partner lets the platform transfer risk and value to itself and chill business-user investment. A term about data can also exclude rivals, so an exploitative practice may have exclusionary effects. App-store commission levels are mainly contested through this route and anti-steering, not as standalone excessive pricing.",
       "<strong>In defense of the practice.</strong> Standard terms make scale, safety and quality control possible. “Fairness” without a benchmark is subjective, and contract, consumer or platform-to-business law may be a better tool than antitrust.",
-      "<strong>How the term came to be.</strong> Article 102 TFEU has prohibited “other unfair trading conditions” since the Treaty of Rome in 1957. Early cases include <em>BRT v SABAM</em> in 1974 and the contractual conditions in <em>Tetra Pak II</em>. The digital revival came through the German Facebook data-terms case in 2019 and the Commission’s decisions in 2024. No coiner is verified.",
+      "<strong>How the term came to be.</strong> Article 102 TFEU has prohibited “other unfair trading conditions” since the Treaty of Rome in 1957. Early cases include <em>BRT v SABAM</em> in 1974 and the contractual conditions in <em>Tetra Pak II</em>. The digital revival came through the German Facebook data-terms case in 2019 and the Commission’s decisions in 2024.",
       "<strong>Outside the EU.</strong> The United Kingdom competition authority accepted Meta commitments on advertising data in 2023. Japan and South Korea operate platform-fairness regimes outside the Article 102 model."
     ],
     "sources": [
@@ -355,7 +355,7 @@
       "article102": "Article 102 TFEU through unfair trading terms, following the German Facebook model; not covered by the 2026 exclusionary-conduct Guidelines.",
       "dmaArticle": "DMA Art. 5(2) — no cross-service data combination or cross-use, and no processing of third-party data for advertising, without GDPR-standard consent; repeat requests are limited.",
       "family": "Exploitative, with GDPR and DMA dimensions",
-      "termOrigin": "No verified coiner; newspaper pay-or-consent walls from 2021 and Meta’s adoption in Nov 2023."
+      "termOrigin": "Newspaper pay-or-consent walls from 2021 and Meta’s adoption in Nov 2023."
     },
     "key": "consent-or-pay",
     "lead": "Conditioning use of a dominant service on consent to extensive personal-data combination and processing for advertising, or offering only a binary choice: consent to tracking, or pay for an ad-free or less-tracked version.",
@@ -364,7 +364,7 @@
     "prose": [
       "<strong>Mechanism of harm.</strong> Privacy degradation works as a price increase in a zero-price service. Consent may not be freely given where users depend on the service, and combining data across services can entrench advertising-market power. Privacy risks becoming a luxury good, while rival advertising-funded services face a data disadvantage.",
       "<strong>In defense of the practice.</strong> Advertising-funded free services need data, and a paid tier can be a genuine choice. Properly obtained GDPR consent legitimises processing; prohibiting the model could remove free access.",
-      "<strong>How the term came to be.</strong> German and Austrian newspaper “pay or consent” walls appeared from 2021, according to noyb reporting discussed in commentary. Meta adopted the model in Nov 2023, initially at €9.99 on the web and €12.99 on mobile in the sources read. No verified coiner of the label was found.",
+      "<strong>How the term came to be.</strong> German and Austrian newspaper “pay or consent” walls appeared from 2021, according to noyb reporting discussed in commentary. Meta adopted the model in Nov 2023, initially at €9.99 on the web and €12.99 on mobile in the sources read.",
       "<strong>Historical setting.</strong> The newspaper consent walls are the immediate antecedent: the same choice architecture first appeared around cookie consent and access to publishing, before it became a gatekeeper-platform issue under the DMA and GDPR."
     ],
     "sources": [

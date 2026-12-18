@@ -51,13 +51,18 @@
      Dark mode: pale EU blue — a desaturated tint, deliberately not the
      near-white the inverted footer used to flip to, which glowed against
      dark content — with dark navy text. The supporting tokens (muted
-     foreground, hover wash, hairline, accent, active-pill pair, Muse
-     mark) are all chosen against --chrome-bg, never against the page
+     foreground, hover wash, hairline, accent, active-pill pair) are
+     all chosen against --chrome-bg, never against the page
      background. This is separate from --inv-*: inverted content elements
      such as the hero meta-box keep flipping as before. */
   --chrome-bg:#121a26; --chrome-fg:#ffffff; --chrome-fg-muted:#ced3d9;
   --chrome-hover:#243144; --chrome-line:#2c3a4d; --chrome-accent:#ffcc00;
-  --chrome-pill-bg:#ffcc00; --chrome-pill-fg:#121a26; --chrome-muse:#5aa9ff;
+  --chrome-pill-bg:#ffcc00; --chrome-pill-fg:#121a26;
+  /* Muse M-spark in the About credit line, coloured against the page
+     background (not the chrome): deepened from the mark's #0082ff in
+     light mode so it holds on the pale gradient, lightened to #5aa9ff
+     in dark mode so it holds on the dark gradient. */
+  --muse-mark:#0070e0;
   /* Card design tokens — the one base recipe every card type shares
      (case, law, practice, company and organ cards, plus the surface
      cousins: boxes, chart boxes, totals, the filter panel, details,
@@ -114,15 +119,24 @@
   --card-hover-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 color-mix(in srgb,#003078 12%,transparent),0 10px 28px rgba(0,48,120,.14);
   --card-hover-transform:translateY(-1px);
   --card-foot-rule:1px solid var(--card-border-color);
-  /* The bottom inset below every card's foot: with the 1px
+  /* The bottom inset below a card's foot: with the 1px
      bottom border it sums to 17px from the foot's bottom to
      the card's bottom border (16 + 1) — the read-more line's
-     bottom on the compact case, news and national-law cards,
-     and the base
-     the centred pill-card line sits 9.9px above (26.9px in
-     all). The news card's frame is also 1px, so its body
-     spends the same inset — see the card-foot rule at the
-     end of this file, which spends this token. */
+     bottom on the compact case and news cards. The pill
+     categories (law, practice and entity cards, pill-less
+     peers included so each category's feet stay uniform)
+     spend half of it, 8px: the 40px pill already carries
+     its own breathing room, so the full inset under it read
+     as dead space — pill bottom to card bottom is 9px, and
+     the centred read-more line sits 9.9px above that
+     (18.9px in all). On law and practice cards the foot's
+     padding-top spends the same half, so the pill sits
+     equidistant between the foot's separating line above it
+     and the card's bottom border below it — line to pill
+     equals pill to bottom border, each side the halved inset
+     plus its 1px border. The news card's frame is also 1px, so
+     its body spends the full inset — see the card-foot rule
+     at the end of this file, which spends this token. */
   --card-foot-bottom:16px;
   /* Pill radius: one token for every pill-shaped element on the
      site — status/outcome and withdrawn-law pills, inner-link
@@ -163,7 +177,7 @@
   :root{ --bg:#0e1319; --bg-gradient-start:#182434; --bg-gradient-end:#0e1319; --surface:#161e28; --surface2:#1c2633; --ink:#eef2f7; --muted:#9aa8b8; --line:#2a3646; --chip:#223044; --eu:#7fb0ff; --link:#8ab6ff; --inv-bg:#eef2f7; --inv-fg:#121a26; --info-link-fg:#ffcc00; --hint-disc-bg:transparent;
     --chrome-bg:#b7c9e2; --chrome-fg:#121a26; --chrome-fg-muted:#333d4c;
     --chrome-hover:#a2b8d5; --chrome-line:#8fa8c8; --chrome-accent:#004494;
-    --chrome-pill-bg:#121a26; --chrome-pill-fg:#ffffff; --chrome-muse:#0057b8;
+    --chrome-pill-bg:#121a26; --chrome-pill-fg:#ffffff; --muse-mark:#5aa9ff;
     /* Inset/paper cards in dark: the paper sits a step lighter
        than the page gradient (#182434 to #0e1319) and the dark
        --surface (#161e28) at #1b2635, warming lighter on hover
@@ -400,9 +414,9 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
    so the page's top and bottom furniture match). Structure: brand column
    with the logo mark, an Explore column whose buttons switch views
    (wired in app.js via data-footer-view), and a "This snapshot" column
-   carrying the old footer's info — last-updated date, the will-move
-   warning and the About link — laid out as a small facts list. The
-   closing credit line sits under a hairline at the very end. --- */
+   carrying the old footer's info — last-updated date and coverage —
+   laid out as a small facts list. The closing line under a hairline
+   points to the structured data on GitHub. --- */
 .site-footer{margin-top:48px;background:var(--chrome-bg);color:var(--chrome-fg);padding:40px 0 max(30px,env(safe-area-inset-bottom,0px))}
 .footer-main{display:grid;grid-template-columns:1.35fr .55fr 1fr;gap:36px}
 @media(max-width:860px){.footer-main{grid-template-columns:1fr 1fr}}
@@ -421,28 +435,28 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
 .footer-nav button{background:none;border:0;padding:5px 0;font:inherit;font-size:14px;font-weight:600;color:var(--chrome-fg);cursor:pointer;text-align:left}
 .footer-nav button:hover{text-decoration:underline;text-underline-offset:3px}
 .footer-nav button:focus-visible{outline:2px solid var(--chrome-accent);outline-offset:2px;border-radius:3px}
-.footer-facts{margin:0 0 12px;display:grid;gap:8px}
+.footer-facts{margin:0;display:grid;gap:8px}
 .footer-facts div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:baseline}
 .footer-facts dt{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:color-mix(in srgb,var(--chrome-fg) 70%,transparent)}
 .footer-facts dd{margin:0;font-size:13.5px;font-weight:600}
-.footer-snapshot p{margin:0;font-size:13.5px;line-height:1.6;color:color-mix(in srgb,var(--chrome-fg) 82%,transparent)}
-.footer-snapshot p+p{margin-top:8px}
-.footer-snapshot a{color:var(--chrome-fg);font-weight:600}
-.footer-credit{margin-top:36px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--chrome-fg) 20%,transparent)}
-.footer-credit p{margin:0;font-size:13.5px;line-height:1.6;color:color-mix(in srgb,var(--chrome-fg) 82%,transparent)}
-.footer-muse{display:inline-flex;align-items:center;gap:5px;color:var(--chrome-fg);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.footer-muse:hover{text-decoration-thickness:2px}
-.footer-muse:focus-visible{outline:2px solid var(--chrome-accent);outline-offset:2px;border-radius:3px}
-/* Muse logo in the credit line: the M-spark itself, with no disc or
-   background behind it — it sits directly against the footer background.
-   The viewBox in the markup is cropped tight to the spark, so at
-   34×22px it reads clearly larger than the old 20px badge. It is stroked
-   in currentColor, coloured here against the footer via --chrome-muse:
-   a lightened blue (#5aa9ff) that stands out on the navy footer in light
-   mode, and a deepened blue (#0057b8) on the pale-blue footer in dark
-   mode, where the mark's original #0082ff would sit too close in value
-   to the background. */
-.muse-icon{width:34px;height:22px;flex:none;display:block;color:var(--chrome-muse)}
+.footer-data{margin-top:36px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--chrome-fg) 20%,transparent)}
+.footer-data p{margin:0;font-size:13.5px;line-height:1.6;color:color-mix(in srgb,var(--chrome-fg) 82%,transparent)}
+.footer-data a{color:var(--chrome-fg);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.footer-data a:hover{text-decoration-thickness:2px}
+.footer-data a:focus-visible{outline:2px solid var(--chrome-accent);outline-offset:2px;border-radius:3px}
+/* Agent credit closing the About page: one muted line under a hairline,
+   each agent named as a bold link carrying its logo inline. The Muse
+   M-spark sits directly on the page background, stroked in currentColor
+   via --muse-mark (viewBox cropped tight to the spark, 34×22px). The
+   Hermes mark is black on transparency, so it rides a white plate —
+   the same plate in both themes, since on the dark gradient the black
+   hair would otherwise vanish. */
+.about-credit{margin:40px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;line-height:1.65;color:var(--muted)}
+.agent-link{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.agent-link:hover{text-decoration-thickness:2px}
+.agent-link:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.muse-icon{width:34px;height:22px;flex:none;display:block;color:var(--muse-mark)}
+.hermes-icon{width:22px;height:22px;flex:none;display:block;object-fit:contain;background:#ffffff;border-radius:5px;padding:1px;box-sizing:border-box}
 .hidden{display:none!important}
 /* Chart hint directly above the chart boxes, left of the ⓘ About link
    on the same row: a framed chip — surface, hairline border, ink
@@ -592,7 +606,10 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    tall card the tally drops to the foot instead of floating under the
    teaser, and the foot itself then follows it with no extra gap. */
 .law-card .vote{margin:auto 0 0}
-.law-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:0;padding-top:8px;border-top:var(--card-foot-rule)}
+/* padding-top is the halved --card-foot-bottom, the same expression
+   as the card's padding-bottom (foot-alignment rule at the end of
+   this file): line to pill equals pill to bottom border. */
+.law-card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:0;padding-top:calc(var(--card-foot-bottom)/2);border-top:var(--card-foot-rule)}
 .law-card:hover .read-more{text-decoration:underline;text-underline-offset:3px}
 /* Counted Parliament tallies: ballot-box icon, then the split in green
    (for) and red (against), each with its own symbol so the numbers never
@@ -634,15 +651,19 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .law-card>.law-flag{position:absolute;z-index:0;top:0;right:0;width:64%;height:100%;opacity:.13;pointer-events:none;border-radius:0 calc(var(--card-radius) - var(--card-top-rule-width)) calc(var(--card-radius) - var(--card-border-width)) 0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 58%);mask-image:linear-gradient(90deg,transparent 0%,#000 58%)}
 .law-flag svg{display:block;width:100%;height:100%}
 @media(prefers-color-scheme:dark){.law-card>.law-flag{opacity:.16}}
-/* Practice cards use the lean entity/law-card form without a badge column:
-   title and teaser first, then the foot, and the full account in the
-   modal. The body stretches to the equal-height grid row and the foot's
-   auto top margin pins it to the bottom, so feet align across a row. */
-.practice-card{background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:var(--card-padding);box-shadow:var(--card-shadow);display:flex;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+/* Practice cards use the lean entity/law-card form: the practice badge in
+   its own left column (54px, 14px gap, top-aligned like the entity and
+   national-law badges), title and teaser in the body column to its right,
+   then the foot, and the full account in the modal. The body stretches to
+   the equal-height grid row and the foot's auto top margin pins it to the
+   bottom, so feet align across a row. */
+.practice-card{background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:var(--card-padding);box-shadow:var(--card-shadow);display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 .practice-card-body{flex:1 1 auto;min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:8px}
 .practice-card h3{margin:0;font-family:var(--card-title-font);font-size:var(--card-title-size);font-weight:var(--card-title-weight);line-height:var(--card-title-line-height);letter-spacing:var(--card-title-letter-spacing);color:var(--ink)}
 .practice-card .practice-teaser{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
-.practice-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px;border-top:var(--card-foot-rule)}
+/* padding-top as on the law foot: the halved --card-foot-bottom,
+   so line to pill equals pill to bottom border. */
+.practice-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:calc(var(--card-foot-bottom)/2);border-top:var(--card-foot-rule)}
 .practice-filter{white-space:nowrap}
 .practice-card:hover .read-more{text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.practice-card{transition:none}}
@@ -1228,23 +1249,42 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
 @media(prefers-reduced-motion:reduce){.snap{transition:none}}
 
 /* --- Foot alignment: centreline on pill cards, one baseline
-   within each mixed grid, pill-free grids compact ---
+   within each mixed grid, case/news compact ---
    (1) Centreline: wherever the foot text ("Read more", "How
    it works", "Company profile") shares its row with the 40px
-   "Show N cases" pill — law, practice and company cards —
+   "Show N cases" pill — law, practice, company and civil cards —
    the foot centres its items (align-items:center), so text
    and pill share a centreline. Bottom-aligning every foot
    (the previous rule, chasing one 17px read-more baseline
    across all card types) left the text sitting ~10px low
    against the pill: (40 − 20.15)/2, the read-more line being
    13px at 1.55 line-height. Centred, the line's bottom sits
-   26.9px above the card's bottom border — 9.9px of centring
-   offset plus the 17px inset below the foot (point 3).
+   18.9px above the card's bottom border — 9.9px of centring
+   offset plus the halved 9px inset below the foot (point 3):
+   the pill categories spend half the --card-foot-bottom
+   padding, since the 40px pill already carries its own
+   breathing room and the full inset under it read as dead
+   space. Pill bottom to card bottom is 9px (8px padding
+   over the 1px border), down from 17px. On law and
+   practice cards, whose feet carry the separating line,
+   the foot's padding-top is that same halved inset —
+   calc(var(--card-foot-bottom)/2), the identical expression
+   the card's padding-bottom spends below — so the
+   equality is structural, not two literals that happen to
+   agree: line to pill equals pill to bottom border (9px
+   each side today, 1px border included), and retuning the
+   token moves both sides together. Company and civil
+   feet have no separating line, so their 12px top padding
+   stays a plain gap above the pill, outside the invariant.
    (2) One baseline within mixed grids: cards that share a
    grid with pill cards but carry no pill of their own
    reserve the pill's 40px in their foot and centre the line
-   in it, so their read-more bottom lands on the same 26.9px
-   and a mixed row keeps one baseline. Among law cards that
+   in it, so their read-more bottom lands on the same 18.9px
+   and a mixed row keeps one baseline. The halved inset
+   likewise covers every pill-less peer in a pill category —
+   national-law cards among the law cards, organ cards among
+   the entity cards — so a category's feet stay uniform
+   whether or not a given card shows the pill. Among law cards that
    is only the pill-less cards in the platform and general
    grids (USB-C, AI Act, Data Act, Cyber Resilience Act,
    Platform-to-Business and Omnibus alongside DMA/DSA;
@@ -1252,20 +1292,22 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    Regulation alongside the basis laws) — hence the reserve
    rule is scoped to those two grids. EU organ cards reserve
    likewise. The min-height is stated as 40px plus
-   the foot's own top padding (and, on law feet, the 1px top
-   rule) because the global border-box sizing would otherwise
-   fold that padding into the 40px and centre the line in a
+   the foot's own top padding — on law feet the same
+   calc(var(--card-foot-bottom)/2) the foot itself spends,
+   so the reserve tracks the invariant — (and, on law feet,
+   the 1px top rule) because the global border-box sizing
+   would otherwise fold that padding into the 40px and
+   centre the line in a
    31px (law) or 28px (organ) box, several px low. A law foot
    whose basis has no cases carries the muted "No cases" chip
    instead of a pill; :not(:has(.inner-link)) reserves the
    height for it too, and chip and line centre together. The
    organ foot is .snap-foot without .company-card-foot — the
    company foot carries both classes and already has its pill.
-   (3) Case, news and national-law compact: none of them
-   shares a grid with pill cards — the national laws have
-   their own grid and no pill anywhere in it — so they
-   reserve nothing and the line's bottom
-   stays at the 17px inset every card spends below its foot
+   (3) Case and news compact: neither shares a category
+   with pill cards, so they reserve nothing, keep the full
+   inset, and the line's bottom
+   stays at the 17px inset below the foot
    (--card-foot-bottom over the 1px bottom border; the news
    body adds the border-width difference back, currently
    zero, and its line is a block so no strut line box lifts
@@ -1280,7 +1322,8 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    line (67px on a narrow company card before wrap-reverse).
    Wrapped, each item is alone on its line, so centring has
    nothing to centre against and the line's bottom returns to
-   the compact 17px; pill-less feet in mixed grids keep
+   the halved 9px inset, the pill a flex gap above it;
+   pill-less feet in mixed grids keep
    their reserved height, having no second line to wrap.
    (4) The organ foot's pin: it was a <p>, and .snap-body
    p{margin:0} outranks .snap-foot{margin-top:auto}, so the
@@ -1295,9 +1338,10 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    card's hover (the :has rules above). */
 .card-foot{display:flex;align-items:flex-start;flex-wrap:wrap-reverse}
 .law-card-foot,.practice-card-foot,.company-card-foot,.civil-card-foot,.snap-foot{display:flex;align-items:center;flex-wrap:wrap-reverse}
-:is(#lawsPlatformGrid,#lawsGeneralGrid) .law-card-foot:not(:has(.inner-link)){min-height:calc(40px + 8px + 1px)}
+:is(#lawsPlatformGrid,#lawsGeneralGrid) .law-card-foot:not(:has(.inner-link)){min-height:calc(40px + var(--card-foot-bottom)/2 + 1px)}
 .snap-foot:not(.company-card-foot):not(.civil-card-foot){min-height:calc(40px + 12px)}
-.card,.law-card,.practice-card,.snap{padding-bottom:var(--card-foot-bottom)}
+.card{padding-bottom:var(--card-foot-bottom)}
+.law-card,.practice-card,.snap{padding-bottom:calc(var(--card-foot-bottom)/2)}
 .news-body{padding-bottom:calc(var(--card-foot-bottom) + var(--card-border-width) - 1px)}
 .read-more,.news-read{line-height:1.55}
 .snap-body>.snap-foot{margin-top:auto}
@@ -1333,7 +1377,8 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    paper background and 1px hairline from the tokens), and the
    hero meta-box (inverted, borderless; radius only).
    The foot stays pinned by its auto margin above the
-   --card-foot-bottom inset and the 1px bottom border (17px
-   together; the centred pill-card line sits 9.9px above
-   that, 26.9px in all — see the foot-alignment rule above). */
+   bottom inset and the 1px bottom border (17px together
+   on compact case/news cards, 9px on the pill categories;
+   the centred pill-card line sits 9.9px above that,
+   18.9px in all — see the foot-alignment rule above). */
 .card,.law-card,.practice-card,.snap,.box,.chart-box,.totals,.controls,.chart-selection,.stats,.empty-state,details{border-top:var(--card-top-rule-width) solid var(--card-top-rule-color);box-shadow:var(--card-shadow)}

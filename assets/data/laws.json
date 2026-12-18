@@ -101,7 +101,7 @@
     "lead": "The GDPR is the EU&rsquo;s general data-protection regulation &mdash; the basis of most data-protection cases against the six companies. GDPR cases rest on this regulation alone; cookie and device-access cases rest on the ePrivacy Directive instead.",
     "prose": [
       "Regulation (EU) 2016/679 supplies the rules the GDPR cases turn on &mdash; a lawful basis for processing, transparency, data-subject rights, impact assessments (Art. 35), security of processing and the rules on transfers out of the EU (Arts. 44&ndash;49). Cross-border cases are led by the authority of the company&rsquo;s EU main establishment under the one-stop-shop (Art. 56), which is why so many of these cases are Irish.",
-      "Parliament adopted the GDPR on 14 April 2016, approving the Council&rsquo;s position at second reading (P8_TA(2016)0125). The adopted text records that approval rather than a counted for/against split, so no tally is given for this vote."
+      "Parliament adopted its first-reading position on 12 March 2014 by 621 votes to 10, with 22 abstentions. The Council adopted its position on 8 April 2016, and Parliament approved that position at second reading on 14 April 2016 (P8_TA(2016)0125); with no amendments or rejection motion tabled, that approval has no counted for/against split."
     ],
     "facts": [
       [
@@ -109,12 +109,24 @@
         "(EU) 2016/679"
       ],
       [
+        "First-reading vote",
+        "12 March 2014"
+      ],
+      [
+        "Tally",
+        "621 for · 10 against · 22 abstentions"
+      ],
+      [
         "Adopted",
         "14 April 2016",
-        "Parliament approved the Council’s position at second reading (P8_TA(2016)0125); the adopted text records that approval rather than a counted for/against split, so no tally is given for this vote."
+        "The Council adopted its position on 8 April 2016 and Parliament approved it at second reading (P8_TA(2016)0125); with no amendments or rejection motion tabled, that approval has no counted for/against split."
       ]
     ],
     "sources": [
+      [
+        "Legislative Observatory (OEIL) — procedure 2012/0011(COD)",
+        "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2012/0011(COD)"
+      ],
       [
         "Parliament adopted text — 14 April 2016",
         "https://www.europarl.europa.eu/doceo/document/TA-8-2016-0125_EN.html"
@@ -122,8 +134,14 @@
     ],
     "cardTitle": "GDPR",
     "teaser": "The general data-protection law: lawful basis, transparency, data-subject rights, security and transfers out of the EU.",
-    "voteLine": "Adopted 14 Apr 2016 — Council position approved at second reading; no counted split",
+    "voteLine": "Vote 12 Mar 2014 — 621 for · 10 against",
     "section": "general",
+    "vote": {
+      "date": "12 Mar 2014",
+      "for": 621,
+      "against": 10,
+      "abstain": 22
+    },
     "ord": 1,
     "readLabel": "Read more &rarr;",
     "ariaLabel": "Read more about the GDPR and the 2016 adoption",
@@ -193,7 +211,7 @@
     "sources": [],
     "cardTitle": "Antitrust — Art. 102 TFEU",
     "teaser": "A dominant company may not abuse its position. Enforced by the Commission and national competition authorities.",
-    "voteLine": "Treaty article — no Parliament adoption vote",
+    "voteLine": "Treaty article (primary EU law)",
     "section": "general",
     "ord": 3,
     "readLabel": "Read more &rarr;",
@@ -226,7 +244,7 @@
     "sources": [],
     "cardTitle": "Merger control",
     "teaser": "Commission review of takeovers, including smaller deals a member state refers up &mdash; the route in NVIDIA&rsquo;s Run:ai case.",
-    "voteLine": "Council Regulation 139/2004 — no Parliament adoption vote",
+    "voteLine": "Council Regulation 139/2004",
     "section": "general",
     "ord": 5,
     "readLabel": "Read more &rarr;",
@@ -234,18 +252,18 @@
     "basis": "Merger"
   },
   "other": {
-    "kick": "Mixed bases",
-    "title": "Other / national law",
+    "kick": "National law",
+    "title": "National law",
     "lead": "Some proceedings rest on national law rather than EU regulation.",
     "prose": [
-      "This group covers a French criminal investigation into Siri recordings, Dutch civil litigation over Meta&rsquo;s smart glasses, a Spanish court award to publishers, and the German Bundeskartellamt&rsquo;s competition decision against Amazon. Each rests on its actual basis &mdash; national criminal, civil or competition law &mdash; not on a Commission or data-protection mandate.",
+      "This group covers a Spanish fine under pre-GDPR data-protection law, a French criminal investigation into Siri recordings, Dutch and German civil litigation over Meta&rsquo;s smart glasses, a Spanish court award to publishers, and the German Bundeskartellamt&rsquo;s competition decision against Amazon. Each rests on a member state&rsquo;s own law &mdash; national data-protection, criminal, civil or competition law &mdash; rather than an EU regulation.",
       "No single Parliament vote applies to this group. The national laws in the Regulatory Framework explain the main national frameworks these items rest on."
     ],
     "facts": [
       [
         "Basis",
-        "National criminal, civil or competition law",
-        "Covers a French criminal investigation, Dutch civil litigation, a Spanish court award and the Bundeskartellamt’s competition decision against Amazon."
+        "National data-protection, criminal, civil or competition law",
+        "Covers a Spanish pre-GDPR fine, a French criminal investigation, Dutch and German civil litigation, a Spanish court award and the Bundeskartellamt’s competition decision against Amazon."
       ],
       [
         "Parliament vote",
@@ -253,13 +271,13 @@
       ]
     ],
     "sources": [],
-    "cardTitle": "Other / national law",
-    "teaser": "Proceedings that rest on national criminal, civil or competition law rather than an EU regulation.",
+    "cardTitle": "National law",
+    "teaser": "Proceedings that rest on national data-protection, criminal, civil or competition law rather than an EU regulation.",
     "voteLine": "No single Parliament vote — see the national laws",
     "section": "general",
     "ord": 4,
     "readLabel": "Read more &rarr;",
-    "ariaLabel": "Read more about cases resting on national or other law",
+    "ariaLabel": "Read more about cases resting on national law",
     "basis": "Other"
   },
   "usbc": {
@@ -628,7 +646,7 @@
     "lead": "The Platform-to-Business Regulation was the EU&rsquo;s first platform law &mdash; the template the DMA later built on.",
     "prose": [
       "Regulation (EU) 2019/1150 requires online intermediation services and search engines to be transparent about their terms, their ranking parameters and their use of business users&rsquo; data, and to offer redress when they restrict or delist a business. It was written with Amazon&rsquo;s Marketplace and Google Search squarely in view.",
-      "Parliament adopted it on 17 April 2019, and it applied from 12 July 2020. Parliament&rsquo;s press record of the adoption carries no for/against/abstention split, so no tally is given."
+      "Parliament adopted it on 17 April 2019 by 632 votes to 22, with 3 abstentions (T8-0398/2019), and it applied from 12 July 2020."
     ],
     "facts": [
       [
@@ -637,7 +655,8 @@
       ],
       [
         "Adopted",
-        "17 April 2019"
+        "17 April 2019",
+        "Adopted text T8-0398/2019, procedure 2018/0112(COD)."
       ],
       [
         "Applies",
@@ -645,23 +664,32 @@
       ],
       [
         "Tally",
-        "None published",
-        "Parliament’s press record of the adoption carries no for/against/abstention split, so no tally is given."
+        "632 for · 22 against · 3 abstentions"
       ]
     ],
     "sources": [
       [
         "Text on EUR-Lex",
         "https://eur-lex.europa.eu/eli/reg/2019/1150"
+      ],
+      [
+        "Legislative Observatory (OEIL) — procedure 2018/0112(COD)",
+        "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2018/0112(COD)"
       ]
     ],
     "cardTitle": "Platform-to-Business Regulation",
     "teaser": "The first EU platform rules: fair terms, ranking transparency and redress for business users of marketplaces and search.",
-    "voteLine": "Adopted 17 Apr 2019 — no tally in Parliament&rsquo;s press record",
+    "voteLine": "Vote 17 Apr 2019 — 632 for · 22 against",
     "section": "platform",
+    "vote": {
+      "date": "17 Apr 2019",
+      "for": 632,
+      "against": 22,
+      "abstain": 3
+    },
     "ord": 7,
     "readLabel": "Read more &rarr;",
-    "ariaLabel": "Read more about the Platform-to-Business Regulation"
+    "ariaLabel": "Read more about the Platform-to-Business Regulation and its Parliament vote"
   },
   "omnibus": {
     "kick": "European Parliament vote",
@@ -669,7 +697,7 @@
     "lead": "The Omnibus Directive modernised EU consumer law for online marketplaces &mdash; transparency about ranking and reviews, and fines with real teeth.",
     "prose": [
       "Directive (EU) 2019/2161 amended the unfair-terms, price-indication, unfair-commercial-practices and consumer-rights directives. Traders and platforms &mdash; Amazon, Google, Apple and Meta among them &mdash; must say when search results are paid placements, how rankings are ordered and whether reviews are genuine, and member states gained stronger sanctioning powers.",
-      "Parliament adopted its position on 17 April 2019, the same day as the P2B Regulation. The Directive entered into force on 7 January 2020 and national rules applied from 28 May 2022. As with P2B, no counted tally accompanies the adoption in the sources."
+      "Parliament adopted its position on 17 April 2019 by 474 votes to 163, with 14 abstentions (T8-0399/2019) — the same day as the P2B Regulation. The Directive entered into force on 7 January 2020 and national rules applied from 28 May 2022."
     ],
     "facts": [
       [
@@ -679,7 +707,7 @@
       [
         "Adopted",
         "17 April 2019",
-        "Adopted the same day as the Platform-to-Business Regulation."
+        "Adopted text T8-0399/2019, procedure 2018/0090(COD); adopted the same day as the Platform-to-Business Regulation."
       ],
       [
         "National rules apply",
@@ -688,23 +716,32 @@
       ],
       [
         "Tally",
-        "None published",
-        "No counted tally accompanies the adoption in the sources."
+        "474 for · 163 against · 14 abstentions"
       ]
     ],
     "sources": [
       [
         "Text on EUR-Lex",
         "https://eur-lex.europa.eu/eli/dir/2019/2161/oj/eng?ref=therecursive.com"
+      ],
+      [
+        "Legislative Observatory (OEIL) — procedure 2018/0090(COD)",
+        "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2018/0090(COD)"
       ]
     ],
     "cardTitle": "Omnibus Directive",
     "teaser": "Stronger consumer law for the platform era: marketplace and ranking transparency, tougher sanctions.",
-    "voteLine": "Adopted 17 Apr 2019 — no tally in Parliament&rsquo;s press record",
+    "voteLine": "Vote 17 Apr 2019 — 474 for · 163 against",
     "section": "platform",
+    "vote": {
+      "date": "17 Apr 2019",
+      "for": 474,
+      "against": 163,
+      "abstain": 14
+    },
     "ord": 8,
     "readLabel": "Read more &rarr;",
-    "ariaLabel": "Read more about the Omnibus Directive"
+    "ariaLabel": "Read more about the Omnibus Directive and its Parliament vote"
   },
   "eprivacy": {
     "kick": "The vote that never happened",
