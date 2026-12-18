@@ -86,11 +86,13 @@
      depression: the background warms to a pale yellow paper
      (#fffdf3), the side and bottom borders go full EU navy, and
      the 3px top rule turns EU yellow — the width never changes,
-     so nothing shifts — with at most a 1px lift and a wee bit of
-     diffuse navy shadow under the sheet (hover only; the resting
-     shadow stays inset-only, so a page of cards at rest still
-     reads as paper set into the page, and only the card under
-     the pointer lifts off it). The foot rule
+     so nothing shifts. No hover shadow either: the resting
+     inset lines stay exactly as they are, so hover is colour,
+     border and top rule only. No hover lift: a 1px translate
+     made the card's text and hairlines shimmer through subpixel
+     positions as it animated (visible as a wiggle in Firefox),
+     so --card-hover-transform is none and hover switches
+     instantly on entry and exit — no transition at all. The foot rule
      is the hairline colour at 1px. Clickable cards and the
      static panel cousins share the whole treatment (the inset
      shadow reaches the panels via the top-rule recipient rule
@@ -116,8 +118,7 @@
   --card-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 color-mix(in srgb,#003078 8%,transparent);
   --card-hover-border-color:#003078;
   --card-hover-top-rule-color:#ffcc00;
-  --card-hover-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 color-mix(in srgb,#003078 12%,transparent),0 10px 28px rgba(0,48,120,.14);
-  --card-hover-transform:translateY(-1px);
+  --card-hover-transform:none;
   --card-foot-rule:1px solid var(--card-border-color);
   /* The bottom inset below a card's foot: with the 1px
      bottom border it sums to 17px from the foot's bottom to
@@ -187,23 +188,20 @@
        the light theme's EU-yellow top rule, which needs no
        restating. The inset highlight is the same blue at low
        alpha over a black bottom shade, so the sheet edge reads
-       without glowing. Dark hover has no external diffuse shadow
-       at all: a pale EU-blue cast was tried and read as
-       transparency/fog bleeding into the page gradient, because
-       the card already lightens on hover — light around a lit
-       card is glow, not shadow, and it dissolved the card's
-       edges instead of anchoring it. The colour highlight alone
-       carries the hover here (lighter paper, full-strength pale
-       border, yellow top rule, 1px lift); the hover shadow is
-       just the inset lines, brightened. Light mode keeps its
-       diffuse navy cast, where shadow logic works. */
+       without glowing. Neither theme casts a hover shadow: a
+       pale EU-blue cast in dark mode read as transparency/fog
+       bleeding into the page gradient, because the card already
+       lightens on hover — light around a lit card is glow, not
+       shadow — and the light theme's diffuse navy cast went the
+       same way. The colour highlight alone carries the hover
+       (lighter paper, full-strength pale border, yellow top
+       rule), the resting inset lines unchanged. */
     --card-bg:#1b2635;
     --card-hover-bg:#222f42;
     --card-border-color:color-mix(in srgb,#b7c9e2 32%,transparent);
     --card-top-rule-color:color-mix(in srgb,#b7c9e2 38%,transparent);
     --card-hover-border-color:#b7c9e2;
-    --card-shadow:inset 0 1px 0 rgba(183,201,226,.16),inset 0 -1px 0 rgba(0,0,0,.4);
-    --card-hover-shadow:inset 0 1px 0 rgba(183,201,226,.24),inset 0 -1px 0 rgba(0,0,0,.4); }
+    --card-shadow:inset 0 1px 0 rgba(183,201,226,.16),inset 0 -1px 0 rgba(0,0,0,.4); }
 }
 *{box-sizing:border-box}
 /* Page background: a very subtle, mostly horizontal linear gradient,
@@ -506,14 +504,23 @@ summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:
    row to the taller one, and the chart area flexes to absorb the difference
    (e.g. the longer year title wrapping), keeping the two boxes equal height
    at every width; on the single-column mobile layout each box is simply as
-   tall as its chart. Both SVGs also share the same 560x300 viewBox — see
-   renderCompany. */
+   tall as its chart. Both SVGs also share one viewBox size at either
+   geometry (560x300 desktop, 380x330 mobile) — see chartGeometry. */
 .chart-box>div[role="img"]{flex:1 1 auto;display:flex;align-items:center}
 .chart-box h3{margin:0 0 12px;font-size:17px;line-height:1.25}
 .chart-box .chart-sub{margin:0 0 12px;font-size:13px;color:var(--muted)}
 .chart-box svg{width:100%;height:auto;display:block}
 .chart-box svg text{font-family:"IBM Plex Sans",system-ui,sans-serif;fill:var(--ink)}
 .chart-box svg .muted-t{fill:var(--muted)}
+/* Mobile chart geometry (see chartGeometry in app.js): below 640px the
+   charts redraw in a narrower viewBox with larger type, and the box
+   padding tightens from 18px to 12px so the chart itself keeps as much
+   of the phone's width as possible. The year chart's value labels get
+   a halo in the box's own background colour: at this size a label is
+   wider than its year column, and the halo keeps it readable where it
+   crosses a neighbouring bar or grid line. */
+@media(max-width:640px){.chart-box{padding:12px}}
+.chart-box svg .chart-value{paint-order:stroke;stroke:var(--card-bg);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
 .chart-box svg .grid-line{stroke:var(--line);stroke-width:1}
 .chart-box svg .axis-line{stroke:var(--muted);stroke-width:1}
 .chart-note{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.5}
@@ -596,7 +603,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    full height and stacks its rows with the old 8px gap, so the vote
    line's auto top margin still pins vote + foot to the bottom of
    equal-height grid rows. */
-.law-card{display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.law-card{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
 .law-card-body{flex:1 1 auto;align-self:stretch;display:flex;flex-direction:column;gap:8px}
 .law-card .law-card-body h3{margin:0}
 .law-card h3{margin:0}
@@ -657,7 +664,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    then the foot, and the full account in the modal. The body stretches to
    the equal-height grid row and the foot's auto top margin pins it to the
    bottom, so feet align across a row. */
-.practice-card{background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:var(--card-padding);box-shadow:var(--card-shadow);display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.practice-card{background:var(--card-bg);border:var(--card-border-width) solid var(--card-border-color);border-radius:var(--card-radius);padding:var(--card-padding);box-shadow:var(--card-shadow);display:flex;gap:14px;align-items:flex-start;cursor:pointer}
 .practice-card-body{flex:1 1 auto;min-width:0;align-self:stretch;display:flex;flex-direction:column;gap:8px}
 .practice-card h3{margin:0;font-family:var(--card-title-font);font-size:var(--card-title-size);font-weight:var(--card-title-weight);line-height:var(--card-title-line-height);letter-spacing:var(--card-title-letter-spacing);color:var(--ink)}
 .practice-card .practice-teaser{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
@@ -666,10 +673,8 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .practice-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:calc(var(--card-foot-bottom)/2);border-top:var(--card-foot-rule)}
 .practice-filter{white-space:nowrap}
 .practice-card:hover .read-more{text-decoration:underline;text-underline-offset:3px}
-@media(prefers-reduced-motion:reduce){.practice-card{transition:none}}
 .laws-subhead{font-family:"Newsreader",serif;font-size:25px;line-height:1.1;margin:32px 0 4px;letter-spacing:-.01em}
 .laws-subhead+p{color:var(--muted);margin:0 0 14px;max-width:74ch;font-size:14.5px;line-height:1.6}
-@media(prefers-reduced-motion:reduce){.law-card{transition:none}}
 
 /* --- Restructured layout: slim hero, view tabs, compact cards, modal --- */
 .hero-compact{padding:110px 0 30px}
@@ -756,7 +761,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .site-nav.is-collapsed.menu-open .nav-link.active{background:var(--chrome-pill-bg);color:var(--chrome-pill-fg)}
 .site-nav.is-collapsed.menu-open .nav-link.active:hover{background:var(--chrome-pill-bg);color:var(--chrome-pill-fg)}
 /* Fixed bar: keep scroll targets clear of it */
-.view-panel,.controls,#view-about>h3[id]{scroll-margin-top:92px}
+.view-panel,.controls,#view-about>h3[id],#commissionHeading,#dpaHeading{scroll-margin-top:92px}
 @media(max-width:640px){
   .site-nav-inner{min-height:0;padding-top:calc(16px - var(--nav-p)*7px);padding-bottom:calc(16px - var(--nav-p)*7px);gap:6px 16px}
   .site-brand{font-size:calc(17.5px - var(--nav-p)*1px);padding:calc(9px - var(--nav-p)*2px) 0}
@@ -825,14 +830,13 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .grid{grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.grid{grid-template-columns:1fr}}
-.card{gap:8px;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
-.card:hover,.law-card:hover,.practice-card:hover,.snap:hover{background:var(--card-hover-bg);border-color:var(--card-hover-border-color);border-top-color:var(--card-hover-top-rule-color);box-shadow:var(--card-hover-shadow);transform:var(--card-hover-transform)}
+.card{gap:8px;cursor:pointer}
+.card:hover,.law-card:hover,.practice-card:hover,.snap:hover{background:var(--card-hover-bg);border-color:var(--card-hover-border-color);border-top-color:var(--card-hover-top-rule-color);transform:var(--card-hover-transform)}
 .card .card-teaser{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;color:var(--muted);margin:0;line-height:1.5}
 .card-foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:auto;padding-top:8px;border-top:var(--card-foot-rule)}
 .card-foot .basis-line{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .read-more{font-size:13px;font-weight:700;color:var(--link);white-space:nowrap}
 .card:hover .read-more{text-decoration:underline;text-underline-offset:3px}
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
 /* --- Stretched-link cards + inner-link affordance ---
    Case, law, practice and company cards are no longer interactive
    articles with links nested inside them. The card title is a real
@@ -860,7 +864,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
    fills and lifts only the link (translateY(-2px) plus a soft shadow)
    and suppresses the card's hover colour change and read-more
    underline (:has below), restoring its resting background,
-   border, inset shadow and position; hovering anywhere else
+   border and position; hovering anywhere else
    warms the card and lights its yellow top rule as before.
    Keyboard focus on the title button rings the
    whole card (the ::after), matching the area Enter / Space
@@ -881,7 +885,7 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 .inner-link{position:relative;z-index:3;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid var(--link);border-radius:var(--pill-radius);background:color-mix(in srgb,var(--link) 8%,var(--surface));color:var(--link);font:inherit;font-size:13.5px;font-weight:700;line-height:1.3;cursor:pointer;text-decoration:none;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
 .inner-link:hover{background:var(--link);border-color:var(--link);color:var(--surface);transform:translateY(-2px);box-shadow:0 6px 14px color-mix(in srgb,var(--link) 35%,transparent)}
 .inner-link:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
-:is(.card,.law-card,.practice-card,.snap-company,.snap-civil):has(.inner-link:hover){background:var(--card-bg);border-color:var(--card-border-color);border-top-color:var(--card-top-rule-color);box-shadow:var(--card-shadow);transform:none}
+:is(.card,.law-card,.practice-card,.snap-company,.snap-civil):has(.inner-link:hover){background:var(--card-bg);border-color:var(--card-border-color);border-top-color:var(--card-top-rule-color);transform:none}
 :is(.card,.law-card,.practice-card,.snap-company,.snap-civil):has(.inner-link:hover) .read-more{text-decoration:none}
 @media(prefers-reduced-motion:reduce){.inner-link{transition:none}.inner-link:hover{transform:none;box-shadow:none}}
 /* Modal tag chips are inner links too (they filter Cases): a visible
@@ -1152,9 +1156,9 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    sat only on the card) and the subtle 135deg gloss reflection over the
    upper image. The gloss fades to transparent by 60%, so where it
    reaches the text at the bottom it is a ~1% white veil at most. */
-.news-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;border:1px solid transparent;border-radius:var(--card-radius);overflow:hidden;overflow:clip;overflow-clip-margin:1px;background:var(--surface);color:#0f172a;text-decoration:none;isolation:isolate;box-shadow:0 16px 36px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.35);transition:box-shadow .18s ease,transform .18s ease}
+.news-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:430px;border:1px solid transparent;border-radius:var(--card-radius);overflow:hidden;overflow:clip;overflow-clip-margin:1px;background:var(--surface);color:#0f172a;text-decoration:none;isolation:isolate;box-shadow:0 16px 36px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.35)}
 @media(max-width:900px){.news-card{min-height:380px}}
-.news-card::before{content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none;border:1px solid rgba(15,23,42,.10);border-radius:var(--card-radius);background-image:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 40%,transparent 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:border-color .18s ease,border-width .18s ease}
+.news-card::before{content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none;border:1px solid rgba(15,23,42,.10);border-radius:var(--card-radius);background-image:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 40%,transparent 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 /* Hover frame — a 1.5px line in the muted tone, drawn as an overlay so
    the card never grows or jitters. Two layers, neither of which affects
    layout: (1) an inset box-shadow on the card itself — painted by the
@@ -1162,11 +1166,14 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    overflow:hidden the way a child layer can be in Firefox; and (2) the
    ::before frame above thickened to 1.5px (it is absolutely positioned,
    so the extra .5px paints over the photo instead of pushing layout).
-   The external shadow keeps the case cards' hover shadow as its base
-   (--card-hover-shadow) and strengthens it slightly, plus a
-   2px transform lift — transforms do not change the card's layout size
-   — so the hover reads clearly even where the photo is busy or light. */
-.news-card:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--muted),0 8px 24px rgba(10,18,32,.14)}
+   The resting glass shadow is restated unchanged alongside the
+   frame — hover adds no shadow of its own, matching the other
+   cards — and dark mode below drops it back to the frame alone,
+   since its resting shadow is none.
+   No transform lift here either, matching the other cards: the
+   old 2px translate shimmered the photo and frame through
+   subpixel positions as it animated. */
+.news-card:hover{box-shadow:inset 0 0 0 1.5px var(--muted),0 16px 36px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.35)}
 .news-card:hover::before{border-color:var(--muted);border-width:1.5px}
 /* The scrim layer sits above the photo, so its inset shadow is a second
    copy of the 1.5px frame (the card's own inset shadow can sit under
@@ -1211,6 +1218,7 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    light-mode shadow, gloss, blur and mask are all switched back off. */
 @media(prefers-color-scheme:dark){
   .news-card{background:#0b1420;color:#fff;box-shadow:none}
+  .news-card:hover{box-shadow:inset 0 0 0 1.5px var(--muted)}
   .news-card::before{border-color:var(--line);background-image:none;box-shadow:none}
   .news-card::after{background-image:linear-gradient(180deg,rgba(7,13,24,.28) 0%,rgba(7,13,24,.52) 22%,rgba(7,13,24,.86) 52%,rgba(7,13,24,.97) 100%);-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:none;mask-image:none}
   .news-meta{color:#dbe4f0}
@@ -1219,7 +1227,6 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
   .news-summary{color:#dbe4f0}
   .news-read{color:#fff}
 }
-@media(prefers-reduced-motion:reduce){.news-card,.news-card::before{transition:none}.news-card:hover{transform:none}}
 /* Company snapshot cards open the full company profile modal; EU organ
    cards keep the same form without the case-filter pill. Every snapshot
    body stretches to the equal-height grid row and stacks, so the foot
@@ -1228,7 +1235,7 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    plain-text card), "Read more" alone on organ cards — pins to the
    bottom and aligns across the row. It wraps rather than squeezes at
    narrow widths. */
-.snap{cursor:pointer;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.snap{cursor:pointer}
 .snap:focus-visible{outline:2px solid var(--eu);outline-offset:2px}
 .snap:hover .read-more{text-decoration:underline;text-underline-offset:3px}
 .snap-foot{margin-top:auto;padding-top:12px}
@@ -1246,7 +1253,6 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
 .civil-filter{padding:0 10px}
 .snap-civil .co-badge-lg{padding:5px}
 .civil-badge{padding:4px}
-@media(prefers-reduced-motion:reduce){.snap{transition:none}}
 
 /* --- Foot alignment: centreline on pill cards, one baseline
    within each mixed grid, case/news compact ---
@@ -1349,14 +1355,11 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    bottom-aligning that foot keeps their baselines together instead
    of dropping the smaller label a pixel below the line. */
 .card-foot .basis-line{line-height:calc(13px*1.55)}
-/* Reduced motion: the 1px hover lift is removed outright and
-   the shadow keeps its resting inset-only form (no diffuse drop
-   either — the two are one "lifting off the page" gesture);
-   hover still answers
-   in colour — warm paper, navy border, yellow top rule, read-
-   more underline — since none of that moves. The per-type
-   rules above already switch the transitions off. */
-@media(prefers-reduced-motion:reduce){.card:hover,.law-card:hover,.practice-card:hover,.snap:hover{transform:none;box-shadow:var(--card-shadow)}}
+/* No reduced-motion card rule is needed: hover has no lift,
+   no shadow change and no transition for anyone — it answers
+   in colour alone (warm paper, navy border, yellow top rule,
+   read-more underline), switching instantly, and none of that
+   moves. */
 /* --- Top rule: the one recipient list ---
    Every card type and panel cousin takes its top border from the
    --card-top-rule-* tokens, stated once here instead of repeated

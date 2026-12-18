@@ -757,22 +757,25 @@ document.addEventListener('click',e=>{
   const al=e.target.closest('[data-civil-link]');
   if(al){ e.preventDefault(); goToCivil(al.dataset.civilLink); return; }
   const cf=e.target.closest('[data-country-filter]');
-  if(cf){ coverageCountry=cf.dataset.countryFilter; apply(); scrollToCards(); return; }
+  if(cf){ coverageCountry=cf.dataset.countryFilter; apply(); landOnFilteredCases(); return; }
   const lr=e.target.closest('[data-law-link]');
   if(lr){ e.preventDefault(); e.stopPropagation(); goToLaw(lr.dataset.lawLink); return; }
   const db=e.target.closest('[data-details]');
   if(db){ openCardModal(Number(db.dataset.details)); return; }
   const cardEl=e.target.closest('.card[data-card-idx]');
   if(cardEl && !e.target.closest('a,button')){ openCardModal(Number(cardEl.dataset.cardIdx)); return; }
+  /* A tag button in a case modal filters Cases and jumps there, replacing
+     the modal's history entry: the "Show N cases" landing — first results
+     heading at ≤1024px, plain view change with no scroll above it. */
   const tb=e.target.closest('.tagbtn');
-  if(tb && tb.dataset.tag){ const inModal=!!tb.closest('#modalOverlay'); toggleFilterForTag(tb.dataset.tag); if(inModal){ hideModalDOM(); showView('cases',{replace:true}); } return; }
+  if(tb && tb.dataset.tag){ const inModal=!!tb.closest('#modalOverlay'); toggleFilterForTag(tb.dataset.tag); if(inModal){ hideModalDOM(); showCasesResults(true); } return; }
   /* Law "Show N cases" buttons: reset every other filter first — search,
      company, tags, statuses, country and the year / enforcer
      selections —
      so Cases shows exactly the N cases on that basis, as the company
      buttons below do. */
   const lf=e.target.closest('.law-filter');
-  if(lf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedActor=null; basisSel.value=lf.dataset.lawBasis; apply(); showView('cases',{replace:wasModal}); return; }
+  if(lf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedActor=null; basisSel.value=lf.dataset.lawBasis; apply(); showCasesResults(wasModal); return; }
   /* Practice "Show N cases" buttons (on the practice card and in its
      modal) use the same filter-and-switch scheme as the law buttons,
      likewise resetting every other filter so Cases shows exactly the
@@ -782,7 +785,7 @@ document.addEventListener('click',e=>{
      modal's history entry, exactly as a tag button inside a case modal
      does, so Back returns to the Practices view. */
   const pf=e.target.closest('.practice-filter');
-  if(pf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; basisSel.value=''; selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedActor=null; selectedTags.clear(); selectedStatuses.clear(); selectedTags.add(pf.dataset.practiceTag); apply(); showView('cases',{replace:wasModal}); return; }
+  if(pf){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; basisSel.value=''; selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedActor=null; selectedTags.clear(); selectedStatuses.clear(); selectedTags.add(pf.dataset.practiceTag); apply(); showCasesResults(wasModal); return; }
   /* Company "Show N cases" buttons on the Entities cards: the same
      filter-and-switch scheme, with every other filter reset first —
      search, tags, statuses, legal basis, country and the year /
@@ -792,7 +795,7 @@ document.addEventListener('click',e=>{
      the state stays visible and removable through the normal chips
      and dropdown. Set, never toggled. */
   const cof=e.target.closest('.company-filter');
-  if(cof){ e.stopPropagation(); q.value=''; basisSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedActor=null; coSel.value=cof.dataset.companyFilter; apply(); showView('cases'); return; }
+  if(cof){ e.stopPropagation(); q.value=''; basisSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedActor=null; coSel.value=cof.dataset.companyFilter; apply(); showCasesResults(false); return; }
   /* Civil-society "Show N cases" buttons (on the organisation card and
      in its modal): the same filter-and-switch scheme, resetting every
      other filter so Cases shows exactly the N proceedings the
@@ -801,7 +804,7 @@ document.addEventListener('click',e=>{
      from the modal the Cases view replaces the modal's history entry,
      as the practice buttons do. */
   const af=e.target.closest('.civil-filter');
-  if(af){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; basisSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedActor=af.dataset.civilFilter; apply(); showView('cases',{replace:wasModal}); return; }
+  if(af){ e.stopPropagation(); const wasModal=!!modalOpenState; if(wasModal) hideModalDOM(); q.value=''; coSel.value=''; basisSel.value=''; selectedTags.clear(); selectedStatuses.clear(); selectedYear=null; selectedEnforcer=null; coverageCountry=null; selectedActor=af.dataset.civilFilter; apply(); showCasesResults(wasModal); return; }
   const cb=e.target.closest('[data-clear-kind]');
   if(cb){
     const k=cb.dataset.clearKind;
@@ -859,15 +862,18 @@ window.__tracker={
      clicked bar shows. The clicked dimension is set (never toggled off by
      a plain click — deselecting is Ctrl+Click's / long-press's job),
      any selection already made on the other chart is kept, so the two
-     combine, and the view jumps to Cases. */
-  jumpYear(y){ selectedYear=y; apply(); scrollToCards(); },
+     combine, and the view jumps to Cases. At ≤1024px that jump lands on
+     the first results heading, like a "Show N cases" pill, rather than
+     leaving the reader at the filter panel; above that width it keeps
+     the existing landing on the filter panel. */
+  jumpYear(y){ selectedYear=y; apply(); landOnFilteredCases(); },
   jumpYearType(y,t){ this.jumpYear(y); },
-  jumpCompany(co){ coSel.value=co; apply(); scrollToCards(); },
+  jumpCompany(co){ coSel.value=co; apply(); landOnFilteredCases(); },
   /* Legacy names: a plain (keyboard / programmatic) activation is a jump. */
   setYear(y){ this.jumpYear(y); },
   setYearType(y,t){ this.jumpYearType(y,t); },
   setCompany(co){ this.jumpCompany(co); },
-  setCountry(country){ coverageCountry=(coverageCountry===country?null:country); apply(); if(coverageCountry) scrollToCards(); }
+  setCountry(country){ coverageCountry=(coverageCountry===country?null:country); apply(); if(coverageCountry) landOnFilteredCases(); }
 };
 /* Scroll behaviour for a view change: smooth normally, instant when the
    reader prefers reduced motion. Every route into a view — navbar links,
@@ -882,9 +888,16 @@ window.__tracker={
    the view changed underneath it. Above 1024px a view change leaves the
    scroll position exactly where it is — Overview included. The width
    breakpoint is the whole rule; there is deliberately no check of whether
-   the new view's heading is already on screen. Chart jumps to Cases are
-   not view-change auto-scrolls: scrollToCards() passes noScroll and does
-   its own scrolling at every width. */
+   the new view's heading is already on screen. Deliberate jumps to Cases
+   are not view-change auto-scrolls: their callers pass noScroll and do
+   their own scrolling. Within this breakpoint, every deliberate jump to
+   filtered cases — "Show N cases" pills, case-modal tag buttons, DPA
+   pills, straight chart-bar clicks and the chart selection bar's View
+   cases button — uses showCasesResults() to scroll past the filter
+   panel to the results; above it, "Show N cases" pills and case-modal
+   tag buttons are plain view changes with no scroll, while DPA pills,
+   chart bars and View cases keep scrollToCards()'s landing on the
+   filter panel (landOnFilteredCases below). */
 function viewScrollBehavior(){
   return (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth';
 }
@@ -1217,8 +1230,10 @@ function scrollToCards(){
      to the Cases panel, and the scrollIntoView below then starts a second
      scroll — the two compete and the page visibly scrolls up then down
      (back-and-forth). With noScroll there is exactly one motion: straight
-     to the filter panel at the top of the Cases view, so a chart jump
-     lands with the applied filter's chips and result count in view.
+     to the filter panel at the top of the Cases view, so the jumps that
+     use this landing — DPA pills, straight chart-bar clicks and the
+     chart selection bar's View cases button, all above 1024px — arrive
+     with the applied filter's chips and result count in view.
      The motion follows the same reduced-motion rule as every other
      view change, and focus still moves to the Cases heading
      (preventScroll, so it does not disturb the scroll). */
@@ -1228,6 +1243,56 @@ function scrollToCards(){
   const target=document.querySelector('.controls');
   if(target) requestAnimationFrame(()=>requestAnimationFrame(()=>target.scrollIntoView({behavior:behavior,block:'start'})));
   else scrollToViewStart('cases');
+}
+/* Landing for every "Show N cases" pill (law basis, practice, company,
+   civil society), for a case-modal tag button, and, at ≤1024px, for a
+   DPA pill, a straight chart-bar click and the chart selection bar's
+   View cases button, after the handler has set the filter and apply()
+   has run. All promise the cases themselves, so at the widths where
+   view-change auto-scroll applies (≤1024px — where the filter panel can
+   fill a whole phone screen) the landing scrolls past the panel to the
+   first visible results heading — Commission, or the DPA heading when
+   the filter leaves only DPA cases (apply() hides the empty group's
+   heading) — with the first cards right under it. The heading's
+   scroll-margin-top in styles.css clears the fixed navbar, the motion
+   follows the reduced-motion rule, and focus still moves to the Cases
+   heading exactly as a plain view change moves it. Above the breakpoint
+   a "Show N cases" pill's or a case-modal tag button's landing is the
+   plain view change it replaces: no scroll at all; DPA pills, chart
+   bars and View cases do not call this there (landOnFilteredCases
+   below sends them to scrollToCards instead).
+   History is untouched either way — replaceHistoryEntry is the caller's
+   wasModal, passed through as showView's replace; DPA-pill and chart
+   jumps pass false, matching the history entry scrollToCards has
+   always pushed. */
+function showCasesResults(replaceHistoryEntry){
+  if(!viewChangeAutoScrollApplies()){ showView('cases',{replace:replaceHistoryEntry}); return; }
+  showView('cases',{replace:replaceHistoryEntry,noScroll:true});
+  focusViewHeading('cases');
+  const behavior=viewScrollBehavior();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const target=['commissionHeading','dpaHeading']
+      .map(id=>document.getElementById(id))
+      .find(el=>el&&!el.classList.contains('hidden'));
+    if(target) target.scrollIntoView({behavior:behavior,block:'start'});
+    else scrollToViewStart('cases');
+  }));
+}
+/* Landing for a jump whose desktop destination is the filter panel: a
+   DPA pill on Entities (the handler has set coverageCountry and run
+   apply() — other filters are kept, so the first visible results
+   heading is usually the DPA heading, and the Commission heading when
+   a Commission case also matches, as France's does), a straight
+   chart-bar click (year or company, after jumpYear / jumpCompany has
+   set the dimension and apply() has run), or the chart selection
+   bar's View cases button (the selection is already applied): the
+   results-heading landing at ≤1024px, the filter-panel landing above
+   it, exactly as each of these landed on desktop before. Ctrl+Click
+   and long-press never reach here — they only toggle the selection
+   in place. */
+function landOnFilteredCases(){
+  if(viewChangeAutoScrollApplies()) showCasesResults(false);
+  else scrollToCards();
 }
 /* Move the (non-sticky) filter bar into the Cases page */
 (function(){ const slot=document.getElementById('controlsSlot'); const ctl=document.querySelector('.controls'); if(slot&&ctl) slot.appendChild(ctl); })();
@@ -1622,6 +1687,46 @@ function updateChartTitles(){
 function updateTotals(){
   updateChartTitles();
 }
+/* Chart geometry, two sizes. Desktop is the original 560-wide viewBox.
+   At phone widths that viewBox scales down to roughly 315 CSS px, so
+   its 10px labels render at about 6px — too small to read. The mobile
+   geometry (<=640px, matching the .chart-box padding breakpoint in
+   styles.css) redraws both charts in a narrower 380-wide viewBox with
+   larger type, so the same labels render at roughly 11-12px on a
+   390px phone: axis and unit labels 13, year-chart values 12.5, year
+   labels 12 shown every four years plus 2026 (every second year would
+   collide at this width), company names 14 and their values 13.
+   Margins grow where the bigger type needs them (company names on the
+   left, value labels on the right, year labels below) and both charts
+   share a 380x330 viewBox so they keep the same height. Crossing the
+   breakpoint re-renders both charts (listener below renderAll). */
+const CHART_MOBILE_MQ=window.matchMedia("(max-width:640px)");
+function chartGeometry(){
+  if(CHART_MOBILE_MQ.matches){
+    return {mobile:true,W:380,H:330,
+      year:{ml:36,mr:8,mt:30,mb:36,axisFont:13,unitFont:13,unitY:16,valueFont:12.5,valueDy:6,yearFont:12,yearDy:21,barInset:1.5},
+      company:{ml:84,mr:72,mt:30,mb:36,rowH:44,axisFont:13,unitFont:13,unitY:16,axisDy:21,nameFont:14,valueFont:13,zeroFont:13,barY:8,barH:28,baselineDy:5}};
+  }
+  return {mobile:false,W:560,H:300,
+    year:{ml:44,mr:6,mt:22,mb:44,axisFont:10.5,unitFont:10.5,unitY:12,valueFont:10,valueDy:5,yearFont:10,yearDy:16,barInset:2},
+    company:{ml:86,mr:64,mt:22,mb:26,rowH:42,axisFont:10.5,unitFont:10.5,unitY:12,axisDy:16,nameFont:12,valueFont:11.5,zeroFont:11.5,barY:8,barH:26,baselineDy:4}};
+}
+/* Rough advance width of a bold value label ("€4.13bn") in viewBox
+   units, from per-character fractions of the font size. Used only by
+   the mobile year chart, to keep labels inside the viewBox and to
+   stagger labels that would otherwise overlap; generous on purpose,
+   so a label is moved rather than left touching its neighbour. */
+function chartValueWidth(text,fontSize){
+  let units=0;
+  for(const ch of text){
+    if(ch>="0"&&ch<="9") units+=0.62;
+    else if(ch==="€") units+=0.64;
+    else if(ch===".") units+=0.32;
+    else if(ch==="m") units+=0.94;
+    else units+=0.64; /* b, n */
+  }
+  return units*fontSize;
+}
 function renderYear(){
   updateChartTitles();
   const years=[]; for(let y=2007;y<=2026;y++) years.push(y);
@@ -1640,16 +1745,26 @@ function renderYear(){
   const maxV=Math.max.apply(null,years.map(y=>byYear[y].total).concat([0]));
   const step = axisStep(maxV,"year");
   const yMax=Math.max(step,Math.ceil((maxV||step)/step)*step);
-  const W=560,H=300,ml=44,mr=6,mt=22,mb=44;
+  const geo=chartGeometry(), g=geo.year;
+  const W=geo.W,H=geo.H,ml=g.ml,mr=g.mr,mt=g.mt,mb=g.mb;
   const pw=W-ml-mr, ph=H-mt-mb, bw=pw/years.length;
   let s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
   for(let t=0;t<=yMax;t+=step){
     const y=mt+ph-(t/yMax)*ph;
     s+='<line class="grid-line" x1="'+ml+'" y1="'+y+'" x2="'+(W-mr)+'" y2="'+y+'"/>';
-    s+='<text class="muted-t" x="'+(ml-6)+'" y="'+(y+4)+'" font-size="10.5" text-anchor="end">'+fmtAxisTick(t)+'</text>';
+    s+='<text class="muted-t" x="'+(ml-6)+'" y="'+(y+4)+'" font-size="'+g.axisFont+'" text-anchor="end">'+fmtAxisTick(t)+'</text>';
   }
-  s+='<text class="muted-t" x="'+ml+'" y="12" font-size="10.5">'+(MODE==="money"?"€ million":"decisions")+'</text>';
+  s+='<text class="muted-t" x="'+ml+'" y="'+g.unitY+'" font-size="'+g.unitFont+'">'+(MODE==="money"?"€ million":"decisions")+'</text>';
   const selYear=window.__tracker?window.__tracker.getYear():null;
+  /* Mobile value labels are wider than a year column, so neighbouring
+     labels at similar heights (the small 2019-2022 bars) would overlap
+     and a label at either edge could clip. On mobile only, each label
+     is clamped inside the viewBox and raised in 13-unit steps until it
+     clears every label already placed; the .chart-value halo (see
+     styles.css) keeps a raised or wide label readable where it crosses
+     a neighbouring bar. Desktop labels sit exactly as before. */
+  const placedLabels=[];
+  const deferredLabels=[];
   years.forEach((yr,i)=>{
     const d=byYear[yr], x=ml+i*bw;
     if(d.total>0){
@@ -1657,16 +1772,33 @@ function renderYear(){
       const cls='bar-click'+(selYear?(Number(selYear)===yr?' bar-sel':' bar-dim'):'');
       s+='<g class="'+cls+'" data-chart-year="'+yr+'" tabindex="0" role="button" aria-label="Year '+yr+': click to see its cases, Ctrl+Click or long-press to select or deselect it">';
       s+='<rect class="bar-hit" x="'+x+'" y="'+mt+'" width="'+bw+'" height="'+ph+'" fill="transparent"></rect>';
-      if(hDPA>0) s+='<rect data-seg="DPA" x="'+(x+2)+'" y="'+(mt+ph-hDPA)+'" width="'+(bw-4)+'" height="'+hDPA+'" rx="2" fill="'+TYPE_COLORS.DPA+'"><title>'+yr+' DPA'+(_stY.selCo?(' · '+_stY.selCo):'')+': '+fmtVal(d.DPA)+' — click anywhere on the '+yr+' bar to see all '+yr+' cases · Ctrl+Click or long-press to select / deselect</title></rect>';
-      if(hEC>0) s+='<rect data-seg="EC" x="'+(x+2)+'" y="'+yTop+'" width="'+(bw-4)+'" height="'+hEC+'" rx="2" fill="'+TYPE_COLORS.EC+'"><title>'+yr+' Commission'+(_stY.selCo?(' · '+_stY.selCo):'')+': '+fmtVal(d.EC)+' — click anywhere on the '+yr+' bar to see all '+yr+' cases · Ctrl+Click or long-press to select / deselect</title></rect>';
-      s+='<rect class="bar-outline" x="'+(x+2)+'" y="'+yTop+'" width="'+(bw-4)+'" height="'+(hEC+hDPA)+'" rx="2"></rect>';
-      s+='<text x="'+(x+bw/2)+'" y="'+(yTop-5)+'" font-size="10" font-weight="700" text-anchor="middle">'+fmtVal(d.total)+'</text>';
+      if(hDPA>0) s+='<rect data-seg="DPA" x="'+(x+g.barInset)+'" y="'+(mt+ph-hDPA)+'" width="'+(bw-2*g.barInset)+'" height="'+hDPA+'" rx="2" fill="'+TYPE_COLORS.DPA+'"><title>'+yr+' DPA'+(_stY.selCo?(' · '+_stY.selCo):'')+': '+fmtVal(d.DPA)+' — click anywhere on the '+yr+' bar to see all '+yr+' cases · Ctrl+Click or long-press to select / deselect</title></rect>';
+      if(hEC>0) s+='<rect data-seg="EC" x="'+(x+g.barInset)+'" y="'+yTop+'" width="'+(bw-2*g.barInset)+'" height="'+hEC+'" rx="2" fill="'+TYPE_COLORS.EC+'"><title>'+yr+' Commission'+(_stY.selCo?(' · '+_stY.selCo):'')+': '+fmtVal(d.EC)+' — click anywhere on the '+yr+' bar to see all '+yr+' cases · Ctrl+Click or long-press to select / deselect</title></rect>';
+      s+='<rect class="bar-outline" x="'+(x+g.barInset)+'" y="'+yTop+'" width="'+(bw-2*g.barInset)+'" height="'+(hEC+hDPA)+'" rx="2"></rect>';
+      const valueText=fmtVal(d.total);
+      let labelX=x+bw/2, labelY=yTop-g.valueDy;
+      if(geo.mobile){
+        const halfW=chartValueWidth(valueText,g.valueFont)/2;
+        labelX=Math.min(Math.max(labelX,halfW+2),W-halfW-2);
+        let raised=0;
+        while(raised<6&&placedLabels.some(p=>Math.abs(p.x-labelX)<p.halfW+halfW&&Math.abs(p.y-labelY)<12)){
+          labelY-=13; raised++;
+        }
+        placedLabels.push({x:labelX,y:labelY,halfW:halfW});
+      }
+      const labelEl='<text'+(geo.mobile?' class="chart-value"':'')+' x="'+labelX+'" y="'+labelY+'" font-size="'+g.valueFont+'" font-weight="700" text-anchor="middle">'+valueText+'</text>';
+      /* Mobile labels are deferred until every bar is drawn: a label
+         is wider than its column, so the next bar would otherwise
+         paint over its tail. They carry pointer-events:none (see
+         .chart-value) so taps still land on the bar underneath. */
+      if(geo.mobile) deferredLabels.push(labelEl); else s+=labelEl;
       s+='</g>';
     }
-    if(yr%2===1||yr===2026){
-      s+='<text class="muted-t" x="'+(x+bw/2)+'" y="'+(mt+ph+16)+'" font-size="10" text-anchor="middle">'+yr+'</text>';
+    if(geo.mobile?((yr-2007)%4===0||yr===2026):(yr%2===1||yr===2026)){
+      s+='<text class="muted-t" x="'+(x+bw/2)+'" y="'+(mt+ph+g.yearDy)+'" font-size="'+g.yearFont+'" text-anchor="middle">'+yr+'</text>';
     }
   });
+  s+=deferredLabels.join('');
   s+='<line class="axis-line" x1="'+ml+'" y1="'+(mt+ph)+'" x2="'+(W-mr)+'" y2="'+(mt+ph)+'"/>';
   s+='</svg>';
   document.getElementById('chartYear').innerHTML=s;
@@ -1691,36 +1823,45 @@ function renderCompany(){
   const maxV=Math.max.apply(null,rows.map(r=>r.v).concat([0]));
   const step = axisStep(maxV,"company");
   const xMax=Math.max(step,Math.ceil((maxV||step)/step)*step);
-  const W=560,rowH=42,ml=86,mr=64,mt=22,mb=26; /* H = 22 + 6*42 + 26 = 300, matching the year chart's 560x300 viewBox so both charts render at the same height */
+  const geo=chartGeometry(), g=geo.company;
+  const W=geo.W,rowH=g.rowH,ml=g.ml,mr=g.mr,mt=g.mt,mb=g.mb; /* H matches the year chart's viewBox height at either size (desktop 22 + 6*42 + 26 = 300, mobile 30 + 6*44 + 36 = 330), so both charts render at the same height */
   const H=mt+rows.length*rowH+mb, pw=W-ml-mr;
   let s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
   for(let t=0;t<=xMax;t+=step){
     const x=ml+(t/xMax)*pw;
     s+='<line class="grid-line" x1="'+x+'" y1="'+mt+'" x2="'+x+'" y2="'+(H-mb)+'"/>';
-    s+='<text class="muted-t" x="'+x+'" y="'+(H-mb+16)+'" font-size="10.5" text-anchor="middle">'+fmtAxisTick(t)+'</text>';
+    s+='<text class="muted-t" x="'+x+'" y="'+(H-mb+g.axisDy)+'" font-size="'+g.axisFont+'" text-anchor="middle">'+fmtAxisTick(t)+'</text>';
   }
-  s+='<text class="muted-t" x="'+ml+'" y="12" font-size="10.5">'+(MODE==="money"?"€ million":"decisions")+'</text>';
+  s+='<text class="muted-t" x="'+ml+'" y="'+g.unitY+'" font-size="'+g.unitFont+'">'+(MODE==="money"?"€ million":"decisions")+'</text>';
   const selCo=window.__tracker?window.__tracker.getCompany():"";
   rows.forEach((r,i)=>{
     const y=mt+i*rowH, wEC=(r.EC/xMax)*pw, wDPA=(r.DPA/xMax)*pw;
     const cls='bar-click'+(selCo?(selCo===r.co?' bar-sel':' bar-dim'):'');
     s+='<g class="'+cls+'" data-chart-company="'+r.co+'" tabindex="0" role="button" aria-label="'+r.co+': click to see its cases, Ctrl+Click or long-press to select or deselect it">';
     s+='<rect class="bar-hit" x="0" y="'+y+'" width="'+W+'" height="'+rowH+'" fill="transparent"></rect>';
-    s+='<text x="'+(ml-8)+'" y="'+(y+rowH/2+4)+'" font-size="12" font-weight="700" text-anchor="end">'+r.co+'</text>';
+    s+='<text x="'+(ml-8)+'" y="'+(y+rowH/2+g.baselineDy)+'" font-size="'+g.nameFont+'" font-weight="700" text-anchor="end">'+r.co+'</text>';
     if(r.v>0){
-      if(wEC>0) s+='<rect x="'+ml+'" y="'+(y+8)+'" width="'+wEC+'" height="'+(rowH-16)+'" rx="3" fill="'+TYPE_COLORS.EC+'"><title>'+r.co+' Commission'+(_stC.selYear?(' · '+_stC.selYear):'')+': '+fmtVal(r.EC)+' — click to see '+r.co+' cases · Ctrl+Click or long-press to select / deselect</title></rect>';
-      if(wDPA>0) s+='<rect x="'+(ml+wEC)+'" y="'+(y+8)+'" width="'+wDPA+'" height="'+(rowH-16)+'" rx="3" fill="'+TYPE_COLORS.DPA+'"><title>'+r.co+' DPA'+(_stC.selYear?(' · '+_stC.selYear):'')+': '+fmtVal(r.DPA)+' — click to see '+r.co+' cases · Ctrl+Click or long-press to select / deselect</title></rect>';
-      s+='<rect class="bar-outline" x="'+ml+'" y="'+(y+8)+'" width="'+(wEC+wDPA)+'" height="'+(rowH-16)+'" rx="3"></rect>';
-      s+='<text x="'+(ml+wEC+wDPA+7)+'" y="'+(y+rowH/2+4)+'" font-size="11.5" font-weight="700">'+fmtVal(r.v)+'</text>';
+      if(wEC>0) s+='<rect x="'+ml+'" y="'+(y+g.barY)+'" width="'+wEC+'" height="'+g.barH+'" rx="3" fill="'+TYPE_COLORS.EC+'"><title>'+r.co+' Commission'+(_stC.selYear?(' · '+_stC.selYear):'')+': '+fmtVal(r.EC)+' — click to see '+r.co+' cases · Ctrl+Click or long-press to select / deselect</title></rect>';
+      if(wDPA>0) s+='<rect x="'+(ml+wEC)+'" y="'+(y+g.barY)+'" width="'+wDPA+'" height="'+g.barH+'" rx="3" fill="'+TYPE_COLORS.DPA+'"><title>'+r.co+' DPA'+(_stC.selYear?(' · '+_stC.selYear):'')+': '+fmtVal(r.DPA)+' — click to see '+r.co+' cases · Ctrl+Click or long-press to select / deselect</title></rect>';
+      s+='<rect class="bar-outline" x="'+ml+'" y="'+(y+g.barY)+'" width="'+(wEC+wDPA)+'" height="'+g.barH+'" rx="3"></rect>';
+      s+='<text x="'+(ml+wEC+wDPA+7)+'" y="'+(y+rowH/2+g.baselineDy)+'" font-size="'+g.valueFont+'" font-weight="700">'+fmtVal(r.v)+'</text>';
     } else {
       var _zeroTxt;
+      /* The desktop zero line carries a "click to see its cases" tail;
+         at the mobile size that tail would run off the 380-wide
+         viewBox, so mobile keeps the figure and the reason only — the
+         hint above the charts already says bars are tappable. */
       if(_stC.selYear){
         var _tn=_stC.selType ? (TYPE_NAMES[_stC.selType]+" ") : "";
-        _zeroTxt = MODE==="money" ? ("€0 — no "+_tn+"fine in "+_stC.selYear+" — click to see its cases") : ("0 — no "+_tn+"condemnation in "+_stC.selYear+" — click to see its cases");
+        _zeroTxt = MODE==="money"
+          ? ("€0 — no "+_tn+"fine in "+_stC.selYear+(geo.mobile?"":" — click to see its cases"))
+          : ("0 — no "+_tn+"condemnation in "+_stC.selYear+(geo.mobile?"":" — click to see its cases"));
       } else {
-        _zeroTxt = MODE==="money" ? "€0 — no fine found — click to see its cases" : "0 — no condemnation found — click to see its cases";
+        _zeroTxt = MODE==="money"
+          ? ("€0 — no fine found"+(geo.mobile?"":" — click to see its cases"))
+          : ("0 — no condemnation found"+(geo.mobile?"":" — click to see its cases"));
       }
-      s+='<text class="muted-t" x="'+(ml+2)+'" y="'+(y+rowH/2+4)+'" font-size="11.5">'+_zeroTxt+'</text>';
+      s+='<text class="muted-t" x="'+(ml+2)+'" y="'+(y+rowH/2+g.baselineDy)+'" font-size="'+g.zeroFont+'">'+_zeroTxt+'</text>';
     }
     s+='</g>';
   });
@@ -1803,6 +1944,14 @@ function bindChartClicks(){
 });
 window.__refreshChartSelection=function(){ renderYear(); renderCompany(); bindChartClicks(); };
 function renderAll(){ updateTotals(); renderYear(); renderCompany(); bindChartClicks(); }
+/* Crossing the mobile chart breakpoint (rotation, window resize)
+   redraws both charts in the other geometry; selections live in the
+   tracker state, not the SVG, so they survive the redraw. Guarded on
+   FINES so a resize before the data tables land does nothing — the
+   initial renderAll() then draws in whichever geometry applies. */
+function onChartBreakpointChange(){ if(FINES) renderAll(); }
+if(CHART_MOBILE_MQ.addEventListener) CHART_MOBILE_MQ.addEventListener("change",onChartBreakpointChange);
+else if(CHART_MOBILE_MQ.addListener) CHART_MOBILE_MQ.addListener(onChartBreakpointChange);
 function setMode(m){
   MODE=m;
   const money=m==="money";
@@ -1825,11 +1974,13 @@ document.querySelectorAll('.legend-btn[data-enforcer]').forEach(b=>{
   b.addEventListener('click',()=>{ if(window.__tracker) window.__tracker.toggleEnforcer(b.dataset.enforcer); });
 });
 /* Selection bar under the charts: View cases is the deliberate jump for a
-   chart selection (keeps every selected dimension); Clear drops the
-   whole filter state without leaving Overview. */
+   chart selection (keeps every selected dimension) and lands like a
+   straight chart-bar click — first results heading at ≤1024px, filter
+   panel above it; Clear drops the whole filter state without leaving
+   Overview. */
 (function(){
   const viewBtn=document.getElementById('chartSelectionView');
-  if(viewBtn) viewBtn.addEventListener('click',()=>scrollToCards());
+  if(viewBtn) viewBtn.addEventListener('click',()=>landOnFilteredCases());
   const clearBtn=document.getElementById('chartSelectionClear');
   if(clearBtn) clearBtn.addEventListener('click',()=>clearAll());
 })();
