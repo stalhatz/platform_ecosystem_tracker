@@ -34,5 +34,14 @@
     "dateISO": "2026-12-08",
     "url": "https://www.computerweekly.com/news/366655687/EU-names-AWS-and-Azure-as-DMA-cloud-gatekeepers-in-six-month-push",
     "image": "assets/news-computerweekly-cloud-gatekeepers.jpg"
+  },
+  {
+    "title": "EU court rules Brussels was wrong to review Nvidia’s Run:ai deal",
+    "summary": "The General Court annulled the Commission's decision to accept Italy's referral of Nvidia's 2024 Run:ai acquisition, ruling that the 15-working-day referral deadline had passed. The court upheld call-in powers as a basis for EU merger review; the acquisition itself remains cleared.",
+    "source": "The Next Web",
+    "date": "16 December 2026",
+    "dateISO": "2026-12-16",
+    "url": "https://thenextweb.com/news/eu-court-nvidia-runai-merger-review-annulled",
+    "image": "assets/news-thenextweb-nvidia-runai.jpg"
   }
 ]

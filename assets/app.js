@@ -8,8 +8,9 @@
    --------------------------------------------------------------------------
    The "In the news" section on the Overview page (above "At a glance") is
    rendered from this one list — nothing else needs to change. Keep every
-   item ever added in the list; renderNews() shows only the three most
-   recent, newest first. Each entry is one card, with exactly seven fields:
+   item ever added in the list; renderNews() shows up to the six most
+   recent, newest first, in two rows of three. Each entry is one card, with
+   exactly seven fields:
 
      title   — the article headline, as published
      summary — two sentences under the title, in plain language
@@ -2185,16 +2186,17 @@ function renderNews(){
   const grid=document.getElementById('newsGrid');
   if(!grid) return;
   grid.textContent='';
-  /* Only the three most recent items are shown, newest first; older items
-     stay in news.json unrendered. Ties on date go to the item added later
-     in the list, so a newly appended item leads its day. */
+  /* Up to the six most recent items are shown, newest first (two rows of
+     three on desktop); older items stay in news.json unrendered. Ties on
+     date go to the item added later in the list, so a newly appended item
+     leads its day. */
   const recent=NEWS_ITEMS
     .map(function(item,index){ return {item:item,index:index}; })
     .sort(function(a,b){
       if(a.item.dateISO!==b.item.dateISO) return a.item.dateISO<b.item.dateISO?1:-1;
       return b.index-a.index;
     })
-    .slice(0,3)
+    .slice(0,6)
     .map(function(entry){ return entry.item; });
   recent.forEach(function(item){
     const a=document.createElement('a');
