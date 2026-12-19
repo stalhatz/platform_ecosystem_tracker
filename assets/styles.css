@@ -91,13 +91,17 @@
      border and top rule only. No hover lift: a 1px translate
      made the card's text and hairlines shimmer through subpixel
      positions as it animated (visible as a wiggle in Firefox),
-     so --card-hover-transform is none and hover switches
-     instantly on entry and exit — no transition at all. The foot rule
+     so --card-hover-transform is none; hover eases in colour
+     only, on entry and exit alike — background-color over
+     60ms, border-color (the top rule included) over 180ms,
+     with no transition under prefers-reduced-motion. The foot rule
      is the hairline colour at 1px. Clickable cards and the
      static panel cousins share the whole treatment (the inset
      shadow reaches the panels via the top-rule recipient rule
-     at the end of this file); only the clickable cards get the
-     hover accent. Dark values are explicit in the dark-scheme
+     at the end of this file); only the clickable cards and the
+     expandable details (modal References, About's "What could
+     not be verified" entries) get the hover accent — the static
+     panels stay hoverless. Dark values are explicit in the dark-scheme
      block below: paper a step lighter than the dark page
      (#1b2635), warming lighter still on hover (#222f42), pale
      EU blue hairlines, the same yellow top rule. The news cards
@@ -831,7 +835,13 @@ button.legend-btn[data-enforcer="DPA"][aria-pressed="true"]{background:#b54708;b
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.grid{grid-template-columns:1fr}}
 .card{gap:8px;cursor:pointer}
-.card:hover,.law-card:hover,.practice-card:hover,.snap:hover{background:var(--card-hover-bg);border-color:var(--card-hover-border-color);border-top-color:var(--card-hover-top-rule-color);transform:var(--card-hover-transform)}
+/* Hover accent transition, on every hover-accent surface: the
+   background warms over 60ms, the border — top rule included —
+   over 180ms. Colour only: no lift, no hover shadow (see the
+   card-token comment at the top of this file). */
+.card,.law-card,.practice-card,.snap,details{transition:background-color 60ms ease,border-color 180ms ease,border-top-color 180ms ease}
+@media(prefers-reduced-motion:reduce){.card,.law-card,.practice-card,.snap,details{transition:none}}
+.card:hover,.law-card:hover,.practice-card:hover,.snap:hover,details:hover{background:var(--card-hover-bg);border-color:var(--card-hover-border-color);border-top-color:var(--card-hover-top-rule-color);transform:var(--card-hover-transform)}
 .card .card-teaser{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;color:var(--muted);margin:0;line-height:1.5}
 .card-foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:auto;padding-top:8px;border-top:var(--card-foot-rule)}
 .card-foot .basis-line{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -1366,11 +1376,12 @@ sup.ref-mark{font-size:.66em;font-weight:700;line-height:0;vertical-align:super;
    bottom-aligning that foot keeps their baselines together instead
    of dropping the smaller label a pixel below the line. */
 .card-foot .basis-line{line-height:calc(13px*1.55)}
-/* No reduced-motion card rule is needed: hover has no lift,
-   no shadow change and no transition for anyone — it answers
-   in colour alone (warm paper, navy border, yellow top rule,
-   read-more underline), switching instantly, and none of that
-   moves. */
+/* Reduced motion: hover has no lift and no shadow change, and
+   its colour transition (background-color 60ms, border-color
+   180ms) is removed under prefers-reduced-motion by the rule
+   beside the hover rule above — it answers in colour alone
+   (warm paper, navy border, yellow top rule, read-more
+   underline), and none of that moves. */
 /* --- Top rule: the one recipient list ---
    Every card type and panel cousin takes its top border from the
    --card-top-rule-* tokens, stated once here instead of repeated
