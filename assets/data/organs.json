@@ -91,14 +91,14 @@
   },
   "edpb": {
     "name": "European Data Protection Board",
-    "snapshot": "The board of the national DPAs themselves. The heads of the authorities sit on it together with the European Data Protection Supervisor. It keeps the GDPR applied consistently across the EU and, when authorities disagree on a cross-border case, settles the dispute with a binding decision.",
+    "snapshot": "The board of the national DPAs themselves. The heads of the authorities sit on it together with the European Data Protection Supervisor. It keeps the GDPR applied consistently across the EU and, when authorities disagree on a cross-border case, settles the dispute with a binding decision — or orders urgent final measures on a national authority's request.",
     "ariaLabel": "Open the profile: European Data Protection Board — its role in platform regulation",
     "kick": "EU organ · GDPR coordination",
     "title": "European Data Protection Board — the DPAs&rsquo; own board",
     "lead": "The European Data Protection Board (EDPB) is an independent EU body with legal personality, established by Article 68 of the GDPR and at work since 25 May 2018. It takes no cases from the public and fines no company itself: its members are the enforcers &mdash; the head of one data protection authority from each member state, plus the European Data Protection Supervisor &mdash; with the Commission attending without a vote. Its secretariat is in Brussels, Belgium, provided by the EDPS, and its chair is Anu Talus.",
     "prose": [
       "<strong>Consistency.</strong> Under the GDPR&rsquo;s one-stop-shop, a cross-border case is led by a single authority &mdash; for most of the six companies, DPC (Ireland) &mdash; but the outcome has to hold for the whole EU. The Board issues the guidelines, recommendations and opinions that keep 27 authorities reading the same regulation the same way, runs the GDPR&rsquo;s consistency mechanism, and advises the Commission on data-protection legislation.",
-      "<strong>Binding decisions.</strong> When a concerned authority objects to a lead authority&rsquo;s draft decision and the lead authority will not follow the objection, the dispute goes to the Board under Article 65 GDPR, and its ruling binds the final decision. That is how several fines against the six companies reached their final form &mdash; the Board&rsquo;s binding decisions underlie the WhatsApp transparency fine and the &euro;1.2bn Meta data-transfers fine imposed by DPC (Ireland) in May 2023.",
+      "<strong>Binding decisions.</strong> When a concerned authority objects to a lead authority&rsquo;s draft decision and the lead authority will not follow the objection, the dispute goes to the Board under Article 65 GDPR, and its ruling binds the final decision. That is how several fines against the six companies reached their final form &mdash; the Board&rsquo;s binding decisions underlie the WhatsApp transparency fine and the &euro;1.2bn Meta data-transfers fine imposed by DPC (Ireland) in May 2023. Under Article 66(2) GDPR the Board can also issue an urgent binding decision at a national authority&rsquo;s request: in October 2023 it ordered DPC (Ireland) to ban Meta&rsquo;s behavioural-advertising processing across the EEA, a decision the General Court upheld in December 2026 (T-8/24).",
       "<strong>Limits of its reach.</strong> The EDPB investigates no company, hears no individual complaint and imposes no fine in its own name. Enforcement stays with the national authorities, and DMA and DSA enforcement with the Commission; the Board&rsquo;s power runs between authorities, not over platforms."
     ],
     "facts": [
@@ -120,11 +120,11 @@
       ],
       [
         "Role",
-        "Consistent GDPR application — guidelines, opinions, binding dispute decisions (Art. 65)"
+        "Consistent GDPR application — guidelines, opinions, binding decisions (Arts. 65 and 66)"
       ],
       [
         "Cases affected",
-        "Its binding decisions set the final terms of several DPC (Ireland) fines"
+        "Binding decisions set the final terms of several DPC (Ireland) fines; an Art. 66 urgent decision ordered an EEA-wide ban on Meta's behavioural ads"
       ]
     ],
     "sources": [
@@ -135,6 +135,10 @@
       [
         "European Commission — what the EDPB is",
         "https://commission.europa.eu/law/law-topic/data-protection/rules-business-and-organisations/enforcement-and-sanctions/enforcement/what-european-data-protection-board-edpb_en"
+      ],
+      [
+        "General Court — press release 176/26 (T-8/24, 9 Dec 2026)",
+        "https://curia.europa.eu/site/upload/docs/application/pdf/2026-12/cp260176en.pdf"
       ]
     ]
   }

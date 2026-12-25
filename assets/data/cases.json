@@ -1641,5 +1641,24 @@
     "year": "2026",
     "country": "Italy",
     "detail": "Microsoft Ireland Operations Ltd changed its Xbox Game Pass subscription plans to introduce limits on the number of hours subscribers can use Xbox Cloud Gaming, which may significantly restrict their ability to enjoy the online gaming service. On 21 December 2026 the AGCM (Italy) opened an investigation into whether these unilateral changes to a digital service comply with consumer protection law. It is the first case in which the authority applies Article 135-vicies semel of the Italian Consumer Code, which governs changes to digital content and services and sets out the safeguards available to consumers; the same provision is at issue in the AGCM's investigation into Google's Gemini subscription plans opened the same day. No finding has been made."
+  },
+  {
+    "co": "Meta",
+    "dpa": "EDPB (EU)",
+    "title": "EDPB urgent binding decision — behavioural advertising",
+    "basis": "GDPR",
+    "legal": "GDPR Art. 66(2) · Urgent Binding Decision 01/2023",
+    "status": "Decided — upheld by General Court",
+    "stage": "Decided",
+    "outcome": null,
+    "cls": "s-decided",
+    "dates": "Urgent decision 27 Oct 2023 · Action filed 8 Jan 2024 · General Court judgment 9 Dec 2026",
+    "stake": "EEA-wide ban on behavioural-advertising processing; no fine",
+    "desc": "The EDPB ordered DPC (Ireland) to prohibit Meta's behavioural-advertising processing across the EEA; the General Court upheld the decision on 9 December 2026.",
+    "src": "https://curia.europa.eu/site/upload/docs/application/pdf/2026-12/cp260176en.pdf",
+    "srcLabel": "General Court — press release 176/26 (T-8/24)",
+    "enforcer": "DPA",
+    "year": "2023",
+    "detail": "On 27 October 2023 the EDPB adopted Urgent Binding Decision 01/2023 under GDPR Article 66(2), requested by Datatilsynet (Norway), directing DPC (Ireland) to order final measures against Meta Platforms Ireland's processing of personal data collected on Facebook and Instagram for behavioural advertising on the legal bases of contract or legitimate interests. The Board found that personalising advertisements was not objectively indispensable to providing Facebook or Instagram, that location data and users' interactions with advertising formed part of behavioural advertising, and that legitimate interests did not justify the processing given its scale and impact on users. The ban applied across the EEA rather than only in the requesting authority's member state, and the urgency procedure allowed final rather than merely provisional measures. On 9 December 2026 the General Court dismissed Meta's action (T-8/24, ECLI:EU:T:2026:841) and upheld the EDPB's decision as lawful. Meta said it would review its options for appeal to the Court of Justice; the case concerns the legal bases used before November 2023, not Meta's later consent-based advertising model."
   }
 ]
