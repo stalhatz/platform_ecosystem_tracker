@@ -533,7 +533,7 @@
   "Meta|Ray-Ban Meta smart glasses": [
     "Other",
     "Meta",
-    "No proceeding",
+    "Decided",
     "AI"
   ],
   "Amazon|Amazon Flex — criminal-record certificates": [
@@ -565,5 +565,16 @@
     "Decided",
     "Under appeal",
     "Parity and price control"
+  ],
+  "Google|Gemini subscription limits and plan changes": [
+    "Other",
+    "Google",
+    "Investigating",
+    "AI"
+  ],
+  "Microsoft|Xbox Game Pass subscription changes": [
+    "Other",
+    "Microsoft",
+    "Investigating"
   ]
 }

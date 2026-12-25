@@ -43,5 +43,14 @@
     "dateISO": "2026-12-16",
     "url": "https://thenextweb.com/news/eu-court-nvidia-runai-merger-review-annulled",
     "image": "assets/news-thenextweb-nvidia-runai.jpg"
+  },
+  {
+    "title": "Dutch court bans Meta from selling its smart glasses over privacy",
+    "summary": "An Amsterdam court ordered Meta to stop selling its camera glasses in the Netherlands immediately and barred it from processing recordings of Dutch residents or using them to train AI models without a valid legal basis. Meta says it will appeal the interim ruling, which carries penalties of €100,000 a day from 18 January.",
+    "source": "The Next Web",
+    "date": "24 December 2026",
+    "dateISO": "2026-12-24",
+    "url": "https://thenextweb.com/news/dutch-court-bans-meta-smart-glasses-sales-netherlands",
+    "image": "assets/news-thenextweb-meta-glasses.jpg"
   }
 ]
